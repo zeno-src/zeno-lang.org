@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A file of JavaScript or TypeScript written again as Zeno: zeno convert · Zeno</title>
+<meta name="description" content="zeno convert reads JavaScript and TypeScript as well as Python (convert.md), C (convert-c.md) and Java (convert-java.md):">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="A file of JavaScript or TypeScript written again as Zeno: zeno convert · Zeno">
+<meta property="og:description" content="zeno convert reads JavaScript and TypeScript as well as Python (convert.md), C (convert-c.md) and Java (convert-java.md):">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/docs/convert-js/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A file of JavaScript or TypeScript written again as Zeno: zeno convert · Zeno">
+<meta name="twitter:description" content="zeno convert reads JavaScript and TypeScript as well as Python (convert.md), C (convert-c.md) and Java (convert-java.md):">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/docs/convert-js/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/" aria-current="page">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="doc-layout">
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/" aria-current="page">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<article class="prose">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
+  <h1>A file of JavaScript or TypeScript written again as Zeno: zeno convert</h1>
+  <p class="soon-note"><span class="soon">Coming in 0.9</span>This is on <a href="https://github.com/zeno-src/zeno-lang">main</a> and not in a release yet: build Zeno from source to try it, or wait for 0.9.</p>
+  <p><code>zeno convert</code> reads JavaScript and TypeScript as well as Python
+(<a href="/docs/convert/"><code>convert.md</code></a>), C (<a href="/docs/convert-c/"><code>convert-c.md</code></a>) and
+Java (<a href="/docs/convert-java/"><code>convert-java.md</code></a>):</p>
+<pre><code>zeno convert tally.js
+zeno convert shapes.ts</code></pre>
+<p>It writes <code>tally.zeno</code> beside it, and says what it did:</p>
+<pre><code>Wrote tally.zeno from tally.js.
+  7 pieces: 6 written as Zeno, 1 kept as JavaScript.
+
+  Where Zeno does otherwise than JavaScript (2 lines; each kind has a `# convert:` comment at its first):
+    an array, an object or a `Map` is shown as Zeno shows it: line 25
+    a number halfway is rounded to the even one: line 18
+
+  Kept as JavaScript, in the `inline node` block:
+    line 21, function `vowels`: a regular expression (line 22)
+
+  Run it with `zeno run tally.zeno`. It prints what `node tally.js` prints,
+  but for the notes above.</code></pre>
+<p>The promise is the one it makes for Python and C: <strong>what is written is
+never silently wrong</strong>. What it can say in Zeno it says in Zeno. What it
+cannot, it keeps as JavaScript, in an <a href="/docs/inline/"><code>inline node</code></a> block
+that the Zeno calls. So what it writes always runs, prints what <code>node
+tally.js</code> printed but for the notes, and the work left is to make the
+block smaller.</p>
+<p>The decisions behind it are chapter 64 of <a href="/decisions/"><code>decisions.md</code></a>.</p>
+<h2 id="an-example">An example</h2>
+<p><code>tally.js</code>, a program of 25 lines (it is in
+<a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/convert"><code>tools/convert</code></a>, and is checked on every push):</p>
+<pre><code>// kept: 1
+// Counts the words of a text, and the share of each.
+
+const text = "the cat saw the dog and the dog saw the cat";
+
+function count(words) {
+    const counts = new Map();
+    for (const word of words) {
+        counts.set(word, (counts.get(word) || 0) + 1);
+    }
+    return counts;
+}
+
+const words = text.split(" ");
+const counts = count(words);
+for (const [word, n] of counts) {
+    const share = (100 * n) / words.length;
+    console.log(`${word.padEnd(4)} ${n} ${share.toFixed(1)}%`);
+}
+
+function vowels(of) {
+    return of.match(/[aeiou]/g).length;
+}
+
+console.log("vowels:", vowels(text));</code></pre>
+<p><code>zeno convert tally.js</code> writes:</p>
+<pre><code class="zeno"># kept: 1
+# Counts the words of a text, and the share of each.
+
+import node
+
+let js = inline node {
+    function vowels(of) {
+        return of.match(/[aeiou]/g).length;
+    }
+    exports.vowels = vowels;
+}
+
+# `padEnd`: the text with the fill after it, to the width.
+function pad_end(text: str, width: int, fill: str) -&gt; str {
+    if fill == "" or len(text) &gt;= width {
+        return text
+    }
+    var pad = ""
+    while len(pad) &lt; width - len(text) {
+        pad += fill
+    }
+    return text + pad.slice(0, width - len(text))
+}
+
+let text = "the cat saw the dog and the dog saw the cat"
+
+function count(words: list[str]) -&gt; dict[str, int] {
+    let counts: dict[str, int] = [:]
+    for word in words {
+        counts[word] = counts.get(word, 0) + 1
+    }
+    return counts
+}
+
+let words = text.split(" ")
+let counts = count(words)
+for word in counts.keys() {
+    let n = counts[word]
+    let share = 100 * n / len(words)
+    # convert: a number exactly halfway between two is rounded to the even one here,
+    # where `toFixed` rounds it up: (0.125).toFixed(2) is 0.13 there and 0.12 here.
+    print(f"{pad_end(word, 4, ' ')} {n} {share:.1f}%")
+}
+
+# function `vowels` is kept as JavaScript, in the block above.
+
+# convert: Zeno shows an array, an object or a `Map` its own way: `[1, 2]` where
+# `console.log` shows `[ 1, 2 ]`, a text inside it in double quotes, and a `Map`
+# between `[` and `]`.
+print("vowels:", js.vowels(text))</code></pre>
+<p><code>count</code> gives back a <code>Map</code> of texts to whole numbers, so it is a
+<code>dict[str, int]</code>; <code>counts.get(word) || 0</code> is <code>counts.get(word, 0)</code>;
+<code>for (const [word, n] of counts)</code> goes over the keys in the order they
+were put in, as JavaScript does; <code>padEnd</code> is a small helper written
+once; and <code>toFixed(1)</code> is <code>:.1f</code> in the f-string, with the one place
+they can differ in a note. A regular expression has no Zeno, so
+<code>vowels</code> is kept, and the Zeno calls it with a text.</p>
+<h2 id="pieces-and-what-becomes-of-each">Pieces, and what becomes of each</h2>
+<p>The file is cut into its statements at the top: a function, a class, a
+<code>const</code>, an <code>import</code>, a loop, a call. Each piece is one of these:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Written as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function f(a, b) { ... }</code></td>
+<td><code>function f(a: int, b: str) -&gt; float { ... }</code>, with the types learned from the calls (below)</td>
+</tr>
+<tr>
+<td><code>const f = (a) =&gt; ...</code> at the top</td>
+<td>The same, a function</td>
+</tr>
+<tr>
+<td><code>class K { ... }</code> with a <code>constructor</code> that sets fields</td>
+<td><code>class K { ... }</code>, a field for each <code>this.x = ...</code>, a method for each method. <code>new K(1, 2)</code> is <code>K(1, 2)</code></td>
+</tr>
+<tr>
+<td>An object in braces, <code>{ x: 1, y: 2 }</code></td>
+<td>An object of a class written for it, named from its interface, the type it is given as, or the variable it is put in: <code>Point(x=1, y=2)</code></td>
+</tr>
+<tr>
+<td><code>interface</code>, <code>type</code></td>
+<td>Nothing: they name a type, and the types are written where they are used</td>
+</tr>
+<tr>
+<td><code>const x = ...</code>, <code>let x = ...</code></td>
+<td><code>let x = ...</code>, or <code>var</code> when it is given another value</td>
+</tr>
+<tr>
+<td><code>import x from "m"</code>, <code>const x = require("m")</code></td>
+<td>Kept: the module is loaded in the block, as JavaScript loads it, and the Zeno reaches it there</td>
+</tr>
+<tr>
+<td>A loop, an <code>if</code>, a call at the top</td>
+<td>The same, in Zeno</td>
+</tr>
+<tr>
+<td><code>"use strict"</code></td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>Comments are kept where they were. The comment at the top of the file
+stays at the top.</p>
+<h2 id="types">Types</h2>
+<p>JavaScript has one kind of number, and Zeno has two. A variable is an
+<code>int</code> when every value it is ever given is whole for certain (a whole
+number written out, a sum or product of whole numbers, <code>Math.floor</code>,
+<code>.length</code>, <code>parseInt</code>), and a <code>float</code> when any may not be (<code>/</code>, a
+number with a point, <code>Math.sqrt</code>). The converter learns this from the
+whole file: what a function's parameters are is what it is called with,
+and what it gives back is what its <code>return</code>s give. It goes round the
+file until nothing new is learned, and writes each line from all of it.</p>
+<table>
+<thead>
+<tr>
+<th>JavaScript or TypeScript</th>
+<th>Zeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A number that is whole for certain</td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td>Any other number</td>
+<td><code>float</code>, shown as JavaScript shows it, through a helper <code>number_text</code>: <code>2.5</code>, and <code>3</code> for 3.0</td>
+</tr>
+<tr>
+<td>A text</td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>true</code>, <code>false</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td>An array</td>
+<td><code>list[...]</code>, of one type</td>
+</tr>
+<tr>
+<td>A <code>Map</code></td>
+<td><code>dict[...]</code>, keys texts, whole numbers or bools</td>
+</tr>
+<tr>
+<td>An object of a class, an object in braces</td>
+<td>An object of a class</td>
+</tr>
+<tr>
+<td><code>number</code> of TypeScript</td>
+<td><code>int</code> when it only ever holds whole numbers, <code>float</code> otherwise</td>
+</tr>
+<tr>
+<td><code>string</code>, <code>boolean</code>, <code>T[]</code>, <code>Array&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>, an interface</td>
+<td>The same as above</td>
+</tr>
+</tbody>
+</table>
+<p>A name that holds two types (a number and then a text) is kept: Zeno
+gives each name one type.</p>
+<h3 id="sums">Sums</h3>
+<ul>
+<li><strong><code>/</code></strong> is <code>/</code>: it gives a float, as in JavaScript.</li>
+<li><strong><code>%</code></strong> of whole numbers that may be below zero goes through a
+  helper <code>remainder</code>, whose answer has the sign of the number divided,
+  as JavaScript's does (<code>-7 % 3</code> is -1). When both are never below zero
+  it is <code>%</code>.</li>
+<li><strong><code>**</code></strong>, <code>Math.floor</code>, <code>Math.max</code> and the rest of <code>Math</code> are what
+  Zeno has of each: <code>math.floor(x)</code>, <code>max(a, b)</code>, <code>math.sqrt(x)</code>.
+  <code>Math.random</code> is kept.</li>
+<li><strong><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code></strong> work on 32 bits in JavaScript. The
+  Zeno cuts each result to 32 bits with a helper <code>int32</code>, and <code>&gt;&gt;&gt;</code>
+  with <code>uint32</code>, so <code>-16 &gt;&gt; 2</code> is -4 and <code>-1 &gt;&gt;&gt; 28</code> is 15 in both.
+  <code>Math.imul</code> is the same.</li>
+<li><strong><code>+</code> of a text and a number</strong> is the text and <code>number_text(n)</code>.</li>
+<li><strong><code>===</code> and <code>==</code></strong> are <code>==</code> between two numbers, two texts or two
+  bools, and the same for <code>!==</code> and <code>!=</code>. Between two types, or two
+  objects (which JavaScript compares by which one it is), they are kept.</li>
+</ul>
+<h3 id="texts">Texts</h3>
+<p><code>length</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>trim</code>, <code>includes</code>,
+<code>startsWith</code>, <code>endsWith</code>, <code>split</code> by a text that is not empty, <code>slice</code>
+and <code>substring</code> (held to the ends, as JavaScript holds them),
+<code>charAt</code>, <code>charCodeAt</code>, <code>indexOf</code> (a helper that gives -1),
+<code>replace</code> of a text (the first time), <code>repeat</code>, <code>padStart</code> and
+<code>padEnd</code>. A template literal is an f-string: <code>${x}</code> is <code>{x}</code>, and
+<code>${x.toFixed(2)}</code> is <code>{x:.2f}</code>. <code>String(x)</code> and <code>x.toString()</code> are
+<code>str(x)</code>, or <code>number_text(x)</code> of a float; <code>n.toString(16)</code> and
+<code>n.toString(2)</code> are <code>{n:x}</code> and <code>{n:b}</code>.</p>
+<h3 id="arrays-and-maps">Arrays and <code>Map</code>s</h3>
+<table>
+<thead>
+<tr>
+<th>JavaScript</th>
+<th>Zeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xs.length</code>, <code>xs[i]</code>, <code>xs.push(x)</code>, <code>xs.pop()</code>, <code>xs.shift()</code></td>
+<td><code>len(xs)</code>, <code>xs[i]</code>, <code>xs.append(x)</code>, <code>xs.pop()</code>, <code>xs.pop(0)</code></td>
+</tr>
+<tr>
+<td><code>xs.includes(x)</code>, <code>xs.indexOf(x)</code></td>
+<td><code>x in xs</code>, <code>index_in(xs, x)</code> (a helper that gives -1)</td>
+</tr>
+<tr>
+<td><code>xs.map(x =&gt; ...)</code>, <code>xs.filter(x =&gt; ...)</code></td>
+<td><code>xs.map(function(x: int) -&gt; int { return ... })</code>, and the same for <code>filter</code></td>
+</tr>
+<tr>
+<td><code>xs.reduce((a, b) =&gt; a + b, 0)</code></td>
+<td><code>sum(xs)</code></td>
+</tr>
+<tr>
+<td><code>xs.join(", ")</code>, <code>xs.slice(1)</code>, <code>xs.concat(ys)</code></td>
+<td><code>", ".join(...)</code>, a slice held to the ends, <code>xs + ys</code></td>
+</tr>
+<tr>
+<td><code>xs.sort()</code> of texts, <code>xs.sort((a, b) =&gt; a - b)</code> of numbers</td>
+<td><code>xs.sort()</code>, and <code>xs.reverse()</code> after it for <code>b - a</code></td>
+</tr>
+<tr>
+<td><code>new Array(n).fill(v)</code></td>
+<td><code>[v] * n</code></td>
+</tr>
+<tr>
+<td><code>m.get(k)</code>, <code>m.set(k, v)</code>, <code>m.has(k)</code>, <code>m.delete(k)</code>, <code>m.size</code></td>
+<td><code>m[k]</code>, <code>m[k] = v</code>, <code>k in m</code>, <code>if k in m { m.pop(k) }</code>, <code>len(m)</code></td>
+</tr>
+<tr>
+<td><code>m.get(k) \|\| 0</code>, <code>m.get(k) ?? 0</code></td>
+<td><code>m.get(k, 0)</code></td>
+</tr>
+<tr>
+<td><code>for (const [k, v] of m)</code></td>
+<td><code>for k in m.keys() { let v = m[k] ... }</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="statements">Statements</h3>
+<table>
+<thead>
+<tr>
+<th>JavaScript</th>
+<th>Zeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for (let i = 0; i &lt; n; i++)</code>, with <code>i</code> and <code>n</code> not changed in it</td>
+<td><code>for i in range(0, n)</code></td>
+</tr>
+<tr>
+<td>Any other <code>for</code> with no variable of its own</td>
+<td><code>while</code>, with the step at the end and before each <code>continue</code></td>
+</tr>
+<tr>
+<td><code>for (const x of xs)</code></td>
+<td><code>for x in xs</code></td>
+</tr>
+<tr>
+<td><code>while</code>, <code>do ... while</code>, <code>if</code>, <code>else if</code>, <code>break</code>, <code>continue</code>, <code>return</code></td>
+<td>The same, <code>do</code> as <code>while true</code> with a test at the end</td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td><code>if</code> and <code>else if</code>. A <code>case</code> that goes on to the next is kept</td>
+</tr>
+<tr>
+<td><code>c ? a : b</code> given to a variable</td>
+<td><code>if</code> and <code>else</code></td>
+</tr>
+<tr>
+<td><code>x++</code>, <code>x += 2</code></td>
+<td><code>x += 1</code>, <code>x += 2</code></td>
+</tr>
+<tr>
+<td><code>throw new Error("...")</code>, <code>try { ... } catch (e) { ... }</code></td>
+<td><code>raise Error("...")</code>, <code>try { ... } except Error as e { ... }</code>, and <code>e.message</code></td>
+</tr>
+<tr>
+<td><code>console.log(a, b)</code>, <code>console.error(...)</code></td>
+<td><code>print(a, b)</code>, <code>program.warn(...)</code></td>
+</tr>
+<tr>
+<td><code>process.exit(n)</code>, <code>process.argv.slice(2)</code></td>
+<td><code>program.exit(n)</code>, <code>program.arguments()</code></td>
+</tr>
+<tr>
+<td>A parameter given a new value</td>
+<td>A copy of it in a variable, at the top of the function</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-kept-and-why">What is kept, and why</h2>
+<p>A piece is kept when one thing in it cannot be written as Zeno. The
+report gives the line of that thing and why. The kept pieces go into
+one block, <code>let js = inline node { ... }</code> (or <code>kept</code> or <code>kept_js</code>, if
+the file has a <code>js</code>), in the order of the file:</p>
+<ul>
+<li>A kept function or class is copied as it is, and <code>exports.f = f;</code>
+  under it lets the Zeno call it: <code>js.f(1, 2)</code>, <code>node.new(js.K, 1)</code>.</li>
+<li>A kept <code>const</code> or statement is put in a function of its own,
+  <code>exports.convert_line_12 = () =&gt; { ... }</code>, and the Zeno calls it
+  where it was, so what is printed comes in the same order. Its
+  variables are declared at the top of the block and read by the Zeno
+  as <code>js.x</code>.</li>
+<li>An <code>import</code> is a <code>require</code> at the top of the block; the Zeno reaches
+  what it gives as <code>js.path</code>.</li>
+<li>In TypeScript, the block is JavaScript: the types are taken out of the
+  kept lines, letter for letter, so the lines stay where they were.</li>
+</ul>
+<p>Things the converter keeps, most often:</p>
+<ul>
+<li>A regular expression, a closure, a function given as a value other
+  than to <code>map</code>, <code>filter</code>, <code>forEach</code>, <code>reduce</code> and <code>sort</code>, a generator,
+  <code>async</code> and <code>await</code>.</li>
+<li><code>null</code> and <code>undefined</code>, <code>typeof</code>, <code>delete</code>, <code>?.</code>, <code>...</code>, a pattern
+  <code>[a, b] = ...</code>, a getter, a <code>static</code> member, a class that <code>extends</code>
+  another.</li>
+<li>An object in braces that the converter cannot name, an empty one, or
+  one with methods in it.</li>
+<li>A value printed whose look Zeno does not copy: an array of texts, an
+  object.</li>
+<li><code>Math.random</code>, <code>%</code> of floats, <code>sort()</code> of numbers (JavaScript sorts
+  them as texts), <code>for ... in</code>, <code>finally</code>, labels.</li>
+</ul>
+<h3 id="what-crosses-between-zeno-and-the-block">What crosses between Zeno and the block</h3>
+<p>JavaScript can use only JavaScript, and a variable lives on one side:</p>
+<ul>
+<li>A function, class or variable that kept code uses is kept too.</li>
+<li>A Zeno line that gives a kept variable a new value is kept.</li>
+<li>The Zeno calls a kept function with numbers, texts, bools and arrays
+  of them. What it gives back is a value of the other language, which
+  the Zeno can print, call, ask for a field, or give back to the block,
+  but not put in a Zeno variable that is given other values, an array
+  or a <code>Map</code>.</li>
+</ul>
+<h3 id="how-a-piece-is-chosen-to-be-kept">How a piece is chosen to be kept</h3>
+<p>The converter writes every piece it can. Each piece it cannot write is
+kept, then what that drags in (above), until nothing changes. The
+whole program is read by Zeno's own checker, in the same process; a
+piece the checker turns down is kept, and it goes round again. If the
+checker turns down a line that no piece owns, or the file cannot be
+read, the whole file is kept, which still runs.</p>
+<h2 id="the-notes">The notes</h2>
+<p>Where Zeno does otherwise than JavaScript, the line has a <code># convert:</code>
+comment at its first place of each kind, and the report lists the
+lines:</p>
+<ul>
+<li><strong>An array, an object or a <code>Map</code> is shown as Zeno shows it</strong>:
+  <code>[1, 2]</code> where <code>console.log</code> shows <code>[ 1, 2 ]</code>. A value of the block
+  printed by the Zeno gets this note too, as the converter cannot tell
+  what it is.</li>
+<li><strong>A number is shown as JavaScript shows it, but for a very large or
+  very small one</strong>: <code>1e+21</code> is <code>1e21</code>, and <code>0.000001</code> is <code>1e-6</code>.</li>
+<li><strong><code>upper</code> and <code>lower</code> change a to z only</strong>, where JavaScript changes
+  every letter that has a capital.</li>
+<li><strong>A number exactly halfway is rounded to the even one</strong> by <code>:.2f</code>,
+  where <code>toFixed</code> rounds it up: <code>(0.125).toFixed(2)</code> is <code>0.13</code> there and
+  <code>0.12</code> here.</li>
+<li><strong>A <code>catch</code> also catches the errors that only Zeno raises</strong>: an item
+  past the end of an array, a key not in a <code>Map</code>, a number divided by
+  zero, where JavaScript gives <code>undefined</code> or <code>Infinity</code> and goes on.</li>
+</ul>
+<p>A <code>.expect</code> file beside a program in <code>tools/convert</code> holds what Zeno
+prints where a note says it differs.</p>
+<h2 id="warnings">Warnings</h2>
+<p>Two things are said under the report, as they need a hand:</p>
+<ul>
+<li><strong>TypeScript that Node does not run as it is</strong>: an <code>enum</code>, a
+  <code>namespace</code>, a parameter that is also a field. A kept piece with one
+  of them stays TypeScript in the block, and the block will not start
+  until it is written as JavaScript.</li>
+<li><strong><code>await</code> at the top of the file</strong>: a kept piece that waits is an
+  <code>async</code> function in the block, and the Zeno goes on without waiting
+  for it.</li>
+</ul>
+<h2 id="what-it-does-not-promise">What it does not promise</h2>
+<ul>
+<li><strong>What a kept piece does with what it shares</strong>: a kept function is
+  JavaScript, and does what JavaScript does.</li>
+<li><strong>A whole number past 2**53</strong>: JavaScript loses its last digits;
+  Zeno's <code>int</code> keeps them, and stops past 2**63.</li>
+<li><strong>The order of a <code>Map</code>'s keys after <code>delete</code> and <code>set</code> of the same
+  key</strong>: both put it last, but this is not checked.</li>
+<li><strong><code>.length</code> of a text with a letter past the first 65536</strong>, such as
+  an emoji: JavaScript counts two for it, Zeno one. Indexes into such a
+  text differ the same way.</li>
+<li><strong>Code that reads <code>this</code> outside a class, <code>arguments</code>, <code>eval</code>, or
+  changes a built-in</strong>: it is kept if seen, but the converter does not
+  look for every way.</li>
+</ul>
+<h2 id="checking-it">Checking it</h2>
+<pre><code>python3 tools/convert.py              # every program in tools/convert
+python3 tools/convert.py tally.js     # one</code></pre>
+<p>Each program of JavaScript and TypeScript in
+<a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/convert"><code>tools/convert</code></a> is run with <code>node</code> (22.18 or later,
+which runs TypeScript by taking its types out), converted and run with
+<code>zeno run</code>, and what the two print and the status they end with are
+compared. The first line of each says how many pieces are to be kept
+(<code>// kept: 1</code>). They are grades and averages (<code>grades.js</code>), a shop with
+a class, a <code>Map</code> and <code>map</code> and <code>filter</code> (<code>inventory.js</code>), <code>switch</code>,
+<code>do</code>, <code>break</code> and errors (<code>steps.js</code>), bits and hex (<code>bits.js</code>), a
+closure, a regular expression and <code>require</code> kept (<code>closures.js</code>), the
+word count above (<code>tally.js</code>), interfaces and typed classes
+(<code>shapes.ts</code>), and a class that extends another, kept, beside a typed
+<code>Map</code> (<code>animals.ts</code>). The GitHub workflow <code>convert.yml</code> runs them on
+every push that changes the converter, with <code>cargo test convert</code>.</p>
+<h2 id="where-it-is">Where it is</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/convert.rs</code></td>
+<td>The command, the notes and the report, for every language</td>
+</tr>
+<tr>
+<td><code>src/convert_js.rs</code></td>
+<td>Reading JavaScript and TypeScript: the tokens, the pieces, the statements, the types that are taken out</td>
+</tr>
+<tr>
+<td><code>src/convert_js_lines.rs</code></td>
+<td>The types and what is learned; writing an expression, a statement, a function and a class as Zeno; the helpers</td>
+</tr>
+<tr>
+<td><code>src/convert_js_write.rs</code></td>
+<td>What each piece is and uses, which are kept, the block, the rounds, putting the program together, the checker</td>
+</tr>
+<tr>
+<td><code>tools/convert.py</code>, <code>tools/convert/*.js</code>, <code>*.ts</code></td>
+<td>The programs and the check</td>
+</tr>
+</tbody>
+</table>
+  <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/convert-js.md">docs/convert-js.md</a> in the language repository.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/convert-c/"><span>Previous</span>A file of C written again as Zeno: zeno convert</a><a class="next" href="/docs/convert-java/"><span>Next</span>A file of Java written again as Zeno: zeno convert</a></nav>
+</article>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#an-example">An example</a></li><li><a href="#pieces-and-what-becomes-of-each">Pieces, and what becomes of each</a></li><li><a href="#types">Types</a></li><li><a href="#what-is-kept-and-why">What is kept, and why</a></li><li><a href="#the-notes">The notes</a></li><li><a href="#warnings">Warnings</a></li><li><a href="#what-it-does-not-promise">What it does not promise</a></li><li><a href="#checking-it">Checking it</a></li><li><a href="#where-it-is">Where it is</a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

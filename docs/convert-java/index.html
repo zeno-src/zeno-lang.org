@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A file of Java written again as Zeno: zeno convert · Zeno</title>
+<meta name="description" content="zeno convert reads Java as well as Python (convert.md), C (convert-c.md) and JavaScript (convert-js.md):">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="A file of Java written again as Zeno: zeno convert · Zeno">
+<meta property="og:description" content="zeno convert reads Java as well as Python (convert.md), C (convert-c.md) and JavaScript (convert-js.md):">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/docs/convert-java/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A file of Java written again as Zeno: zeno convert · Zeno">
+<meta name="twitter:description" content="zeno convert reads Java as well as Python (convert.md), C (convert-c.md) and JavaScript (convert-js.md):">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/docs/convert-java/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/" aria-current="page">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="doc-layout">
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/" aria-current="page">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<article class="prose">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
+  <h1>A file of Java written again as Zeno: zeno convert</h1>
+  <p class="soon-note"><span class="soon">Coming in 0.9</span>This is on <a href="https://github.com/zeno-src/zeno-lang">main</a> and not in a release yet: build Zeno from source to try it, or wait for 0.9.</p>
+  <p><code>zeno convert</code> reads Java as well as Python (<a href="/docs/convert/"><code>convert.md</code></a>),
+C (<a href="/docs/convert-c/"><code>convert-c.md</code></a>) and JavaScript
+(<a href="/docs/convert-js/"><code>convert-js.md</code></a>):</p>
+<pre><code>zeno convert Words.java</code></pre>
+<p>It writes <code>Words.zeno</code> beside it, and says what it did:</p>
+<pre><code>Wrote Words.zeno from Words.java.
+  8 pieces: 7 written as Zeno, 1 kept as Java.
+
+  Where Zeno does otherwise than Java (3 lines; each kind has a `# convert:` comment at its first):
+    the tests and changes of letters know a to z only: lines 24, 53, 55
+
+  Kept as Java, in the `inline java` block:
+    line 27, method `counts`: a reference to a method (`::`) (line 30)
+
+  Run it with `zeno run Words.zeno`. It prints what `java Words.java` prints,
+  but for the notes above.</code></pre>
+<p>The promise is the one it makes for the other three: <strong>what is written
+is never silently wrong</strong>. What it can say in Zeno it says in Zeno.
+What it cannot, it keeps as Java, in an <a href="/docs/inline/"><code>inline java</code></a>
+block that the Zeno calls. So what it writes always runs, prints what
+<code>java Words.java</code> printed but for the notes, and the work left is to
+make the block smaller.</p>
+<p>The decisions behind it are chapter 65 of <a href="/decisions/"><code>decisions.md</code></a>.</p>
+<h2 id="an-example">An example</h2>
+<p><code>Words.java</code> (it is in <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/convert"><code>tools/convert</code></a>, and is
+checked on every push):</p>
+<pre><code>// kept: 1
+import java.util.HashMap;
+import java.util.Map;
+
+// Counting words and letters. A `HashMap` gone through keeps the order of
+// its hashes, which Zeno's dict does not, so that part is kept.
+public class Words {
+    static String text = "the quick brown fox jumps over the lazy dog the end";
+
+    static int vowels(String word) {
+        int found = 0;
+        for (char c : word.toCharArray()) {
+            if ("aeiou".indexOf(c) &gt;= 0) {
+                found++;
+            }
+        }
+        return found;
+    }
+
+    static String capitalized(String word) {
+        if (word.isEmpty()) {
+            return word;
+        }
+        return Character.toUpperCase(word.charAt(0)) + word.substring(1);
+    }
+
+    static void counts(String line) {
+        Map&lt;String, Integer&gt; seen = new HashMap&lt;&gt;();
+        for (String word : line.split(" ")) {
+            seen.merge(word, 1, Integer::sum);
+        }
+        for (Map.Entry&lt;String, Integer&gt; entry : seen.entrySet()) {
+            if (entry.getValue() &gt; 1) {
+                System.out.println(entry.getKey() + " " + entry.getValue());
+            }
+        }
+    }
+
+    static String reversed(String word) {
+        String out = "";
+        for (int i = word.length() - 1; i &gt;= 0; i--) {
+            out += word.charAt(i);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(capitalized("hello") + " " + reversed("stressed"));
+        System.out.println("vowels: " + vowels(text));
+        int digits = 0;
+        int upper = 0;
+        for (char c : "Route 66 to LA".toCharArray()) {
+            if (Character.isDigit(c)) {
+                digits++;
+            } else if (Character.isUpperCase(c)) {
+                upper++;
+            }
+        }
+        System.out.println(digits + " digits, " + upper + " capitals");
+        counts(text);
+        System.out.println(text.contains("fox") + " " + text.startsWith("the") + " " + text.indexOf("lazy"));
+        System.out.println(text.replace("the", "a").trim());
+    }
+}</code></pre>
+<p><code>zeno convert Words.java</code> writes (the helpers for letters cut short
+here):</p>
+<pre><code class="zeno"># kept: 1
+
+import java
+
+let java_part = inline java {
+    import java.util.HashMap;
+    import java.util.Map;
+
+    static void counts(String line) {
+        Map&lt;String, Integer&gt; seen = new HashMap&lt;&gt;();
+        for (String word : line.split(" ")) {
+            seen.merge(word, 1, Integer::sum);
+        }
+        for (Map.Entry&lt;String, Integer&gt; entry : seen.entrySet()) {
+            if (entry.getValue() &gt; 1) {
+                System.out.println(entry.getKey() + " " + entry.getValue());
+            }
+        }
+    }
+}
+
+# `indexOf`: where the part is in the text, or -1.
+function index_of(text: str, part: str) -&gt; int {
+    let at = text.find(part)
+    if at is none {
+        return -1
+    }
+    return at
+}
+
+# The tests of `Character`, on the letters of ASCII.
+function is_digit(letter: str) -&gt; bool {
+    return letter &gt;= "0" and letter &lt;= "9"
+}
+
+...
+
+# Counting words and letters. A `HashMap` gone through keeps the order of
+# its hashes, which Zeno's dict does not, so that part is kept.
+var text = "the quick brown fox jumps over the lazy dog the end"
+
+function vowels(word: str) -&gt; int {
+    var found = 0
+    for c in word {
+        if index_of("aeiou", c) &gt;= 0 {
+            found += 1
+        }
+    }
+    return found
+}
+
+function capitalized(word: str) -&gt; str {
+    if len(word) == 0 {
+        return word
+    }
+    # convert: the tests and changes of letters know a to z only. Java's know every
+    # letter of Unicode.
+    return f"{to_upper(word[0])}{word.slice(1, len(word))}"
+}
+
+# Method `counts` is kept as Java, in the block above.
+
+function reversed(word: str) -&gt; str {
+    var out = ""
+    for i in range(len(word) - 1, -1, -1) {
+        out += word[i]
+    }
+    return out
+}
+
+function main() {
+    print(f"{capitalized('hello')} {reversed('stressed')}")
+    print(f"vowels: {vowels(text)}")
+    var digits = 0
+    var upper = 0
+    for c in "Route 66 to LA" {
+        if is_digit(c) {
+            digits += 1
+        } else if is_upper(c) {
+            upper += 1
+        }
+    }
+    print(f"{digits} digits, {upper} capitals")
+    java_part.counts(text)
+    print(f"{'fox' in text} {text.starts_with('the')} {index_of(text, 'lazy')}")
+    print(text.replace("the", "a").strip())
+}
+
+main()</code></pre>
+<p>Both print the same six lines. The one kept method is the one that
+goes through a <code>HashMap</code>: Java gives its keys in the order of their
+hashes, and Zeno's dict in the order they were put in, so writing it
+as Zeno would print the same counts in another order.</p>
+<h2 id="pieces-and-what-becomes-of-each">Pieces, and what becomes of each</h2>
+<p>A program of Java is one class with a <code>main</code>, and its members are the
+pieces: each method, each field, each class or interface beside it.</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Written as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static int f(int a, String b) { ... }</code></td>
+<td><code>function f(a: int, b: str) -&gt; int { ... }</code></td>
+</tr>
+<tr>
+<td><code>static final int N = 10;</code></td>
+<td><code>let N = 10</code></td>
+</tr>
+<tr>
+<td><code>static int count = 0;</code></td>
+<td><code>var count = 0</code></td>
+</tr>
+<tr>
+<td><code>public static void main(String[] args)</code></td>
+<td><code>function main(args: list[str])</code>, called at the end with <code>program.arguments()</code>; <code>function main()</code> when it does not read <code>args</code></td>
+</tr>
+<tr>
+<td>A class with fields and a constructor that sets them</td>
+<td><code>class K { ... }</code>, a field for each field, a method for each method. <code>new K(1, 2)</code> is <code>K(x=1, y=2)</code>, the fields named from the constructor</td>
+</tr>
+<tr>
+<td><code>interface</code>, <code>enum</code>, <code>record</code>, a class that extends another</td>
+<td>Kept</td>
+</tr>
+<tr>
+<td><code>import java.util.*;</code></td>
+<td>Nothing in the Zeno; it goes to the top of the block, where kept code needs it</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p><code>Main.f(x)</code>, the main class naming its own member, is <code>f(x)</code>. A method
+whose name is a word of Zeno (<code>sum</code>, <code>print</code>, <code>in</code>) gets a <code>_</code> at its
+end. Comments are kept where they were; the comment at the top of the
+file stays at the top.</p>
+<p>When the file is not one class with a <code>main</code> that is <code>static</code> all
+through, nothing is cut: the whole file is kept, in one block, and the
+Zeno calls its <code>main</code> (below).</p>
+<h2 id="types">Types</h2>
+<table>
+<thead>
+<tr>
+<th>Java</th>
+<th>Zeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>long</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>str</code>, of one letter</td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>int[]</code>, <code>String[][]</code></td>
+<td><code>list[int]</code>, <code>list[list[str]]</code></td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code>, <code>ArrayList&lt;T&gt;</code></td>
+<td><code>list[...]</code></td>
+</tr>
+<tr>
+<td><code>Map&lt;K, V&gt;</code> as <code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code></td>
+<td><code>dict[...]</code></td>
+</tr>
+<tr>
+<td><code>StringBuilder</code></td>
+<td><code>str</code>, in a <code>var</code></td>
+</tr>
+<tr>
+<td><code>Integer</code>, <code>Double</code> and the other boxes</td>
+<td>What they box</td>
+</tr>
+<tr>
+<td><code>byte</code>, <code>short</code>, <code>float</code></td>
+<td>Kept: Zeno has no number of their size</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sums">Sums</h3>
+<ul>
+<li><strong>An <code>int</code> goes round at 32 bits</strong> in Java, and Zeno's <code>int</code> holds 64.
+  So the converter knows of each value whether it is the one Java has,
+  or only one with the same low 32 bits (after a <code>*</code> or a <code>&lt;&lt;</code>). Where a
+  value of the second kind is stored, compared, divided or printed, it
+  is put through <code>i32.wrap( )</code>, which goes round as Java does. A <code>+</code> or
+  <code>-</code> is taken to stay inside 32 bits (below).</li>
+<li><strong>A <code>long</code></strong> is Zeno's <code>int</code>, which stops the program where Java's
+  would go round.</li>
+<li><strong><code>/</code> and <code>%</code> of whole numbers</strong> take the quotient toward zero in
+  Java, and down in Zeno: <code>-7 / 2</code> is -3 there and -4 here. When neither
+  side can be below zero they are <code>//</code> and <code>%</code>; otherwise the helpers
+  <code>java_divide</code> and <code>java_remainder</code> are written, which do what Java
+  does.</li>
+<li><strong><code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code></strong>: the count is cut to 5 bits for an <code>int</code> and 6
+  for a <code>long</code>, as Java cuts it. <code>x &gt;&gt;&gt; c</code> of an <code>int</code> is
+  <code>(x &amp; 0xFFFFFFFF) &gt;&gt; c</code>.</li>
+<li><strong>A <code>char</code> in a sum</strong> is its number, <code>c.code()</code>; <code>(char) n</code> is
+  <code>char(n)</code>.</li>
+<li><strong><code>Math.max</code>, <code>min</code>, <code>abs</code>, <code>sqrt</code>, <code>pow</code>, <code>floor</code>, <code>ceil</code>, <code>round</code></strong>
+  are what Zeno has of each. <code>Math.random</code> is kept.</li>
+<li><strong>A cast</strong> between <code>int</code>, <code>long</code>, <code>double</code> and <code>char</code> is what Java
+  does: <code>(int) 2.7</code> is 2, <code>(int) someLong</code> goes round.</li>
+</ul>
+<h3 id="texts">Texts</h3>
+<p><code>length</code>, <code>charAt</code>, <code>isEmpty</code>, <code>substring</code>, <code>indexOf</code> (a helper that
+gives -1, and takes a <code>char</code> as well as a text), <code>contains</code>,
+<code>startsWith</code>, <code>endsWith</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>trim</code>,
+<code>replace</code> (every time, as Java's does), <code>split</code> by a text, <code>equals</code>,
+<code>String.join</code>, <code>String.valueOf</code>, <code>Integer.parseInt</code>,
+<code>toCharArray</code> in a <code>for</code>. <code>+</code> of a text and anything is an f-string.
+<code>Character.isDigit</code>, <code>isLetter</code>, <code>isUpperCase</code> and the rest are helpers
+that know the letters of ASCII (a note says so).</p>
+<p>A <code>StringBuilder</code> is a text in a <code>var</code>: <code>append</code> is <code>+=</code>, <code>toString()</code>
+is the text, <code>setLength(0)</code> is <code>""</code>. One given to another method, kept
+in a field, or given another builder is kept, as Java would change the
+one the caller holds.</p>
+<p><code>System.out.printf</code> and <code>String.format</code> are f-strings: <code>%d</code>, <code>%s</code>, <code>%x</code>,
+<code>%c</code>, <code>%b</code>, <code>%n</code>, <code>%.2f</code>, with widths and <code>-</code>. A format that is not a
+text written out, or that names its values by number, is kept.</p>
+<h3 id="lists-and-maps">Lists and maps</h3>
+<table>
+<thead>
+<tr>
+<th>Java</th>
+<th>Zeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new int[n]</code>, <code>new int[n][m]</code></td>
+<td><code>[0] * n</code>, <code>[[0] * m for row in range(0, n)]</code>. An array of texts or objects starts as <code>null</code> in Java, and is kept</td>
+</tr>
+<tr>
+<td><code>{1, 2, 3}</code>, <code>xs.length</code>, <code>xs[i]</code></td>
+<td><code>[1, 2, 3]</code>, <code>len(xs)</code>, <code>xs[i]</code></td>
+</tr>
+<tr>
+<td><code>Arrays.toString(xs)</code> of numbers, <code>Arrays.sort(xs)</code></td>
+<td><code>f"{xs}"</code>, which Zeno shows as Java does, <code>xs.sort()</code></td>
+</tr>
+<tr>
+<td><code>list.add(x)</code>, <code>get(i)</code>, <code>set(i, x)</code>, <code>size()</code>, <code>remove(i)</code>, <code>contains(x)</code></td>
+<td><code>xs.append(x)</code>, <code>xs[i]</code>, <code>xs[i] = x</code>, <code>len(xs)</code>, <code>xs.pop(i)</code>, <code>x in xs</code></td>
+</tr>
+<tr>
+<td><code>map.put(k, v)</code>, <code>get(k)</code>, <code>getOrDefault(k, d)</code>, <code>containsKey(k)</code>, <code>size()</code></td>
+<td><code>m[k] = v</code>, <code>m[k]</code>, <code>m.get(k, d)</code>, <code>k in m</code>, <code>len(m)</code></td>
+</tr>
+<tr>
+<td><code>for (String k : map.keySet())</code> of a <code>LinkedHashMap</code></td>
+<td><code>for k in m.keys()</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <code>HashMap</code> or <code>TreeMap</code> gone through is kept: its order is the order
+of the hashes, or of the keys, and Zeno's dict keeps the order things
+were put in. Asking one for a key, putting one in and its size are
+written as Zeno, as the order does not show there.</p>
+<h3 id="statements">Statements</h3>
+<table>
+<thead>
+<tr>
+<th>Java</th>
+<th>Zeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for (int i = 0; i &lt; n; i++)</code>, with <code>i</code> and <code>n</code> not changed in it</td>
+<td><code>for i in range(0, n)</code>, and the same with <code>--</code> and <code>&gt;=</code></td>
+</tr>
+<tr>
+<td>Any other <code>for</code></td>
+<td><code>while</code>, with the step at the end and before each <code>continue</code></td>
+</tr>
+<tr>
+<td><code>for (T x : xs)</code></td>
+<td><code>for x in xs</code></td>
+</tr>
+<tr>
+<td><code>while</code>, <code>do ... while</code>, <code>if</code>, <code>else if</code>, <code>break</code>, <code>continue</code>, <code>return</code></td>
+<td>The same, <code>do</code> as <code>while true</code> with a test at the end</td>
+</tr>
+<tr>
+<td><code>switch</code> with <code>case</code> and <code>break</code>, or <code>-&gt;</code></td>
+<td><code>if</code> and <code>else if</code>. A <code>case</code> that runs on into the next is kept</td>
+</tr>
+<tr>
+<td><code>c ? a : b</code></td>
+<td><code>if</code> and <code>else</code> around the statement, when <code>a</code>, <code>b</code> and <code>c</code> only read local variables; kept when one calls a method</td>
+</tr>
+<tr>
+<td><code>x++</code>, <code>x += 2</code></td>
+<td><code>x += 1</code>, <code>x += 2</code></td>
+</tr>
+<tr>
+<td><code>System.out.println(x)</code>, <code>System.err.println(x)</code></td>
+<td><code>print(x)</code>, <code>program.warn(x)</code></td>
+</tr>
+<tr>
+<td><code>System.out.print(x)</code></td>
+<td><code>write_text(x)</code>, a helper that holds a line until it ends, and <code>finish_text()</code> at the end</td>
+</tr>
+<tr>
+<td><code>System.exit(n)</code></td>
+<td><code>program.exit(n)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-kept-and-why">What is kept, and why</h2>
+<p>A piece is kept when one thing in it cannot be written as Zeno. The
+report gives the line of that thing and why. The kept pieces go into
+one block, <code>let java_part = inline java { ... }</code> (or <code>kept</code> or
+<code>kept_java</code>, if the file has a <code>java_part</code>), in the order of the file:</p>
+<ul>
+<li>A kept method is copied as it is. The block is the body of a class,
+  so the Zeno calls it as <code>java_part.f(1, 2)</code>.</li>
+<li>A kept field is copied as it is, and read by the Zeno as
+  <code>java_part.count</code>.</li>
+<li>A kept class, interface, enum or record is a class inside the block,
+  and what uses it is kept with it, as its objects stay on the side of
+  Java.</li>
+<li>The <code>import</code> lines of the file are at the top of the block.</li>
+</ul>
+<p>Things the converter keeps, most often:</p>
+<ul>
+<li><code>try</code>, <code>catch</code>, <code>throw</code>, a lambda, a reference to a method (<code>::</code>),
+  a stream, <code>instanceof</code>, a generic method, <code>null</code>.</li>
+<li><code>interface</code>, <code>enum</code>, <code>record</code>, a class that extends another, a class
+  declared inside a method.</li>
+<li>A <code>HashMap</code> or <code>TreeMap</code> gone through, an object or an array printed
+  as it is (Java prints its place in memory), <code>==</code> of two objects.</li>
+<li><code>byte</code>, <code>short</code>, <code>float</code>, <code>Math.random</code>, a <code>case</code> that runs on, a
+  label.</li>
+<li>Two methods of one name (overloads): both are kept, as Zeno has one
+  function to a name.</li>
+</ul>
+<h3 id="what-crosses-between-zeno-and-the-block">What crosses between Zeno and the block</h3>
+<p>Java can use only Java, and a member lives on one side:</p>
+<ul>
+<li>A method, field or class that kept code uses is kept too.</li>
+<li>A Zeno line that gives a kept field a new value is kept.</li>
+<li>The Zeno calls a kept method with numbers, texts, bools and lists of
+  them. What it gives back is a value of Java, which the Zeno can print,
+  call, ask for a field, or give back to the block.</li>
+</ul>
+<h3 id="the-whole-file-kept">The whole file kept</h3>
+<p>When the file is not one class with a <code>main</code> and <code>static</code> members (a
+main class that extends or implements, has a member that is not
+<code>static</code>, or cannot be read), the whole file goes into the block as it is, and the
+Zeno is one line under it, which calls the <code>main</code>:</p>
+<pre><code class="zeno">import java
+import program
+
+let java_part = inline java {
+    ...the file...
+
+    static void convert_main(String[] args) {
+        Counter.main(args);
+    }
+}
+
+java_part.convert_main(program.arguments())</code></pre>
+<p>It still runs, and prints what the Java printed.</p>
+<h2 id="the-notes">The notes</h2>
+<p>Where Zeno does otherwise than Java, the line has a <code># convert:</code>
+comment at its first place of each kind, and the report lists the
+lines:</p>
+<ul>
+<li><strong>A <code>double</code> is shown as Java shows it, but for a very large or very
+  small one</strong>: Java's <code>1.0E7</code> is <code>10000000.0</code> here, and its <code>1.0E-4</code> is
+  <code>0.0001</code>.</li>
+<li><strong>A list is shown as Zeno shows it</strong>: with its texts and letters in
+  double quotes, where Java's <code>List</code> shows <code>[a, b]</code> without them.</li>
+<li><strong>The tests and changes of letters know a to z only</strong>: Java's
+  <code>Character.isLetter</code> and <code>toUpperCase</code> know every letter of Unicode.</li>
+<li><strong>A number exactly halfway is rounded to the even one</strong> by <code>:.2f</code>,
+  where Java's <code>%.2f</code> rounds it up: 0.125 is 0.13 there and 0.12 here.</li>
+<li><strong>The last line written in parts gets a line end</strong>: a program that
+  ends with <code>System.out.print</code> and no line end has one in Zeno.</li>
+</ul>
+<p>A <code>.expect</code> file beside a program in <code>tools/convert</code> holds what Zeno
+prints where a note says it differs.</p>
+<h2 id="what-it-does-not-promise">What it does not promise</h2>
+<ul>
+<li><strong>An <code>int</code> past 32 bits from <code>+</code> or <code>-</code></strong>: Java goes round; Zeno goes
+  on to 64 bits. A <code>*</code> and a <code>&lt;&lt;</code> go round as Java's do.</li>
+<li><strong>A <code>long</code> past 64 bits</strong>: Zeno stops the program with an error,
+  where Java goes round.</li>
+<li><strong><code>Integer.MIN_VALUE / -1</code></strong>, which Java leaves as it is.</li>
+<li><strong><code>Integer.parseInt(" 5")</code></strong>: Java refuses a space, Zeno's <code>int( )</code>
+  takes it.</li>
+<li><strong><code>trim</code></strong>: Java takes off every character at or below a space, Zeno's
+  <code>strip</code> the spaces of Unicode.</li>
+<li><strong>A letter past a to z</strong> in the tests of <code>Character</code> (the note above).</li>
+<li><strong><code>(char) n</code> of a number that is not a letter</strong>, and <code>new int[-1]</code>,
+  which stop in both, with other messages.</li>
+<li><strong>A whole number divided by zero, a key not in a map, an item past
+  the end</strong>: both stop, with other messages and statuses.</li>
+<li><strong>What a kept piece does with what it shares</strong>: a kept method is
+  Java, and does what Java does.</li>
+</ul>
+<h2 id="checking-it">Checking it</h2>
+<pre><code>python3 tools/convert.py              # every program in tools/convert
+python3 tools/convert.py Words.java   # one</code></pre>
+<p>Each program of Java in <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/convert"><code>tools/convert</code></a> is run with
+<code>java</code> (21 or later, which runs one file as it is), converted and run
+with <code>zeno run</code>, and what the two print and the status they end with are
+compared. The first line of each says how many pieces are to be kept
+(<code>// kept: 1</code>). They are sums, a hash, <code>switch</code>, <code>printf</code>, a
+<code>StringBuilder</code> and letters (<code>Totals.java</code>), a class, an <code>ArrayList</code>, a
+<code>LinkedHashMap</code> and <code>String.join</code> (<code>Inventory.java</code>), the word count
+above (<code>Words.java</code>), <code>try</code>, a stream and a kept field (<code>Ledger.java</code>),
+output written in parts (<code>Gauge.java</code>), a file kept whole
+(<code>Counter.java</code>), and arrays of arrays, <code>do</code>, a <code>switch</code> on letters and
+a kept interface with its classes (<code>Grid.java</code>). The GitHub workflow
+<code>convert.yml</code> sets up Java for them and runs them on every push that
+changes the converter.</p>
+<h2 id="where-it-is">Where it is</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/convert.rs</code></td>
+<td>The command, the notes and the report, for every language</td>
+</tr>
+<tr>
+<td><code>src/convert_java.rs</code></td>
+<td>Reading Java: the tokens, the pieces, the statements and the types</td>
+</tr>
+<tr>
+<td><code>src/convert_java_lines.rs</code></td>
+<td>Writing an expression, a statement, a method and a class as Zeno; the helpers</td>
+</tr>
+<tr>
+<td><code>src/convert_java_write.rs</code></td>
+<td>What each piece is and uses, which are kept, the block, putting the program together, the checker</td>
+</tr>
+<tr>
+<td><code>tools/convert.py</code>, <code>tools/convert/*.java</code></td>
+<td>The programs and the check</td>
+</tr>
+</tbody>
+</table>
+  <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/convert-java.md">docs/convert-java.md</a> in the language repository.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/convert-js/"><span>Previous</span>A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a class="next" href="/docs/install/"><span>Next</span>Installing Zeno: a setup program, and one line</a></nav>
+</article>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#an-example">An example</a></li><li><a href="#pieces-and-what-becomes-of-each">Pieces, and what becomes of each</a></li><li><a href="#types">Types</a></li><li><a href="#what-is-kept-and-why">What is kept, and why</a></li><li><a href="#the-notes">The notes</a></li><li><a href="#what-it-does-not-promise">What it does not promise</a></li><li><a href="#checking-it">Checking it</a></li><li><a href="#where-it-is">Where it is</a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

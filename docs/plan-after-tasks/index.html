@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plan after tasks: one small row, then a task that waits · Zeno</title>
+<meta name="description" content="This page builds nothing. It says what is built after plan-tools-and-tasks.md, in what order, and how. The reasons for the choice are chapter 70 of decisions.md, whose text is at the end of this page for the builder to put there.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="The plan after tasks: one small row, then a task that waits · Zeno">
+<meta property="og:description" content="This page builds nothing. It says what is built after plan-tools-and-tasks.md, in what order, and how. The reasons for the choice are chapter 70 of decisions.md, whose text is at the end of this page for the builder to put there.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/docs/plan-after-tasks/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The plan after tasks: one small row, then a task that waits · Zeno">
+<meta name="twitter:description" content="This page builds nothing. It says what is built after plan-tools-and-tasks.md, in what order, and how. The reasons for the choice are chapter 70 of decisions.md, whose text is at the end of this page for the builder to put there.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/docs/plan-after-tasks/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/" aria-current="page">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="doc-layout">
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/" aria-current="page">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<article class="prose">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
+  <h1>The plan after tasks: one small row, then a task that waits</h1>
+  
+  <p>This page builds nothing. It says what is built after
+<a href="/docs/plan-tools-and-tasks/"><code>plan-tools-and-tasks.md</code></a>, in what order,
+and how. The reasons for the choice are chapter 70 of
+<a href="/decisions/"><code>decisions.md</code></a>, whose text is at the end of this page
+for the builder to put there.</p>
+<p>It was written on 2026-12-08, against <code>next-0.11.0</code> at <code>236c22b</code>
+(0.9.0 not yet tagged, 0.10.0 and <code>tasks</code> built and accepted on their
+branches). "How the work is done", "The rules every part keeps" and
+"What done means" of the page before this one stand, with one change
+(70.1): a release is no longer asked of the owner.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Part</th>
+<th>Asked for with</th>
+<th>Version</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Every case of an enum</td>
+<td><code>Reply.cases</code></td>
+<td>0.11.0</td>
+<td>69</td>
+</tr>
+<tr>
+<td>~~A2~~</td>
+<td>~~An enum case as the key of a dict~~ (struck)</td>
+<td><code>dict[Reply, int]</code></td>
+<td>later</td>
+<td></td>
+</tr>
+<tr>
+<td>~~A3~~</td>
+<td>~~The clock as a whole number~~ (struck)</td>
+<td><code>time.ticks()</code></td>
+<td>with the board's contract</td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>A task that waits in the middle (14.2)</td>
+<td><code>task function</code>, <code>wait</code></td>
+<td>0.12.0</td>
+<td>71</td>
+</tr>
+<tr>
+<td>C</td>
+<td>The layout of an object</td>
+<td>a word on the class</td>
+<td>0.13.0</td>
+<td>later</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-order-of-the-releases">The order of the releases</h2>
+<ol>
+<li><code>v0.9.0</code> is tagged at <code>032c44b</code>.</li>
+<li><code>next-0.10.0</code> goes onto <code>main</code>; green; <strong>0.10.0 is released.</strong></li>
+<li><code>next-0.11.0</code> goes onto <code>main</code> with part A; green; <strong>0.11.0 is
+   released.</strong></li>
+<li>Part B is built on <code>main</code>, or on a holding branch while a release
+   is being checked; <strong>0.12.0.</strong></li>
+</ol>
+<p>Each release when: every part accepted by the planner, every finding
+mended, board, minimal, plain, refused and targets green on the
+commit, <code>trial.yml</code> green on Windows and macOS on that exact commit,
+the notes with the counts, the book and the site up to date. The
+builder tells the planner before each tag.</p>
+<h2 id="part-a-rows-of-missingmd-that-need-no-word">Part A: rows of <code>missing.md</code> that need no word</h2>
+<p><strong>A1</strong> is ruled (the eight points sent on 2026-12-08).</p>
+<p><strong>A2. An enum case as a key: struck (Changes 19 of <code>plan-tools-and-tasks.md</code>).</strong> The page took
+it for a small row that needs no runtime. Building showed otherwise:
+printing a dict, <code>keys()</code>, a <code>for</code> over it and the message for a key
+that is not there are done by each runtime from the value, not from
+the type, so it is a third kind of key in sixteen runtimes (the
+interpreter, the VM, the C runtime that C and LLVM builds share, and
+the twelve target runtimes), each held to the rule that a program
+using nothing new has its runtime byte for byte. What it gives is
+small: a list indexed by <code>int(case)</code>, made from <code>Reply.cases</code>, does the
+work today, and is how a board would write it anyway. The design is
+kept for the day it is built: the key is the enum and the case's
+number; C and LLVM keep the pointer to the case's one fixed value,
+hashed and compared by its number, with the enum's own function to
+show it; <code>keys()</code> gives the case back. Later, with the next change
+that touches every runtime's dict.</p>
+<p><strong>A3. <code>time.ticks()</code>: struck (Changes 20 of <code>plan-tools-and-tasks.md</code>).</strong> The row exists for one
+reason: a board that counts whole ticks and has no float unit. What
+each runtime has today, read before building:</p>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th><code>time.now()</code> today</th>
+<th>A whole clock it has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>interpreter (<code>builtins.rs</code>, <code>board::now</code>)</td>
+<td>f64</td>
+<td><code>Instant</code>, whole ms</td>
+</tr>
+<tr>
+<td>VM, Rust and wasm targets (<code>runtime.rs</code>)</td>
+<td>f64 from <code>Instant</code></td>
+<td><code>Instant</code>, whole ms</td>
+</tr>
+<tr>
+<td>C runtime (C, LLVM, firmware, no collector)</td>
+<td><code>zeno_board_now()</code>, a double: <code>clock_gettime</code>, <code>QueryPerformanceCounter</code>, or the board header's own</td>
+<td>on a computer the same calls in whole numbers; <strong>on a board none</strong>: the contract has only a double</td>
+</tr>
+<tr>
+<td>Go, Java, C#, C++, PHP, Ruby, Dart, Kotlin, Python</td>
+<td>float</td>
+<td>a whole monotonic clock each</td>
+</tr>
+<tr>
+<td>JavaScript, TypeScript, a page</td>
+<td><code>performance.now()</code>, a float</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Lua</td>
+<td>a float</td>
+<td>no monotonic clock at all</td>
+</tr>
+</tbody>
+</table>
+<p>Natively it is a line in sixteen runtimes, and on a board it would
+still go through a double. Written in Zeno over <code>time.now()</code> it still
+pays the soft-float divide, so it gives a board nothing, and on a
+computer <code>int(time.now() / 1 ms)</code> is already one line: a second way to
+write something. The real row is in the board's contract: an optional
+whole clock a board header may give, the C runtime using it, and
+<code>tasks</code> counting in it so that the loop of a board needs no float at
+all. That is one piece of work with a design of its own, beside part C.</p>
+<p>Nothing else joins 0.11.0. Text over several lines, a set, a queue and
+a heap in Zeno, the date and the time of day are good rows, and wait
+for 0.12.0 or after: a release that keeps growing is never checked.</p>
+<h2 id="part-b-a-task-that-waits-in-the-middle-142">Part B: a task that waits in the middle (14.2)</h2>
+<p><strong>The design</strong> is 14.2 of <a href="/docs/plan-9-14/"><code>plan-9-14.md</code></a>: a function
+that can stop in the middle and go on later, made by the compiler into
+an object with its variables as fields and a number for where it is,
+before any engine sees it, running on <code>tasks</code> as it stands.</p>
+<pre><code class="zeno">import tasks
+from board import pin
+
+let led = pin(13)
+let readings: tasks.Queue[int] = tasks.queue(8)
+
+task function blink(period: ms) {
+    while true {
+        led.toggle()
+        wait period                  # the others run meanwhile
+    }
+}
+
+task function report() {
+    var seen = 0
+    while true {
+        wait until readings.count() &gt; 0
+        let reading = readings.get()
+        seen += 1
+        print(seen, reading)
+    }
+}
+
+blink(500 ms)                        # makes the task; nothing of it runs yet
+report()
+tasks.run()</code></pre>
+<p><strong>Settled here.</strong></p>
+<ol>
+<li><strong>No word is taken.</strong> <code>task</code> is read as this only straight before
+   <code>function</code> at the top of a file; today that line is a mistake, so
+   no program changes. <code>wait</code> is read as this only inside a task
+   function, at the start of a statement, when what follows on the
+   line cannot go on an expression statement: a number, a name, a
+   text. <code>wait(x)</code>, <code>wait = 3</code> and <code>wait.x</code> are what they were, and a
+   program's own <code>wait</code> wins. <code>until</code> is read only straight after such
+   a <code>wait</code> with something after it on the line.</li>
+<li><strong>What a task function is.</strong> At the top of a file; not a method,
+   not inside a function, not generic. It gives nothing back and
+   declares no error. <code>return</code> alone ends it.</li>
+<li><strong>A call makes the task.</strong> <code>blink(500 ms)</code> works out its arguments,
+   makes the task and gives a <code>tasks.Task</code>. No line of the body runs
+   at the call: it first runs in <code>tasks.run()</code>, in the order made, as
+   a task of <code>after(0 ms)</code> would. The task takes its arguments, by
+   the rule of a function that is kept (56.8).</li>
+<li><strong><code>wait</code> a time.</strong> The task goes on in the first pass at or after
+   that time from now, never early.</li>
+<li><strong><code>wait until</code> a condition.</strong> The condition is worked out once in
+   each pass, in the task's turn, and the task goes on in the turn
+   where it is true.</li>
+<li><strong>Every <code>wait</code> gives the others their turn.</strong> <code>wait 0 ms</code>, and a
+   condition that is true already, still go on only in the next pass.
+   So a loop with a <code>wait</code> in it starves nobody, and where a task can
+   be left is seen in its text.</li>
+<li><strong>Where <code>wait</code> may stand:</strong> a statement of the task function's own
+   body, also inside <code>while</code>, <code>if</code> and <code>else</code>, <code>case</code>, and a <code>for</code>
+   over numbers. Not inside <code>try</code>, not inside a function written in
+   it, not in an expression, not in a function it calls. Each refusal
+   names what to write. A <code>for</code> over a list with a <code>wait</code> inside is
+   refused in this version, with the loop over numbers as the advice,
+   unless the builder shows it costs nothing new.</li>
+<li><strong>A function that a task function calls cannot wait.</strong> Only the
+   text of a task function shows where it stops. A task function that
+   calls a task function makes a second task (point 3); it does not
+   wait for it.</li>
+<li><strong>A variable used after a <code>wait</code> is kept by the task.</strong> With no
+   collector the task owns it, and one that only looks at something
+   cannot be kept across a <code>wait</code>; the message is the one a kept
+   function gets. A <code>Resource</code> cannot be kept across a <code>wait</code> in this
+   version (59.2: a resource lives in a <code>let</code> or a parameter).</li>
+<li><strong><code>stop()</code> and <code>start()</code>.</strong> A stopped task does not go on.
+    Started, it goes on where it was, its <code>wait</code> beginning anew: a time
+    from now, a condition from the next pass. A task function that has
+    returned is over, and <code>start()</code> on it does nothing.
+    <code>tasks.current()</code> works inside one.</li>
+<li><strong>A place for each call, for good</strong> (68.10). So a task function
+    is called once and loops; the page says so beside its first
+    example, with the loop that waits for an event as the way.</li>
+<li><strong>The loop.</strong> While a task waits for a condition the loop cannot
+    know when it comes, so it sleeps at most <code>1 ms</code>, as with edges.</li>
+<li><strong>How it is built.</strong> A change of the tree after checking, as
+    <code>Reply.cases</code> is: no engine, no target and no runtime learns
+    anything, so it runs wherever <code>tasks</code> runs and is refused where
+    <code>tasks</code> is. The record of uses and the marks of <code>--debug</code> are made
+    from the program as written, so rename, hover and stepping keep
+    their lines.</li>
+</ol>
+<p><strong>The builder says first, before any code:</strong></p>
+<ul>
+<li>what the tree can hold for a variable that is kept and has no value
+  until its line runs: an object has no empty value, and no engine
+  may learn a new kind of field. If it cannot be held, the rule
+  becomes: such a variable is a number, a bool, a text, a list, a
+  dict or <code>T or none</code>, and an object comes in as a parameter. Say
+  which, with the message;</li>
+<li>how a class the compiler makes can be what the loop of
+  <code>library/tasks.zeno</code> holds, whose interface is private to that file;</li>
+<li>how a <code>while</code> with a <code>wait</code> in it is written as steps without a
+  jump, and what <code>break</code>, <code>continue</code> and <code>return</code> become;</li>
+<li>what <code>zeno fmt</code>, the REPL's test for an entry that is whole, and
+  completion do with <code>task function</code> and <code>wait</code>;</li>
+<li>whether <code>tools/same.py</code> holds: a program with no <code>task function</code> is
+  the same byte for byte.</li>
+</ul>
+<p><strong>Tests.</strong> A targets program with the two tasks above and a third that
+ends; the order of turns shown by tasks made due before <code>run</code>, and
+time checked one way only (68.3). The same on the emulated Cortex-M3
+with no collector: a task function that blinks, one that waits for
+edges, ten thousand turns, the pool's high-water the same after 100
+and after 10,000. Each refusal of points 1, 2, 7, 8 and 9 in every
+build. A program with its own <code>task</code> and <code>wait</code> names, in targets.</p>
+<p><strong>The page</strong> is a section of <code>docs/tasks.md</code>, first after "The
+firmware way". The README's row for <code>async</code> and <code>await</code> says what
+Zeno has. The book's chapter on tasks is written with 0.12.0.</p>
+<p><strong>Left for later.</strong> Waiting for another task to end; a <code>wait</code> inside
+<code>try</code>; a <code>Resource</code> across a <code>wait</code>; a <code>for</code> over a list across a
+<code>wait</code>; a method as a task function; a value handed back.</p>
+<h2 id="part-c-the-layout-of-an-object">Part C: the layout of an object</h2>
+<p><code>missing.md</code> part 2: a frame or a register block as a class whose
+fields lie in a promised order, with no gaps, and fields of a few
+bits. It is the next row a board asks for. It is designed when part B
+is accepted, on its own page, and not before: it needs a word on the
+class, and what bytes mean on fifteen targets.</p>
+<h2 id="changes-to-this-plan">Changes to this plan</h2>
+<h3 id="1-part-b-2026-12-08-what-the-tree-can-hold-and-how-the-loop-holds-a-task-function">1. Part B, 2026-12-08: what the tree can hold, and how the loop holds a task function</h3>
+<p>The builder's five answers, ruled yes (decisions 71.2 to 71.4):</p>
+<ol>
+<li><strong>A kept variable</strong> (one used after a <code>wait</code>) is a field of the
+   object the compiler makes, and starts as a value no line can read:
+   zero of a number, a sized int or a quantity; <code>false</code>; <code>""</code>; <code>[]</code>,
+   <code>[:]</code>, a list of a fixed length of its zeros; <code>none</code> for <code>T or
+   none</code>; the first case of an enum whose cases carry nothing. An
+   object, a pin or a value of the board, a function, an enum value
+   whose case carries values and a <code>Resource</code> cannot be kept: refused,
+   with "make it a parameter, or <code>T or none</code>". A parameter is always
+   kept. The page says, beside its first example: a task keeps
+   numbers, texts, lists and <code>or none</code>; anything else is a parameter
+   or a <code>let</code> at the top of the file.</li>
+<li><strong>The loop holds it</strong> through <code>private class Steps is Waiting</code> and
+   <code>private function steps(step: take function(ms, bool) -&gt; ms)</code> in
+   <code>library/tasks.zeno</code>, reached by the join when the program has a
+   task function. One closure owns the object; <code>going = false</code> only
+   works out a <code>wait until</code>'s condition, in <code>Steps.due</code>, so a condition
+   that does not hold is not a turn. The numbers below zero (<code>asks()</code>,
+   <code>over()</code>) and <code>holds()</code> are named in one place, at the top of the
+   part, as functions, so a program with no task function has none.</li>
+<li><strong>Steps without a jump:</strong> one dispatcher loop over <code>self.at</code>; only a
+   statement that holds a <code>wait</code> is cut.</li>
+<li><code>zeno fmt</code>, the REPL and completion learn nothing but the printing
+   of the two forms; the editor and <code>--debug</code> work on the program as
+   written.</li>
+<li><code>tools/same.py</code> must show that a program with no task function is
+   unchanged.</li>
+</ol>
+<p>Settled with them: (a) a <code>wait</code> of a time counts from the clock when
+the <code>wait</code> is reached; (b) a time below zero ends the program as
+<code>after</code> does, and what is not a time after <code>wait</code> or not a bool after
+<code>until</code> is refused by its type, in words that show both forms; (c) the
+condition of <code>wait until</code> cannot raise: a call in it that declares an
+error is refused, with the advice to wait on a variable the task sets
+inside a <code>try</code>; (d) a fault inside a step names the line as written;
+(e) a condition is worked out in the task's turn, so a task made
+earlier that makes it true is seen in the same pass, one made later in
+the next.</p>
+<p>Before the rewrite, the form it makes was written by hand
+(<code>b-by-hand.zeno</code>: three task functions) and ran the same under <code>zeno
+run</code>, the VM, C, firmware, LLVM, no collector, <code>--minimal</code>, the two
+emulated boards and nine targets. Nothing was refused.</p>
+<h2 id="decisions-chapter-70-for-the-builder-to-put-in-decisionsmd">Decisions chapter 70, for the builder to put in <code>decisions.md</code></h2>
+<h2 id="70-after-tasks-releases-that-are-not-asked-for-and-a-task-that-waits">70. After tasks: releases that are not asked for, and a task that waits</h2>
+<p>On 2026-12-08 the tools of 0.10.0 and the module <code>tasks</code> were built
+and accepted. This chapter is what is built next, and why. How is
+<a href="/docs/plan-after-tasks/"><code>plan-after-tasks.md</code></a>.</p>
+<h3 id="701-a-release-is-made-when-it-is-green">70.1 A release is made when it is green</h3>
+<p><strong>The rule.</strong> A release is no longer put to the owner. It is made when
+every part is accepted, every finding is mended, and every workflow
+and both trials are green on the commit.</p>
+<p><strong>Why.</strong> The owner said so on 2026-12-08, after the third time he was
+asked for 0.9.0: do all of it, and do not ask. What he was asked each
+time was already decided by the checks. What still needs his hands is
+written down and passed by.</p>
+<h3 id="702-a-task-that-waits-is-built-as-0120">70.2 A task that waits is built, as 0.12.0</h3>
+<p><strong>The rule.</strong> 14.2 is built: <code>task function</code> and <code>wait</code>.</p>
+<p><strong>Why.</strong> It was put off for three reasons (66.4), and each has an
+answer now. <em>It needs new words:</em> both can be read only where today's
+compiler finds a mistake, so no word is taken from any program.
+<em>What a <code>wait</code> inside a called function means:</em> nothing; it is
+refused, so that where a task stops is always seen in its own text.
+<em>Whether it is needed is seen from programs written with 14.1:</em> they
+are written. A blink with a long and a short pause is two functions or
+a flag, a debounce is a task made stopped and started from another,
+and a task cannot name its own handle. Each is correct and none reads as what it does. And 14.1 found
+that a task's place is kept for good (68.10): a function that loops
+and waits is one place for the life of the program, which is exactly
+what that limit asks a program to be.</p>
+<p><strong>Why it costs no engine anything.</strong> It is a change of the tree into
+what 14.1 already runs. Fifteen targets and four engines learn
+nothing.</p>
+<h3 id="703-a-place-used-again-and-taskswhen-with-no-collector-are-not-built">70.3 A place used again, and <code>tasks.when</code> with no collector, are not built</h3>
+<p><strong>The rule.</strong> Both stay as 68.9 and 68.10 left them.</p>
+<p><strong>Why.</strong> Each needs a value that two may hold, or a function that
+takes an item out of a list at the top of its file. Either is a new
+rule of one owner, the part of the language that took longest to get
+right (chapters 5 and 56). <code>start()</code>, a queue with a task that gets,
+and now a task that waits cover what programs asked of them. They are
+looked at again only if a program written with 0.12.0 cannot be
+written without them.</p>
+<h3 id="704-one-small-row-goes-into-0110-and-no-more">70.4 One small row goes into 0.11.0, and no more</h3>
+<p><strong>The rule.</strong> <code>Reply.cases</code> joins 0.11.0. Every other row waits.</p>
+<p><strong>Why.</strong> Three rows were chosen, as asked for by firmware, needing no
+word, and small. Two of the three were not small once the runtimes
+were read. An enum case as a key of a dict is a new kind of key in
+sixteen runtimes, and a list indexed by <code>int(case)</code> does its work
+today. <code>time.ticks()</code> over <code>time.now()</code> would give a board nothing,
+since it still pays for the float; the whole clock a board needs is a
+change of the board's contract, with a design of its own, beside the
+layout of an object. Both were chosen from the rows of <code>missing.md</code>
+and not from the code. A release that keeps taking rows is never checked;
+0.9.0 stood open for two weeks.</p>
+<h3 id="705-the-layout-of-an-object-comes-after-on-its-own-page">70.5 The layout of an object comes after, on its own page</h3>
+<p><strong>The rule.</strong> Part C is designed when part B is accepted.</p>
+<p><strong>Why.</strong> It is the largest thing a board still lacks, and it is not
+small: a word on a class, bits, and what a byte order means on every
+target. Designing it beside part B would give two half-read designs.</p>
+  <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/plan-after-tasks.md">docs/plan-after-tasks.md</a> in the language repository.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/plan-9-14/"><span>Previous</span>The plan for items 9 to 14</a><a class="next" href="/docs/plan-tools-and-tasks/"><span>Next</span>The plan after the converters: 0.9.0 made ready, the tools, then tasks</a></nav>
+</article>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#the-order-of-the-releases">The order of the releases</a></li><li><a href="#part-a-rows-of-missingmd-that-need-no-word">Part A: rows of missing.md that need no word</a></li><li><a href="#part-b-a-task-that-waits-in-the-middle-142">Part B: a task that waits in the middle (14.2)</a></li><li><a href="#part-c-the-layout-of-an-object">Part C: the layout of an object</a></li><li><a href="#changes-to-this-plan">Changes to this plan</a></li><li><a href="#decisions-chapter-70-for-the-builder-to-put-in-decisionsmd">Decisions chapter 70, for the builder to put in decisions.md</a></li><li><a href="#70-after-tasks-releases-that-are-not-asked-for-and-a-task-that-waits">70. After tasks: releases that are not asked for, and a task that waits</a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

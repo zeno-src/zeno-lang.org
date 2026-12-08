@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The language server · Zeno</title>
-<meta name="description" content="zeno lsp lets an editor show the mistakes in a Zeno file as you type, lay the file out when you save, jump to where a name was declared, and show what a name is. This page says what it does, how to watch it work with no editor at all, and walks…">
+<meta name="description" content="zeno lsp lets an editor show the mistakes in a Zeno file as you type, lay the file out when you save, jump to where a name was declared, show what a name is, offer what can stand where the cursor is, list every use of a name and rename it. This page…">
 <meta property="og:site_name" content="Zeno">
 <meta property="og:title" content="The language server · Zeno">
-<meta property="og:description" content="zeno lsp lets an editor show the mistakes in a Zeno file as you type, lay the file out when you save, jump to where a name was declared, and show what a name is. This page says what it does, how to watch it work with no editor at all, and walks…">
+<meta property="og:description" content="zeno lsp lets an editor show the mistakes in a Zeno file as you type, lay the file out when you save, jump to where a name was declared, show what a name is, offer what can stand where the cursor is, list every use of a name and rename it. This page…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zeno-lang.org/docs/lsp/">
 <meta property="og:locale" content="en_GB">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The language server · Zeno">
-<meta name="twitter:description" content="zeno lsp lets an editor show the mistakes in a Zeno file as you type, lay the file out when you save, jump to where a name was declared, and show what a name is. This page says what it does, how to watch it work with no editor at all, and walks…">
+<meta name="twitter:description" content="zeno lsp lets an editor show the mistakes in a Zeno file as you type, lay the file out when you save, jump to where a name was declared, show what a name is, offer what can stand where the cursor is, list every use of a name and rename it. This page…">
 <meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
 <meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
 <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
@@ -50,18 +50,22 @@
 </header>
 <main id="content">
 <div class="doc-layout">
-<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/" aria-current="page">The language server</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/" aria-current="page">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
 <article class="prose">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
   <h1>The language server</h1>
-  
+  <p class="soon-note"><span class="soon">Partly coming in 0.10</span>Completion, every use of a name and rename are on main and not in a release yet.</p>
   <p><code>zeno lsp</code> lets an editor show the mistakes in a Zeno file as you
 type, lay the file out when you save, jump to where a name was
-declared, and show what a name is. This page says what it does,
+declared, show what a name is, offer what can stand where the
+cursor is, list every use of a name and rename it. This page says
+what it does,
 how to watch it work with no editor at all, and walks through
 <code>src/lsp.rs</code> and <code>src/json.rs</code>.</p>
 <p>Setting up your editor is in <a href="https://github.com/zeno-src/zeno-lang#readme"><code>editors/README.md</code></a>.
-The decisions are 9.10 to 9.13 in <a href="/decisions/"><code>decisions.md</code></a>.</p>
+The decisions are 9.10 to 9.13, 67.11 to 67.16 for completion, and
+67.17 to 67.24 for every use of a name and renaming, in
+<a href="/decisions/"><code>decisions.md</code></a>.</p>
 <h2 id="what-it-is">What it is</h2>
 <p>An editor does not know Zeno. What it can do is start a program, the
 <strong>language server</strong>, and talk to it in a fixed way, the Language
@@ -97,15 +101,26 @@ editor underlines is exactly what <code>zeno check</code> would print.</p>
 <td>answers with the name and its type, such as <code>count: int</code></td>
 </tr>
 <tr>
+<td>what can stand here? (a dot was typed, or the editor's key for it pressed)</td>
+<td>answers with each name that can, its kind and its type</td>
+</tr>
+<tr>
+<td>where is this name used?</td>
+<td>answers with every place it is written, in every file of the program</td>
+</tr>
+<tr>
+<td>may this be renamed? and then: rename it</td>
+<td>answers with the edits, in every file, or says why not</td>
+</tr>
+<tr>
 <td>anything else that wants an answer</td>
 <td>says it has no answer to that</td>
 </tr>
 </tbody>
 </table>
-<p>The two questions about a name are answered for variables,
-parameters, functions, classes, enums and the names of a module. A
-field or a method (<code>p.x</code>) says what it is, and not yet where it was
-declared (17.4).</p>
+<p>The questions about a name are answered for variables, parameters,
+functions, classes, interfaces, enums and their cases, fields and
+methods, and the names of a module.</p>
 <h2 id="watching-it-work">Watching it work</h2>
 <p>You do not need an editor to see the server. <code>editors/talk.py</code> plays
 the editor's part and prints both sides:</p>
@@ -152,8 +167,16 @@ python3 editors/talk.py target/debug/zeno examples/thermostat/main.zeno</code></
 <li><strong><code>definition</code>.</strong> The same place, and the other question: where
    was it declared? On line 31, the line with the <code>let</code>.</li>
 </ol>
-<p>After that the script spoils the layout and asks for the file to be
-laid out, which the last lines of its output show.</p>
+<p>Then the script types <code>let word = "zeno"</code> and <code>print(word.</code>, a line
+that does not parse yet, and asks <code>textDocument/completion</code> at the
+place after the dot. The server answers with the methods of a text:</p>
+<pre><code>&lt;-- {"jsonrpc": "2.0", "id": 6, "result": {"isIncomplete": false, "items": [
+     {"label": "upper", "kind": 2, "detail": "a function", "sortText": "00000"},
+     {"label": "lower", "kind": 2, "detail": "a function", "sortText": "00001"}, ...]}}</code></pre>
+<p><code>kind</code> 2 is a method, as the protocol numbers kinds, and <code>sortText</code>
+keeps the order the server gave. After that the script spoils the
+layout and asks for the file to be laid out, which the last lines of
+its output show.</p>
 <p>A message with an <code>id</code> is a request and gets an answer with the same
 <code>id</code>. A message with none is a notification, and gets none.</p>
 <h2 id="how-it-works">How it works</h2>
@@ -273,6 +296,116 @@ function twice(count: int) -&gt; int {
 }</code></pre>
 <p>the <code>count</code> in the third line goes to the parameter, because that is
 what the checker looked up.</p>
+<h3 id="what-can-stand-here">What can stand here</h3>
+<p>An editor asks <code>textDocument/completion</code> when a dot is typed, and when
+the person presses its key for it. The line being typed does not
+parse, and the checker never sees a file that does not parse. So the
+server makes it parse, in the tokens and not in the text:</p>
+<ol>
+<li><code>with_here</code> puts <code>modules::HERE</code> where the cursor is, in place of
+   the word the cursor touches (<code>port.wr</code> gives <code>port.</code> and the name).
+   The name is spelt <code>zeno..here</code>, and the lexer never gives a name
+   with a dot in it, so no program can write it.</li>
+<li><code>modules::load_mended</code> loads the program from those tokens, and the
+   checker checks it. A bracket the cursor's line leaves open may well
+   be closed on a line below, so this is tried first.</li>
+<li>If that does not parse, <code>mended</code> reads the lines up to the cursor's
+   and the lines after it apart, so that a bracket left open stops at
+   the end of its line, closes the brackets left open there, and the
+   program is loaded again. If it still does not parse, there is no
+   answer.</li>
+</ol>
+<p>The checker notes what it finds where it meets the name, in
+<code>Types::completion</code>:</p>
+<pre><code>ExprKind::Name(name) if name == crate::modules::HERE =&gt; {
+    self.note_scope(env);
+    Ty::Invalid
+}</code></pre>
+<p><code>note_scope</code> walks the scopes from the nearest outward, as <code>env.get</code>
+does, so a parameter that hides a variable at the top is the one that
+is offered. After a dot, <code>field</code>, the one function that works out the
+type of <code>object.name</code>, calls <code>note_members</code>, which reads the same
+declarations and tables <code>field</code> reads: the fields and methods of the
+class, <code>STR_METHODS</code> and its fellows, <code>MODULE_MEMBERS</code>, and
+<code>VALUE_MEMBERS</code> for a pin, a ticker, a serial port and the other values
+of the board.</p>
+<p>A module of the program is the loader's, not the checker's: the loader
+turns <code>shapes.area</code> into the one name <code>shapes.area</code>, and refuses a name
+the module does not have. So after <code>shapes.</code> the loader says what the
+module gives (<code>Loaded::reached</code>), without what it keeps to itself, and
+the checker says the type of each. The loader also says which names
+the file imports with <code>from</code>, so that <code>area</code> is offered as the file
+writes it, and not as <code>shapes.area</code>.</p>
+<p>Nothing of this changes what the editor is shown as mistakes: those
+come from the text as it is, in <code>publish</code>.</p>
+<h3 id="every-use-of-a-name-and-renaming">Every use of a name, and renaming</h3>
+<p>"Find all references" asks <code>textDocument/references</code>; "rename symbol"
+asks <code>textDocument/prepareRename</code> when the key is pressed, and
+<code>textDocument/rename</code> with the new name. All three are answered in
+<code>src/uses.rs</code>, from the same record <code>meaning</code> reads, made whole for
+this (13.6):</p>
+<ul>
+<li><strong>Every kind of place a name stands is in the record.</strong> Besides a
+  name read as an expression, the checker notes a type (<code>p: Point</code>,
+  <code>-&gt; Shape</code>, <code>list[Shape]</code>, <code>is Shape</code>), a field or a method read,
+  called or assigned, the name of a named argument (<code>Box(side=2.0)</code>
+  is a use of the field <code>side</code>), a case in a <code>match</code>, what a pattern
+  binds, <code>except ... as</code>. Each knows where its declaration is: a field
+  keeps the place of its name, as a parameter, a function, a case and
+  <code>except ... as</code> do (<code>ast::At</code>). <code>Types::declarations</code> lists every
+  declaration, those that are no variables too, and <code>Types::links</code>
+  says which function of a class gives which function of an
+  interface.</li>
+<li><strong>Some places are worked out from the tokens.</strong> A <code>let</code>, a <code>var</code>, a
+  <code>const</code>, a class, an enum, an interface and a loop's variable are
+  noted where their statement starts: the name is the first name
+  written on that line from there, which the grammar fixes.
+  <code>shapes.area</code> is noted at <code>shapes</code>, and the name is the one after
+  the dots. <code>from shapes import area</code> is gone from the program the
+  checker sees, so the loader says where each such name is written
+  (<code>Loaded::imported</code>).</li>
+<li><strong>Every file of the program is read.</strong> A function of <code>shapes.zeno</code>
+  asked about in <code>shapes.zeno</code> has its uses in the files that import
+  it, and nothing in <code>shapes.zeno</code> leads to them. So the program is
+  loaded from each of its starts: the <code>main.zeno</code> of its folder, or in
+  a package every file of the folder; the file asked about; every
+  file that holds a test, since a test is checked only when its own
+  file is the start; and every other file of the folder that none of
+  those reaches, since it may be a program of its own that imports
+  the same module.</li>
+<li><strong>A function of an interface is one name with its classes.</strong>
+  <code>area</code> of <code>interface Shape</code> and the <code>area</code> of each class that is a
+  <code>Shape</code> are found and renamed together. <code>release</code>, which <code>Resource</code>
+  asks for, is not renamed.</li>
+<li><strong>A name inside an f-string.</strong> The tokens inside <code>{ }</code> all have the
+  string's place, so the record has "a use spelt <code>x</code>, at this
+  string". <code>uses.rs</code> reads the names inside the string from its
+  written text. If every use at the string spelt <code>x</code> means the one
+  thing, and there are as many as there are names spelt <code>x</code> inside,
+  each of them is that thing. Otherwise (<code>{x} and {p.x}</code>) the string's
+  names cannot be told apart, and a rename that needs them is refused,
+  with the line.</li>
+</ul>
+<p><strong>A rename is whole, or it is refused.</strong> It is refused before a new
+name is typed when the name comes with Zeno, is in a package the
+program needs, is a type parameter, or when a start that reaches the
+name's file has a mistake: the record of a program with a mistake is
+not whole. A start with a mistake that does not reach that file is
+left out. Then the edits
+are made in memory, and the program is loaded and checked again from
+every start. It must have no mistake, and every name must mean what it
+meant: the record after the edits, moved by the edits, must be the
+record before.</p>
+<pre><code>let before = record.meanings(&amp;moved);
+let now = after.meanings(&amp;|at: &amp;Place| at.clone());
+if let Some((at, _)) = before.symmetric_difference(&amp;now).next() {
+    return Err(format!("renaming `{}` to `{new}` would change what a name means, ..."));
+}</code></pre>
+<p>So a new name that hides another, or is hidden by one, is refused even
+where the program would still check, and a kind of place nobody listed
+shows up as a mistake and is refused too. The answer is the edits; the
+editor makes them, also in files that are not open, and the server
+writes no file.</p>
 <h3 id="where-a-mistake-is">Where a mistake is</h3>
 <p>The checker gives a line and a column, both from 1, counted in
 characters. The protocol wants them from 0, and counts a character as
@@ -281,17 +414,15 @@ that sum, and stretches the mark to the end of the word, because the
 checker gives only where a mistake starts.</p>
 <h2 id="what-is-left-out">What is left out</h2>
 <ul>
-<li><strong>Where a field or a method was declared.</strong> Resting the mouse on
-  the <code>x</code> of <code>p.x</code> says <code>x: int</code>, and on <code>queue.put</code> what <code>put</code> takes
-  and returns: the checker notes each read of a field with its type
-  (<code>Checker::field_used</code>, and <code>at</code> in <code>ExprKind::Field</code> is where the
-  name is written). "Go to declaration" on a field still gets no
-  answer, because a field does not yet keep where it was written
-  (17.4).</li>
-<li><strong>Names in other places than code.</strong> A type after a colon
-  (<code>p: Point</code>), a case in a <code>match</code>, and a name inside an <code>f"..."</code>
-  text get no answer either.</li>
-<li><strong>Completion and rename</strong> (9.11).</li>
+<li><strong>Renaming a module with its file, and a type parameter.</strong> Both
+  are refused, with a message that says so. So is a name after
+  <code>except</code> or <code>raises</code>, which the record does not hold yet: the
+  check after the edits finds the mistake it would leave.</li>
+<li><strong>A list of what a file declares</strong>, for the editor's outline.</li>
+<li><strong>Completion in a file that cannot be mended</strong>, the words of the
+  language, the parameters of a call shown as it is typed, and the
+  parameters and result of a built-in method (it shows "a function",
+  in hover and completion alike).</li>
 <li><strong>Colours from the server.</strong> A grammar in the editor does that
   (9.13).</li>
 <li><strong>Changes sent piece by piece.</strong> The editor sends the whole text
@@ -322,12 +453,18 @@ checker gives only where a mistake starts.</p>
    <code>a_program_in_several_files_is_checked_from_the_editor_s_text</code>.
    <code>shapes.zeno</code> in it is on no disk. Which three lines of the server
    make that work?</li>
-<li>Add a method to <code>handle</code>: answer <code>textDocument/references</code> with
-   every place the name under the cursor is used. <code>Types::uses()</code> has
-   all of them: the ones you want have the same <code>declared</code> as the one
-   <code>meaning</code> found. Add <code>("referencesProvider", Json::Bool(true))</code> to
-   the capabilities, and try it in your editor or with a line more in
-   <code>talk.py</code>.</li>
+<li>In <code>editors/talk.py</code>, change the line being typed to
+   <code>print(word.up</code>. What does the server offer now, and why is it the
+   same list? (Who narrows it to <code>upper</code>?) Then change it to
+   <code>let = word.</code>. Why is there no answer at all?</li>
+<li>In the test <code>every_kind_of_place_a_name_stands_is_renamed</code>, rename
+   <code>side</code> the field and <code>side</code> the parameter. Which places change for
+   each, and which line of the checker told them apart?</li>
+<li>Write a program where renaming a variable to <code>total</code> would make a
+   use of another <code>total</code> mean it. What does the server say? Take the
+   comparison of the two records out of <code>rename</code> in <code>src/uses.rs</code>:
+   does the program still check after the rename, and what does it
+   print now?</li>
 <li><code>Json::Object</code> keeps its members in a <code>Vec</code> and not in a
    <code>HashMap</code>. Find the test in <code>src/json.rs</code> that would fail with a
    <code>HashMap</code>, and say why.</li>
@@ -342,7 +479,7 @@ checker gives only where a mistake starts.</p>
    file does the mistake show?</li>
 </ol>
   <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/lsp.md">docs/lsp.md</a> in the language repository.</p>
-  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/format/"><span>Previous</span>The formatter</a><a class="next" href="/docs/audit/"><span>Next</span>The audit: unambiguous and intuitive</a></nav>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/format/"><span>Previous</span>The formatter</a><a class="next" href="/docs/debugging/"><span>Next</span>Stepping through a .zeno file: zeno build --debug</a></nav>
 </article>
 <aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#what-it-is">What it is</a></li><li><a href="#watching-it-work">Watching it work</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-is-left-out">What is left out</a></li><li><a href="#things-to-try">Things to try</a></li></ul></aside>
 </div>

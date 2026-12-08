@@ -309,10 +309,14 @@ def toc_html(tokens, depth=2):
 
 # Pages about work on main that no release has yet, and the release it is
 # coming in. Take an entry out when that version is published.
-UNRELEASED = {}
+UNRELEASED = {"inline": "0.9", "convert": "0.9", "convert-c": "0.9", "convert-js": "0.9", "convert-java": "0.9",
+              "debugging": "0.10", "repl": "0.10", "tasks": "0.11"}
 # The same for a page that is only partly new: the label, and what to say.
 # Empty it, and UNRELEASED_TARGETS, when the release with them is published.
-UNRELEASED_PARTS = {}
+UNRELEASED_PARTS = {
+    "lsp": ("Partly coming in 0.10", "Completion, every use of a name and rename are on main and not in a release yet."),
+    "enum-numbers": ("Partly coming in 0.11", "<code>Reply.cases</code> is on main and not in a release yet."),
+}
 # Examples that need what no release has yet, and what to say under each.
 UNRELEASED_EXAMPLES = {}
 # Targets of `zeno build --target` that are on main and in no release yet.
@@ -342,8 +346,8 @@ DOC_GROUPS = [
      ["interpreter", "vm", "compiler", "llvm", "minimal"]),
     ("Memory", "A collector, owners, and a fixed pool.",
      ["memory", "ownership", "no-collector", "pool", "text", "temporaries", "one-owner", "enums-and-none", "functions-and-errors", "memory-modes"]),
-    ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units.",
-     ["firmware", "board", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "enum-numbers", "units-made"]),
+    ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units, and tasks that take turns.",
+     ["firmware", "board", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "enum-numbers", "units-made", "tasks"]),
     ("The type system", "Generics, interfaces and what a module keeps to itself.",
      ["generics", "interfaces", "private"]),
     ("Memory by hand", "Pointers and registers, inside unsafe blocks.",
@@ -354,10 +358,10 @@ DOC_GROUPS = [
      ["modules", "using-packages", "registry"]),
     ("The web", "A program in a web page, built to WebAssembly.",
      ["web", "playground"]),
-    ("Other languages", "The program written in fifteen other languages, from JavaScript to Kotlin, the libraries of Python, JavaScript, Java, Ruby, PHP, Lua, C# and C used from Zeno, another language's code in a Zeno file, and a file of Python or of C written again as Zeno.",
-     ["targets", "python", "node", "java", "ruby", "php", "lua", "csharp", "c", "inline", "convert", "convert-c"]),
-    ("Tools", "Installers, packages for apt, Homebrew and the rest, releases, tests, the formatter and the language server.",
-     ["install", "packages", "release", "new", "testing", "format", "lsp"]),
+    ("Other languages", "The program written in fifteen other languages, from JavaScript to Kotlin, the libraries of Python, JavaScript, Java, Ruby, PHP, Lua, C# and C used from Zeno, another language's code in a Zeno file, and a file of Python, C, JavaScript, TypeScript or Java written again as Zeno.",
+     ["targets", "python", "node", "java", "ruby", "php", "lua", "csharp", "c", "inline", "convert", "convert-c", "convert-js", "convert-java"]),
+    ("Tools", "Installers, packages for apt, Homebrew and the rest, releases, tests, the formatter, the language server, a debugger and a prompt.",
+     ["install", "packages", "release", "new", "testing", "format", "lsp", "debugging", "repl"]),
     ("The audit and 0.1", "Every feature checked, the gaps real programs found, and what 0.1 holds.",
      ["audit", "gaps", "version-0.1", "found-by-the-book"]),
 ]
@@ -814,12 +818,15 @@ DONE = [
     ("Another language in a Zeno file (0.9, not released yet)", "<code>inline c { }</code>, <code>inline python { }</code> and <code>inline node { }</code>: code of another language kept as it was written, and called. A block of C is part of the program's C in every C build, and holds assembly too.", "inline"),
     ("A file of Python written as Zeno (0.9, not released yet)", "<code>zeno convert shop.py</code> writes <code>shop.zeno</code>: what it can say in Zeno as Zeno, the rest kept in an <code>inline python</code> block, so that what it writes always runs and prints what the Python printed.", "convert"),
     ("A file of C written as Zeno (0.9, not released yet)", "<code>zeno convert meter.c</code> writes <code>meter.zeno</code> with C's numbers bit for bit: <code>uint8_t</code> to <code>uint32_t</code> go round as in C, structs are classes copied where C copies, and what it cannot write stays C in an <code>inline c</code> block.", "convert-c"),
+    ("JavaScript, TypeScript and Java written as Zeno (0.9, not released yet)", "<code>zeno convert</code> reads <code>.js</code>, <code>.ts</code> and <code>.java</code> files too, and keeps what it cannot write in an <code>inline node</code> or <code>inline java</code> block.", "convert-js"),
+    ("A debugger on the lines of the program (0.10, not released yet)", "<code>zeno build --debug</code>: gdb stops on a line of the <code>.zeno</code> file, on a computer and on a board, and shows its variables.", "debugging"),
+    ("A prompt to try things at (0.10, not released yet)", "<code>zeno repl</code> runs each line as it is typed, in one program that grows; the editor completes names, finds every use of one, and renames it.", "repl"),
+    ("Tasks that take turns (0.11, not released yet)", "<code>import tasks</code>: functions run every so often, after a time, when a queue has something, or when a pin's edges came, one at a time, in every build and on a board. <code>Reply.cases</code> walks the cases of an enum.", "tasks"),
+    ("A task that waits (0.12, not released yet)", "<code>task function blink() { ... wait 500 ms ... wait until ready ... }</code>: one function that the loop runs in steps, each <code>wait</code> giving the others their turns, on a board with no collector too.", "tasks"),
 ]
 NEXT = [
-    ("Now", "TypeScript and JavaScript written as Zeno", "<code>zeno convert</code> for TypeScript and JavaScript, with what it cannot read left in an <code>inline node</code> block."),
+    ("Now", "The layout of an object", "A class laid out as the hardware's registers and packets lay theirs: packed, with fields of a few bits."),
     ("Next", "On a real board", "Everything the board module has was tried on two emulated boards. No program of Zeno's has run on real hardware yet."),
-    ("Planned", "Tools", "Lines of the program in a debugger, completion and rename in the editor, and a prompt to try things at."),
-    ("Planned", "Tasks, async and await", "Several things at once: servers and networking."),
     ("Planned", "Called from C", "A Zeno function handed to C, and to the other languages, for callbacks."),
 ]
 

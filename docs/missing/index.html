@@ -50,7 +50,7 @@
 </header>
 <main id="content">
 <div class="doc-layout">
-<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/" aria-current="page">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/" aria-current="page">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
 <article class="prose">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
   <h1>What Zeno does not have yet, and what to do about each</h1>
@@ -110,7 +110,7 @@ release (<a href="/docs/release/"><code>release.md</code></a>).</p>
 </tr>
 <tr>
 <td>3</td>
-<td>An enum case with a number: <code>Ack = 6</code>. <strong>Done</strong> (<a href="/docs/enum-numbers/"><code>enum-numbers.md</code></a>); a loop over the cases is left</td>
+<td>An enum case with a number: <code>Ack = 6</code>. <strong>Done</strong> (<a href="/docs/enum-numbers/"><code>enum-numbers.md</code></a>); a loop over the cases (<strong>done</strong> for 0.11.0, <code>Reply.cases</code>, decision 69.1)</td>
 <td>medium</td>
 <td>Every protocol and every register field is a number with a name</td>
 </tr>
@@ -170,25 +170,32 @@ release (<a href="/docs/release/"><code>release.md</code></a>).</p>
 </tr>
 <tr>
 <td>13</td>
-<td>Tools: tests of a compiled program (<strong>done</strong>, <code>zeno test --build</code>, <a href="/docs/testing/"><code>testing.md</code></a>, decision 60.2) and a message on <code>assert</code> (<strong>done</strong>, decision 60.1); step through a <code>.zeno</code> file in gdb, completion and rename in the editor, a REPL (<strong>put off</strong>, 2026-11-19)</td>
+<td>Tools: tests of a compiled program (<strong>done</strong>, <code>zeno test --build</code>, <a href="/docs/testing/"><code>testing.md</code></a>, decision 60.2) and a message on <code>assert</code> (<strong>done</strong>, decision 60.1); step through a <code>.zeno</code> file in gdb (<strong>done</strong>, <code>zeno build --debug</code>, <a href="/docs/debugging/"><code>debugging.md</code></a>, decisions 67.1 to 67.10); completion in the editor (<strong>done</strong>, <a href="/docs/lsp/"><code>lsp.md</code></a>, decisions 67.11 to 67.16); every use of a name and renaming it in the editor (<strong>done</strong>, <a href="/docs/lsp/"><code>lsp.md</code></a>, decisions 67.17 to 67.24); a REPL (<strong>done</strong>, <code>zeno repl</code>, <a href="/docs/repl/"><code>repl.md</code></a>, decisions 67.25 to 67.31)</td>
 <td>medium, in pieces</td>
 <td>Each is small by itself</td>
 </tr>
 <tr>
 <td>14</td>
-<td>More than one thing at a time: tasks, threads, <code>async</code> (<strong>put off</strong>, 2026-11-19; designed in the plan)</td>
+<td>More than one thing at a time: tasks that take turns (<strong>done</strong> for 0.11.0, the module <code>tasks</code>, <a href="/docs/tasks/"><code>tasks.md</code></a>, decisions 68.2 to 68.14); a task that waits in the middle (<strong>done</strong> for 0.12.0, <code>task function</code> and <code>wait</code>, chapter 71), threads, <code>async</code></td>
 <td>very large</td>
-<td>Last, because it touches memory, errors and every engine</td>
+<td>Threads and <code>async</code> are not planned (<a href="/docs/plan-after-tasks/"><code>plan-after-tasks.md</code></a>, 70.3)</td>
 </tr>
 </tbody>
 </table>
 <p>Items 1 to 8 are built, and went out in 0.7.0. How items 9 to 14 are
 to be built, part by part, with the ways of writing each that were
-weighed, is in <a href="/docs/plan-9-14/"><code>plan-9-14.md</code></a>. Items 9 to 12 are
-being built in full, and of item 13 the tests of a compiled program
-and the message on <code>assert</code>. The other tools of item 13 and the whole
-of item 14 are put off: their designs are in the plan, ready for when
-they are taken up.</p>
+weighed, is in <a href="/docs/plan-9-14/"><code>plan-9-14.md</code></a>. Items 9 to 12 were
+built in full and went out in 0.8.0, and of item 13 the tests of a
+compiled program and the message on <code>assert</code>. The other tools of item
+13 and the whole of item 14 were put off then. They were taken up on
+2026-12-08: the four tools, and after them the first half of item 14,
+the module <code>tasks</code>, are planned in
+<a href="/docs/plan-tools-and-tasks/"><code>plan-tools-and-tasks.md</code></a>, and chapter 66
+of the decisions says why they come next.
+What comes after them (one small row for 0.11.0, a task that waits
+in the middle as 0.12.0, then the layout of an object) is planned in
+<a href="/docs/plan-after-tasks/"><code>plan-after-tasks.md</code></a>, with its reasons in
+chapter 70.</p>
 <p>Calling C from Zeno belongs between 7 and 8. It is being built
 elsewhere, as the third version of the bridges to other languages, so
 it is not on this list. What matters for firmware is that it works in
@@ -197,13 +204,17 @@ C.</p>
 <p>Another language's code written in a <code>.zeno</code> file was not on this
 list either. It was asked for on 2026-11-23, in place of making Zeno
 a superset of the big languages, and is built for 0.9.0: an <code>inline
-c</code>, <code>inline python</code> or <code>inline node</code> block (<a href="/docs/inline/"><code>inline.md</code></a>,
+c</code>, <code>inline python</code>, <code>inline node</code> or <code>inline java</code> block (<a href="/docs/inline/"><code>inline.md</code></a>,
 chapter 61). A block of C is part of the program's C in every build
 that writes C, firmware included. What it leaves for later is at the
-end of that page. <code>zeno convert</code> rewrites a file of Python or of C as Zeno
-and keeps what it cannot read in a block (<a href="/docs/convert/"><code>convert.md</code></a>,
-chapter 62; <a href="/docs/convert-c/"><code>convert-c.md</code></a>, chapter 63). TypeScript and
-JavaScript are the next languages it is to read.</p>
+end of that page. <code>zeno convert</code> rewrites a file of Python, C,
+JavaScript, TypeScript or Java as Zeno and keeps what it cannot read in
+a block (<a href="/docs/convert/"><code>convert.md</code></a>, chapter 62;
+<a href="/docs/convert-c/"><code>convert-c.md</code></a>, chapter 63;
+<a href="/docs/convert-js/"><code>convert-js.md</code></a>, chapter 64;
+<a href="/docs/convert-java/"><code>convert-java.md</code></a>, chapter 65). It stops at those
+five for now: a converter keeps what it cannot write in a block, and
+there is no block of C++ or of Rust (decision 66.1).</p>
 <h2 id="1-on-a-board">1. On a board</h2>
 <table>
 <thead>
@@ -252,7 +263,7 @@ JavaScript are the next languages it is to read.</p>
 <tr>
 <td><strong><code>time.now()</code> is a float of milliseconds</strong></td>
 <td>C: a <code>uint32_t</code> of ticks</td>
-<td>Give a whole number of ticks beside it, after <code>u64</code></td>
+<td>A change of the board's contract, not a function beside <code>now()</code>: an optional whole clock a board header may give, the C runtime using it, and <code>tasks</code> counting in it, so that the loop of a board needs no float. Over <code>time.now()</code> it would still pay for the float; on a computer <code>int(time.now() / 1 ms)</code> is one line. What each runtime has is in <a href="/docs/plan-after-tasks/"><code>plan-after-tasks.md</code></a> (A3). Beside the layout of an object</td>
 </tr>
 <tr>
 <td><strong>Never run on hardware.</strong> The STM32 header in <a href="/docs/board/"><code>board.md</code></a> was written and not tried. Since chapter 51 every example runs on an ARM Cortex-M3 that QEMU emulates, which tries the C on a real processor's instructions, and since chapter 52 a second board folder drives that chip's own pin, timer and UART registers as far as QEMU emulates them. Neither is a real board</td>
@@ -344,9 +355,9 @@ JavaScript are the next languages it is to read.</p>
 </thead>
 <tbody>
 <tr>
-<td>~~An enum case with a number, an enum from a number~~, a loop over the cases</td>
+<td>~~An enum case with a number, an enum from a number, a loop over the cases~~</td>
 <td>C, C++, Java, Rust, Go (<code>iota</code>)</td>
-<td><strong>Done</strong> (chapter 35): <code>Ack = 6</code>, <code>int(Ack)</code>, <code>Reply(6)</code> gives a <code>Reply or none</code>. The loop over the cases is next</td>
+<td><strong>Done</strong> (chapter 35): <code>Ack = 6</code>, <code>int(Ack)</code>, <code>Reply(6)</code> gives a <code>Reply or none</code>; for 0.11.0 <code>Reply.cases</code>, every case as a list (69.1)</td>
 </tr>
 <tr>
 <td>~~<strong>Several values from one function</strong>, and <code>a, b = b, a</code>~~</td>
@@ -362,6 +373,11 @@ JavaScript are the next languages it is to read.</p>
 <td>~~<strong>Bounds</strong>~~ (3.16d)</td>
 <td>Rust traits, Java, Go, C++ concepts</td>
 <td><strong>Done</strong> (58.3): <code>function largest[T is Ordered]</code> moves the error from inside the generic to the call. <code>Ordered</code> comes with Zeno</td>
+</tr>
+<tr>
+<td>~~<strong>A fault of the checker:</strong> a generic class that is never made, whose method passes a list of its own <code>T</code> to a generic function, was refused~~</td>
+<td></td>
+<td><strong>Mended</strong> for 0.11.0 (68.15): a generic that nothing uses is checked once with its types standing for anything, and a <code>list</code> of that now says nothing of the other generic's <code>T</code>, as the thing itself already did. The program that showed it is below this table</td>
 </tr>
 <tr>
 <td>~~<strong>Generic interfaces</strong>~~ (10.10)</td>
@@ -411,7 +427,7 @@ JavaScript are the next languages it is to read.</p>
 <tr>
 <td><strong>A key of a dict that is not a str or an int</strong>: an enum case, a float</td>
 <td>All</td>
-<td>Enum cases, once they can be numbers. Floats: leave</td>
+<td>Enum cases: later, with the next change that touches every runtime's dict. It is a third kind of key in sixteen runtimes (the interpreter, the VM, the C runtime, twelve targets), since each prints a dict and gives its keys from the value; the design is kept in <a href="/docs/plan-after-tasks/"><code>plan-after-tasks.md</code></a> (A2). Today a list indexed by <code>int(case)</code>, made from <code>Reply.cases</code>, does the work (<a href="/docs/enum-numbers/"><code>enum-numbers.md</code></a>). Floats: leave</td>
 </tr>
 <tr>
 <td><strong>A second name for a type</strong> (<code>type Volts = float</code>)</td>
@@ -424,9 +440,9 @@ JavaScript are the next languages it is to read.</p>
 <td><strong>Done</strong> in 0.8.0: <a href="/docs/inner-functions/"><code>inner-functions.md</code></a>, <a href="/docs/method-values/"><code>method-values.md</code></a>. Two functions inside that call each other and use variables around them are left (56.18)</td>
 </tr>
 <tr>
-<td><strong>More than one thing at a time</strong>: threads, tasks, <code>async</code> and <code>await</code>, channels</td>
+<td>~~<strong>More than one thing at a time</strong>: tasks that take turns~~; threads, <code>async</code> and <code>await</code>, channels</td>
 <td>All seven, each its own way</td>
-<td>Last and largest. Choose one model, and choose the one a board can run: tasks that take turns, with a queue between them. The README's <code>async</code> row waits for this</td>
+<td><strong>Done</strong> for 0.11.0 as the one model a board can run: tasks that take turns, with a queue between them (<code>import tasks</code>, <a href="/docs/tasks/"><code>tasks.md</code></a>, chapter 68). A task that waits in the middle (14.2) is <strong>done</strong> for 0.12.0: <code>task function</code> and <code>wait</code> (chapter 71). Left, and not built (70.3): <strong><code>tasks.when</code> with no collector</strong>, which needs a value two may hold (68.9); <strong>a task's place used again</strong>, which needs a function to give up an item of a list at the top of its file (68.10); a task due on every pass; sleeping with the processor stopped until the next interrupt; <code>tasks</code> on a page; two processors at once</td>
 </tr>
 <tr>
 <td><strong>Something that gives its values one at a time</strong> (<code>yield</code>)</td>
@@ -445,6 +461,20 @@ JavaScript are the next languages it is to read.</p>
 </tr>
 </tbody>
 </table>
+<p>The program that shows the fault of the checker above (<code>zeno check</code>
+refuses it at line 10):</p>
+<pre><code class="zeno">function largest[T is Ordered](items: list[T]) -&gt; T {
+    return items[0]
+}
+function smaller[T is Ordered](a: T, b: T) -&gt; T {
+    return a
+}
+class Range[T is Ordered] {
+    low: T
+    function clamp(self, x: T) -&gt; T {
+        return smaller(largest([self.low, x]), x)
+    }
+}</code></pre>
 <h2 id="4-the-library">4. The library</h2>
 <table>
 <thead>
@@ -535,14 +565,14 @@ JavaScript are the next languages it is to read.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>A debugger.</strong> The C that a build writes has no <code>#line</code>, so gdb steps through the C and not the <code>.zeno</code> file</td>
+<td>~~<strong>A debugger.</strong>~~ <strong>Done</strong> for 0.10.0: <code>zeno build --debug</code> marks each statement of the C with its line of Zeno, and gdb steps through the <code>.zeno</code> file, on a computer and on the emulated board (<a href="/docs/debugging/"><code>debugging.md</code></a>). Left: debug information through LLVM, and a value shown as Zeno writes it</td>
 <td>All seven</td>
-<td>Build the <code>#line</code> marks, in a <code>--debug</code> build only. It is small, and gdb, lldb and every probe for a board then work as they are</td>
+<td></td>
 </tr>
 <tr>
-<td><strong>A REPL.</strong> The README names one</td>
+<td>~~<strong>A REPL.</strong>~~ <strong>Done</strong> for 0.10.0: <code>zeno repl</code> checks each entry with those before it and runs only the new lines (<a href="/docs/repl/"><code>repl.md</code></a>). Left: editing the line, stopping an entry without ending the REPL, a REPL in the playground</td>
 <td>Python, JavaScript, Java</td>
-<td>Small with the interpreter. Build it</td>
+<td></td>
 </tr>
 <tr>
 <td><strong>Tests of a compiled program</strong>, a message on <code>assert</code>, something run before each test (10.21)</td>
@@ -555,9 +585,9 @@ JavaScript are the next languages it is to read.</p>
 <td>Later</td>
 </tr>
 <tr>
-<td><strong>In the editor: completion, rename, every use of a name, going to a field</strong> (9.11, 17.4)</td>
+<td><strong>In the editor: rename, every use of a name, going to a field</strong> (9.11, 17.4): <strong>done</strong> for 0.10.0, with completion (<a href="/docs/lsp/"><code>lsp.md</code></a>, 67.11 to 67.24). Left: renaming a module with its file, and a type parameter</td>
 <td>All</td>
-<td>Completion first. It is what people notice is missing</td>
+<td>Done</td>
 </tr>
 <tr>
 <td><strong>The VS Code extension is a folder to copy</strong>, and not in the Marketplace</td>
@@ -874,7 +904,7 @@ that comes with it.</p>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>no</td>
+<td>tasks that take turns (0.11.0)</td>
 </tr>
 <tr>
 <td>Modules and packages</td>
@@ -918,7 +948,7 @@ that comes with it.</p>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>yes, no completion</td>
+<td>yes, with completion, every use of a name and rename (0.10.0)</td>
 </tr>
 <tr>
 <td>A debugger that shows the source</td>
@@ -929,7 +959,7 @@ that comes with it.</p>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>no</td>
+<td>yes, through C (0.10.0)</td>
 </tr>
 <tr>
 <td>A REPL</td>
@@ -940,7 +970,7 @@ that comes with it.</p>
 <td>yes</td>
 <td>no</td>
 <td>no</td>
-<td>no</td>
+<td>yes (0.10.0)</td>
 </tr>
 <tr>
 <td>Calls C</td>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The REPL: zeno repl · Zeno</title>
+<meta name="description" content="zeno repl lets you type Zeno a line at a time, and each line runs as soon as it is typed. It is for trying a function, seeing what a value is, or finding out what a part of the library does, without writing a file first. This page says how it…">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="The REPL: zeno repl · Zeno">
+<meta property="og:description" content="zeno repl lets you type Zeno a line at a time, and each line runs as soon as it is typed. It is for trying a function, seeing what a value is, or finding out what a part of the library does, without writing a file first. This page says how it…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/docs/repl/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The REPL: zeno repl · Zeno">
+<meta name="twitter:description" content="zeno repl lets you type Zeno a line at a time, and each line runs as soon as it is typed. It is for trying a function, seeing what a value is, or finding out what a part of the library does, without writing a file first. This page says how it…">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/docs/repl/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/" aria-current="page">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="doc-layout">
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/" aria-current="page">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<article class="prose">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
+  <h1>The REPL: zeno repl</h1>
+  <p class="soon-note"><span class="soon">Coming in 0.10</span>This is on <a href="https://github.com/zeno-src/zeno-lang">main</a> and not in a release yet: build Zeno from source to try it, or wait for 0.10.</p>
+  <p><code>zeno repl</code> lets you type Zeno a line at a time, and each line runs as
+soon as it is typed. It is for trying a function, seeing what a value
+is, or finding out what a part of the library does, without writing a
+file first. This page says how it behaves, the one rule where it
+differs from a file, and walks through <code>src/repl.rs</code>.</p>
+<p>The decisions are 67.25 to 67.31 in <a href="/decisions/"><code>decisions.md</code></a>.</p>
+<h2 id="a-first-session">A first session</h2>
+<pre><code>$ zeno repl
+&gt; 1 + 2
+3
+&gt; let names = ["Ada", "Bo"]
+&gt; names
+["Ada", "Bo"]
+&gt; function greet(name: str) -&gt; str {
+.     return f"Hi {name}"
+. }
+.
+&gt; greet("Ada")
+"Hi Ada"
+&gt; import math
+&gt; math.sqrt(2.0)
+1.4142135623730951</code></pre>
+<p>A line that leaves no bracket open is an <strong>entry</strong>, and runs at once. A
+line that leaves a <code>{</code>, a <code>(</code> or a <code>[</code> open begins an entry of several
+lines: the prompt becomes <code>.</code> and stays so until the brackets are
+closed <strong>and an empty line</strong> is typed. That empty line is what lets two
+functions be one entry, and an <code>else</code> or an <code>except</code> begin on the line
+after a <code>}</code>.</p>
+<p>An entry that is an expression shows its value, as a list shows the
+items in it, so a text has its quotes. <code>none</code> shows nothing, so
+<code>print("hi")</code> shows only what it prints. The end of the input ends the
+REPL: Ctrl-D, or Ctrl-Z and Enter on Windows. So does <code>program.exit(n)</code>,
+with that number. There is no word that ends it and no commands of its
+own: a name such as <code>exit</code> is a program's to declare.</p>
+<h2 id="the-one-rule-where-it-differs-from-a-file">The one rule where it differs from a file</h2>
+<p><strong>A name declared again takes the place of the old one for every entry
+after it.</strong> A function entered before it goes on meaning the old one,
+since that is what it was checked against:</p>
+<pre><code>&gt; let rate = 2
+&gt; function cost(n: int) -&gt; int {
+.     return n * rate
+. }
+.
+&gt; let rate = 3
+&gt; cost(10)
+20
+&gt; rate
+3</code></pre>
+<p>In a file, <code>rate</code> declared twice at the top is a mistake. In the REPL
+the second <code>rate</code> is a new name, and <code>cost</code> still means the first.</p>
+<p><strong>A function can call only what was entered before it.</strong> In a file, a
+function may call one written further down. In the REPL the one further
+down has not been typed yet, so two functions that call each other go
+in one entry:</p>
+<pre><code>&gt; function even(n: int) -&gt; bool {
+.     if n == 0 {
+.         return true
+.     }
+.     return odd(n - 1)
+. }
+. function odd(n: int) -&gt; bool {
+.     if n == 0 {
+.         return false
+.     }
+.     return even(n - 1)
+. }
+.
+&gt; even(10)
+true</code></pre>
+<p>Everything else is what it is in a file. Each entry is checked
+together with every entry kept before it, by the same checker <code>zeno
+run</code> uses, so a mistake that a file would show the REPL shows too.</p>
+<h2 id="mistakes-and-errors">Mistakes and errors</h2>
+<p>A <strong>mistake the checker finds</strong> is shown as <code>zeno check</code> shows it, with
+the line counted in the entry, and the entry leaves nothing behind:</p>
+<pre><code>&gt; let b = "x" + 1
+error: `+` does not work between str and int
+ --&gt; repl:1:9
+  |
+1 | let b = "x" + 1
+  |         ^
+
+1 error found. Nothing was run.
+&gt; b
+error: `b` is not defined
+...</code></pre>
+<p>An <strong>error while an entry runs</strong> is shown as <code>zeno run</code> shows one that
+nobody caught, and the REPL goes on. What the entry did before the
+error is done and stays; the statement that failed, and those after it,
+are taken out, so a <code>let</code> that did not get its value declares nothing.
+The functions, classes and enums of the entry stay, since they were
+declared before anything ran.</p>
+<pre><code>&gt; for i in [1, 2, 0] {
+.     print(10 / i)
+. }
+.
+10.0
+5.0
+error: uncaught ZeroDivisionError: division by zero
+ --&gt; repl:2:11
+...</code></pre>
+<p>What is printed goes to the standard output; mistakes and errors to the
+error stream.</p>
+<h2 id="import-tests-and-resources"><code>import</code>, tests and resources</h2>
+<p><code>import</code> is what it is in a file, and a module is looked for in the
+folder <code>zeno repl</code> was started in. A module's own lines run once, with
+the entry that first imports it; an <code>import</code> typed again does nothing.</p>
+<p>A <code>test</code> is refused, with a message that names <code>zeno test</code>: a test
+belongs in a file.</p>
+<p>A resource (an object of a class that <code>is Resource</code>, see
+<a href="/docs/resource/"><code>resource.md</code></a>) made by an entry lives to the end of the
+REPL, as one made at the top of a file lives to the end of the file,
+and is released then, the last made first. <code>program.exit</code> releases
+nothing, as in a file.</p>
+<h2 id="a-file-of-entries">A file of entries</h2>
+<p>The prompts are written only when the input is a terminal, and what an
+entry prints is the same either way, so a file of entries is a test:</p>
+<pre><code>zeno repl &lt; session.txt</code></pre>
+<p><code>zeno repl</code> takes no file and no option: <code>zeno repl session.zeno</code> is
+refused with a message that names <code>zeno run</code>.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><code>src/repl.rs</code> keeps the entries, and <code>interpreter::Entries</code> keeps the
+interpreter that ran them.</p>
+<p><strong>Checked as a whole.</strong> The text the checker reads is every kept entry
+put together, with every <code>import</code> line at the top (an <code>import</code> cannot
+be written inside a block):</p>
+<pre><code>import math          &lt;- every import of every entry
+let rate = 2         &lt;- entries, in the first block
+function cost(n: int) -&gt; int {
+    return n * rate
+}
+if true {            &lt;- `rate` is declared again: a block inside
+let rate = 3
+cost(10)             &lt;- the new entry
+}</code></pre>
+<p>An entry goes in the block of the entry before it, unless it declares a
+name that block already spells, in a declaration or a use; then it goes
+in a new block inside. A name declared again in a block hides the one
+outside, which is the rule above, and a function hoisted in the same
+block cannot be seen by an entry that meant another of that name. So
+the blocks are as deep as the names declared again, and a session of
+2,000 entries is checked in a few seconds.</p>
+<p>The checker gives a place in the joined text; <code>Joined::origins</code> says
+which entry and which line of it each line came from, and the message
+shows that line, as <code>repl:2:11</code>.</p>
+<p><strong>Run a piece at a time.</strong> Only the new statements run: those of the
+new entry, the lines of a module no entry imported before, and the new
+<code>import</code> lines. They run in the interpreter's scope for the entry's
+block, which opens a scope inside the last one when the entry opens a
+block inside the last one. <code>Entries::enter</code> declares the functions,
+classes and enums first, as a block does, then runs each statement, and
+works out the last one when it is an expression. A run error gives back
+which statement stopped, and <code>what_ran</code> takes that statement and those
+after it out of the entry's text.</p>
+<p><strong>The whole REPL runs on the interpreter's own thread</strong>, with its deep
+stack, since the parser and the checker go one level deeper for each
+block (<code>interpreter::on_big_stack</code>).</p>
+<h2 id="left-for-later">Left for later</h2>
+<ul>
+<li>Editing the line, and going back to the lines before it.</li>
+<li>A module read again after its file changed.</li>
+<li>Stopping an entry that never ends without ending the REPL: Ctrl-C ends
+  it today.</li>
+<li>A REPL in the playground.</li>
+</ul>
+<h2 id="things-to-try">Things to try</h2>
+<ol>
+<li>Type <code>let xs = [3, 1, 2]</code>, then <code>xs.sort()</code>, then <code>xs</code>. Why does the
+   second line show nothing?</li>
+<li>Enter <code>function twice(n: int) -&gt; int</code> with its body, then
+   <code>let twice = 4</code>, then <code>twice</code>. Now call the function. What does the
+   message say, and why?</li>
+<li>Write three entries in a file, one with a mistake in its second line,
+   and run <code>zeno repl &lt; file</code>. Which line does the message point at?</li>
+</ol>
+  <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/repl.md">docs/repl.md</a> in the language repository.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/debugging/"><span>Previous</span>Stepping through a .zeno file: zeno build --debug</a><a class="next" href="/docs/audit/"><span>Next</span>The audit: unambiguous and intuitive</a></nav>
+</article>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#a-first-session">A first session</a></li><li><a href="#the-one-rule-where-it-differs-from-a-file">The one rule where it differs from a file</a></li><li><a href="#mistakes-and-errors">Mistakes and errors</a></li><li><a href="#import-tests-and-resources">import, tests and resources</a></li><li><a href="#a-file-of-entries">A file of entries</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#left-for-later">Left for later</a></li><li><a href="#things-to-try">Things to try</a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
