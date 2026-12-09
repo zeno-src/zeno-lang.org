@@ -318,6 +318,8 @@ UNRELEASED_PARTS = {
     "enum-numbers": ("Partly coming in 0.11", "<code>Reply.cases</code> is on main and not in a release yet."),
     "sized-ints": ("Partly coming in 0.13", "<code>u1</code> to <code>u63</code>, a size of any number of bits, is on main and not in a release yet."),
     "unsafe": ("Partly coming in 0.13", "The register written as a packed class is on main and not in a release yet."),
+    "board-uno-q": ("Coming in the next release", "This board is on the <code>board-uno-q</code> branch of <a href=\"{GITHUB}\">the repository</a> and in no release yet, and it has not run on a real UNO Q yet."),
+    "board-build": ("Partly coming in the next release", "<code>boards/arduino-uno-q</code>, the first board for a real chip, is on a branch and in no release yet."),
     "board": ("Partly coming in 0.14", "A clock the board gives whole, <code>ZENO_BOARD_MICROS</code>, is on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
@@ -350,7 +352,7 @@ DOC_GROUPS = [
     ("Memory", "A collector, owners, and a fixed pool.",
      ["memory", "ownership", "no-collector", "pool", "text", "temporaries", "one-owner", "enums-and-none", "functions-and-errors", "memory-modes"]),
     ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units, and tasks that take turns.",
-     ["firmware", "board", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks"]),
+     ["firmware", "board", "board-uno-q", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks"]),
     ("The type system", "Generics, interfaces and what a module keeps to itself.",
      ["generics", "interfaces", "private"]),
     ("Memory by hand", "Pointers and registers, inside unsafe blocks.",
@@ -831,7 +833,7 @@ DONE = [
     ("A command line that says what it does not know (0.15, not released yet)", "Each command refuses a word it does not take, naming the nearest option (<code>--no-colector</code>: did you mean <code>--no-collector</code>?), and <code>zeno build -o build/blink</code> names what is built.", "plan-command-line"),
 ]
 NEXT = [
-    ("Next", "On a real board", "Everything the board module has was tried on two emulated boards. No program of Zeno's has run on real hardware yet."),
+    ("In progress", "On a real board", "<code>boards/arduino-uno-q</code>, the STM32U585 of an Arduino UNO Q, is written and checked against the chip's own header and on a stand-in for it; the first trial on the board itself is next."),
     ("Planned", "Called from C", "A Zeno function handed to C, and to the other languages, for callbacks."),
 ]
 
