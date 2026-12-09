@@ -20430,7 +20430,7 @@ through LLVM <code>build/blink.ll</code> and <code>build/blink_runtime.c</code>,
 <code>-o out/fw.elf</code> writes <code>out/fw.elf</code> and <code>out/fw.c</code>. Refused before
 anything is built: <code>-o</code> twice, with no name or a <code>-word</code> after it, a
 folder that is not there (none is made), a folder itself, any
-file ending in <code>.zeno</code> (a build never writes a file of Zeno, whether it
+file ending in <code>.zeno</code>, in any case, as Windows and macOS read <code>KEEP.ZENO</code> as <code>keep.zeno</code> (a build never writes a file of Zeno, whether it
 is there or not and whether or not the program imports it), a file <code>c.library</code> names, the program's own
 page; for <code>--web</code> a name not ending <code>.html</code>; for <code>--target</code> a name not
 ending in the target's extension, and for Go a name <code>go run</code> would not

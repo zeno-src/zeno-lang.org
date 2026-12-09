@@ -52,12 +52,12 @@
 <div class="doc-layout wide-toc">
 <aside class="doc-nav decisions-nav" aria-label="History">
   <h4>Contents</h4>
-  <ul><li><a href="#the-releases">The releases</a></li><li><a href="#zeno-010">Zeno 0.1.0</a></li><li><a href="#zeno-020">Zeno 0.2.0</a></li><li><a href="#zeno-030">Zeno 0.3.0</a></li><li><a href="#zeno-040">Zeno 0.4.0</a></li><li><a href="#zeno-050">Zeno 0.5.0</a></li><li><a href="#zeno-051">Zeno 0.5.1</a></li><li><a href="#zeno-052">Zeno 0.5.2</a></li><li><a href="#zeno-060">Zeno 0.6.0</a></li><li><a href="#zeno-070">Zeno 0.7.0</a></li><li><a href="#zeno-080">Zeno 0.8.0</a></li><li><a href="#unreleased">Unreleased</a></li></ul>
+  <ul><li><a href="#the-releases">The releases</a></li><li><a href="#zeno-010">Zeno 0.1.0</a></li><li><a href="#zeno-020">Zeno 0.2.0</a></li><li><a href="#zeno-030">Zeno 0.3.0</a></li><li><a href="#zeno-040">Zeno 0.4.0</a></li><li><a href="#zeno-050">Zeno 0.5.0</a></li><li><a href="#zeno-051">Zeno 0.5.1</a></li><li><a href="#zeno-052">Zeno 0.5.2</a></li><li><a href="#zeno-060">Zeno 0.6.0</a></li><li><a href="#zeno-070">Zeno 0.7.0</a></li><li><a href="#zeno-080">Zeno 0.8.0</a></li><li><a href="#zeno-090">Zeno 0.9.0</a></li><li><a href="#unreleased">Unreleased</a></li></ul>
 </aside>
 <article class="prose history">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</p>
   <h1>How Zeno was built</h1>
-  <p class="lede">440 commits and 10 releases so far, from the first file to what is on main today.</p>
+  <p class="lede">466 commits and 11 releases so far, from the first file to what is on main today.</p>
   <p>This page lists every commit in the Zeno repository, oldest first, under
 the release it went into. Read from the top, it is the story of how the
 language was built, from an empty folder on 14 November 2026 to what is on
@@ -82,7 +82,8 @@ to be built is in <a href="/docs/missing/"><code>docs/missing.md</code></a>.</p>
 <li><a href="#zeno-060"><strong>Zeno 0.6.0</strong></a>, 19 November 2026, 33 commits: the release for firmware, and the libraries of five more languages</li>
 <li><a href="#zeno-070"><strong>Zeno 0.7.0</strong></a>, 19 November 2026, 18 commits: from a <code>.zeno</code> file to a chip in one step</li>
 <li><a href="#zeno-080"><strong>Zeno 0.8.0</strong></a>, 20 November 2026, 103 commits: several values, generic enums, and a block that puts back what it opened</li>
-<li><a href="#unreleased"><strong>Unreleased</strong></a>, on <code>main</code> now, 2 commits: what has come since 0.8.0</li>
+<li><a href="#zeno-090"><strong>Zeno 0.9.0</strong></a>, 8 December 2026, 27 commits: another language's code in a .zeno file, and zeno convert</li>
+<li><a href="#unreleased"><strong>Unreleased</strong></a>, on <code>main</code> now, 1 commit: what has come since 0.9.0</li>
 </ul>
 <h2 id="zeno-010">Zeno 0.1.0</h2>
 <p class="when">Released 15 November 2026 · 156 commits · <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.1.0">the release on GitHub</a></p>
@@ -753,13 +754,48 @@ timed for it, and nothing of it has run on a real board.</p>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/facfa27964b9f9925b85f7d289d3fa5dff913d8e"><code>facfa27</code></a><span>The notes of 0.8.0 are finished, the install lines name 0.8.0, and the page on targets gives the counts of this version.</span></li>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/bc9f25b982cc67383ecd027af164889253106c51"><code>bc9f25b</code></a><span>The notes of 0.8.0 say how many tests ran on each system. <strong>This commit is Zeno 0.8.0.</strong></span></li>
 </ul>
-<h2 id="unreleased">Unreleased</h2>
-<p class="when">Not in a release yet · 2 commits · 20 November 2026</p>
-<p>What is on <code>main</code> since 0.8.0 was released.</p>
+<h2 id="zeno-090">Zeno 0.9.0</h2>
+<p class="when">Released 8 December 2026 · 27 commits · <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.9.0">the release on GitHub</a></p>
+<p>Zeno 0.9.0 is for code that is already written in another language. An
+<code>inline</code> block holds C, Python, JavaScript or Java as it was written,
+and the program calls it; assembly goes inside a block of C. <code>zeno
+convert</code> writes a file of Python, C, JavaScript, TypeScript or Java
+again as Zeno, keeping what has no Zeno in an inline block of its own
+language, and the converted program prints what the original printed.</p>
 <ul class="commits"><li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/68e021c8a947d179dc8a50f3721b181ac3a3022f"><code>68e021c</code></a><span>The Homebrew, pacman and winget recipes for 0.8.0, with its checksums.</span></li>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/3ae920251654b0a45b2acaeaf53bbd977bf35c7d"><code>3ae9202</code></a><span>The plan: 0.8.0 is out, and the plan for items 9 to 13 is closed.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/2aaf4b47c16f7098891a1bf228a54c45ec77888a"><code>2aaf4b4</code></a><span>The version on main is 0.9.0, and its notes are begun.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/de542fe4189e52076e6853c40f8f6e76c982d80a"><code>de542fe</code></a><span>Inline blocks: another language's code in a .zeno file.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/5b97bdf5a0cb0458c025d860b05211b059ccd9e9"><code>5b97bdf</code></a><span>Editors colour an inline block as its own language.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b43ddda18a677728b37eb93f2d2b544778c11947"><code>b43ddda</code></a><span>Inline blocks: the walkthrough, and decisions chapter 61.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/7ebfe3468231a570e1ff8f428ec16c37c00ee870"><code>7ebfe34</code></a><span>The book: a chapter on inline blocks.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/4bbb0f1434ea892d91e773bf3894dc6f7e204677"><code>4bbb0f1</code></a><span>zeno convert: a file of Python written again as Zeno.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/dd4c72c240ef9e141ce867de278c59ecb5948b3f"><code>dd4c72c</code></a><span>zeno convert: more of Python written as Zeno.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/8753010ec6dc6e713f551959e9196f1a04c068a0"><code>8753010</code></a><span>A check on GitHub that converts the programs in tools/convert and compares what they print.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/f68d0f301010ef9ae326d030a1dc3e07408be37c"><code>f68d0f3</code></a><span>docs/convert.md and decisions chapter 62: zeno convert for Python.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/aedd2555ea2301eefd88116ad3f32257fef78ec3"><code>aedd255</code></a><span>The book: a chapter on zeno convert, and the command in the appendix.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/e0ccf9200c07542457343a088a55b6f34eab875a"><code>e0ccf92</code></a><span>zeno convert for C: a file of C written again as Zeno.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b666eb0d91cf1e49e4949ea9278b1e0cca4cdfd0"><code>b666eb0</code></a><span>The book: a chapter on zeno convert for C, and the command in the appendix.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b3c5c69581e51b30c1b8c52ceda18e69e7c1b192"><code>b3c5c69</code></a><span>zeno convert for C: uint64_t is a u64 that goes round, and a value given back through a pointer inside printf is put back in time.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b6c9ef7d89ac00d4b536a6a934df3ecafdabff6e"><code>b6c9ef7</code></a><span>The book: uint64_t in the chapter on zeno convert for C.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/e6212961ed83272bdfa1dad4dcb9c5247e422275"><code>e621296</code></a><span>The register example prints 0x00000008, and zeno help names C for zeno convert.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/5dfdb3ba24d1725ee8e6adc3880b9df393cb9d1e"><code>5dfdb3b</code></a><span>zeno convert for JavaScript and TypeScript, with what has no Zeno kept in an inline node block.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/4732f9eeff2ad60e640413847e59f4442a2571b9"><code>4732f9e</code></a><span>zeno convert for JavaScript: export lists over many lines, a keyword after a dot, and unnamed default exports.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/9a26da8f62768696f75783ee1b0f02a46a9941b8"><code>9a26da8</code></a><span>zeno convert for Java, and an inline java block.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/ff534259acba6a78d4e9ff0b9f6263937d6c04c3"><code>ff53425</code></a><span>The plan after the converters: 0.9.0 made ready, the tools, then tasks.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/8ece7d80f4fbb563a39418b75502a04e8ab17152"><code>8ece7d8</code></a><span>The plan: the release of 0.9.0 is approved, once it is green.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/e597a3a40bea64f57509ed55fa12d0ce7f8e572c"><code>e597a3a</code></a><span>The plan: six things 13.3 asked, and no tag for 0.9.0 before the trials.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/6a1ffe6c9ce4dd4363bb0caf7517ed13203208f6"><code>6a1ffe6</code></a><span>The notes of 0.9.0 are finished, with JavaScript, TypeScript and Java; the install lines and the book name 0.9.0.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/66e90be6043a0402282f79f5c977c7fd61f33e02"><code>66e90be</code></a><span>The book is built for 0.9.0.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/9067a7398fe2e6791c598817b80215f112024007"><code>9067a73</code></a><span>The notes of 0.9.0: what was compared and checked.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/032c44bede792ab94948d90a17dab434a7fe5477"><code>032c44b</code></a><span>The notes of 0.9.0: the test suite on macOS and Windows. <strong>This commit is Zeno 0.9.0.</strong></span></li>
 </ul>
-  <div class="source"><p>This file is written by <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history.py"><code>tools/history.py</code></a> from the commits themselves and the notes in <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history-notes.txt"><code>tools/history-notes.txt</code></a>. It lists 440 commits, up to <code>3ae9202</code> of 20 November 2026. A commit that only brings this file or its notes up to date is not listed.</p><p>This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/HISTORY.md">HISTORY.md</a> in the language repository.</p></div>
+<h2 id="unreleased">Unreleased</h2>
+<p class="when">Not in a release yet · 1 commit · 9 December 2026</p>
+<p>What is on <code>main</code> since 0.9.0 was released.</p>
+<ul class="commits"><li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/0d0b5130fe0b2038854c4ecdf3a8eac03afe6f83"><code>0d0b513</code></a><span>The Homebrew, pacman and winget recipes for 0.9.0, with its checksums.</span></li>
+</ul>
+  <div class="source"><p>This file is written by <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history.py"><code>tools/history.py</code></a> from the commits themselves and the notes in <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history-notes.txt"><code>tools/history-notes.txt</code></a>. It lists 466 commits, up to <code>0d0b513</code> of 9 December 2026. A commit that only brings this file or its notes up to date is not listed.</p><p>This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/HISTORY.md">HISTORY.md</a> in the language repository.</p></div>
 </article>
 </div>
 </main>

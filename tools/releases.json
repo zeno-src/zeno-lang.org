@@ -1,5 +1,151 @@
 [
  {
+  "tag": "v0.9.0",
+  "name": "Zeno 0.9.0",
+  "date": "2026-12-09",
+  "url": "https://github.com/zeno-src/zeno-lang/releases/tag/v0.9.0",
+  "assets": [
+   {
+    "name": "install.sh",
+    "size": 11459,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/install.sh",
+    "sha256": "9469f0f51c936ae8946785d7c11bf62b1eaa01c5bc7a1312043dde013e0f664e"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 2031,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/SHA256SUMS.txt",
+    "sha256": "40534e471d251a69a6e976bd18e362d3517417da52e428895723398b31abd3db"
+   },
+   {
+    "name": "zeno-0.9.0-aarch64.flatpak",
+    "size": 3693848,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-aarch64.flatpak",
+    "sha256": "723f13c6d47e3f2a752cf3b4c6c9ddd282e55917622ba886a51144a3fa9b4a47"
+   },
+   {
+    "name": "zeno-0.9.0-linux-arm64.tar.gz",
+    "size": 5326981,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-linux-arm64.tar.gz",
+    "sha256": "33d67a30a6ced5ccee5a5bb5b17a3571289aa8aaec4ec02f03f221f6573f6007"
+   },
+   {
+    "name": "zeno-0.9.0-linux-armv6.tar.gz",
+    "size": 5521177,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-linux-armv6.tar.gz",
+    "sha256": "6c092d599a92089408adb3e15cf4a4b0a1ea7d310d18ef3a3a2da6a61c542faa"
+   },
+   {
+    "name": "zeno-0.9.0-linux-armv7.tar.gz",
+    "size": 5467508,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-linux-armv7.tar.gz",
+    "sha256": "94105fa7fdc000193efbbabc9e003b0ca81f1a7c84cf90067f1d1488d39e3678"
+   },
+   {
+    "name": "zeno-0.9.0-linux-x86.tar.gz",
+    "size": 5785382,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-linux-x86.tar.gz",
+    "sha256": "61dbfc0262d4b729429e2c893da84f4742f910955d1d93f136b8cea5c5a8b086"
+   },
+   {
+    "name": "zeno-0.9.0-linux-x86_64.tar.gz",
+    "size": 5676064,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-linux-x86_64.tar.gz",
+    "sha256": "998bab6cdfafd135d4f970e6a38685b2bb82b3462714e7edda58cd0a47f021ce"
+   },
+   {
+    "name": "zeno-0.9.0-macos-arm64.tar.gz",
+    "size": 5228151,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-macos-arm64.tar.gz",
+    "sha256": "bfdb89457e1e6946ab79b6b0696454a960b89651fe96bbcb57083774e43e11ea"
+   },
+   {
+    "name": "zeno-0.9.0-macos-x86_64.tar.gz",
+    "size": 5551962,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-macos-x86_64.tar.gz",
+    "sha256": "bd0f31a5d926ebfe2a1032efbf8ab6f4c77733fc203fa2f6a9bd31bc86e80e23"
+   },
+   {
+    "name": "zeno-0.9.0-windows-arm64.zip",
+    "size": 5456214,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-windows-arm64.zip",
+    "sha256": "abaea41369391efe26ce9ffdcb4b32823e36f32a9daeb9295b3088f410ebdc30"
+   },
+   {
+    "name": "zeno-0.9.0-windows-setup.exe",
+    "size": 11233303,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-windows-setup.exe",
+    "sha256": "c2c1f87ed0cc6b990b991392640e9f28e41aed783830be14562eb3f6f39df636"
+   },
+   {
+    "name": "zeno-0.9.0-windows-x86.zip",
+    "size": 5523924,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-windows-x86.zip",
+    "sha256": "646da3dc4ae51afe19ed94b94692e83c0bd5c0ed286ffe355dd79c2b2fc361cd"
+   },
+   {
+    "name": "zeno-0.9.0-windows-x86_64.zip",
+    "size": 5720923,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-windows-x86_64.zip",
+    "sha256": "9cbf2626704794b5db1400fdf88f6b0da38252ef52bec25244a7b7a6cc0d6585"
+   },
+   {
+    "name": "zeno-0.9.0-x86_64.flatpak",
+    "size": 4110384,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-x86_64.flatpak",
+    "sha256": "1b30129bace8adfe8cf62c252f17a2a4f65d85477d86f7e36b92493ef0c02430"
+   },
+   {
+    "name": "zeno-lang-bin-0.9.0-1-x86_64.pkg.tar.zst",
+    "size": 5539645,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-lang-bin-0.9.0-1-x86_64.pkg.tar.zst",
+    "sha256": "83445c3f1765b980b66733476c3093b47e715ed128e91578f52fd61e9a3e0d9f"
+   },
+   {
+    "name": "zeno_0.9.0_amd64.deb",
+    "size": 4335746,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_amd64.deb",
+    "sha256": "2b917e0a2431f2eaaf805690a14a3a0454afb0ed851d79aa96b0606b0e3860dd"
+   },
+   {
+    "name": "zeno_0.9.0_amd64.snap",
+    "size": 5062656,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_amd64.snap",
+    "sha256": "b18c8be7c2b45a388e5593a9501eb5b55f2bd7694813399aaa509bc7850dff3a"
+   },
+   {
+    "name": "zeno_0.9.0_arm64.deb",
+    "size": 4190660,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_arm64.deb",
+    "sha256": "ca0606d8f42ea5ba2e222a8572dcba0f0bdb13ee935b91ada1e5baf629aa9373"
+   },
+   {
+    "name": "zeno_0.9.0_arm64.snap",
+    "size": 4579328,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_arm64.snap",
+    "sha256": "306ba822734c47cc9a10dd6235dddf4252f09f093f6666ee8ba5c227fd34050e"
+   },
+   {
+    "name": "zeno_0.9.0_armhf.deb",
+    "size": 4390052,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_armhf.deb",
+    "sha256": "718f6835273d334b08c7284d2b844a61a127437bb0a555af8b262c869929f546"
+   },
+   {
+    "name": "zeno_0.9.0_armhf.snap",
+    "size": 4681728,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_armhf.snap",
+    "sha256": "4164eb112cca1c9fd26eb659cf3e8d988300b50e2a75e282cba56b6c64b42bf3"
+   },
+   {
+    "name": "zeno_0.9.0_i386.deb",
+    "size": 4653462,
+    "url": "https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno_0.9.0_i386.deb",
+    "sha256": "eff200d2937a991f69dcb9badb5870d0e26729e570a49910189ed5793310d618"
+   }
+  ]
+ },
+ {
   "tag": "v0.8.0",
   "name": "Zeno 0.8.0",
   "date": "2026-11-20",
