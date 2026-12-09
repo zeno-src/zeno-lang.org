@@ -310,12 +310,14 @@ def toc_html(tokens, depth=2):
 # Pages about work on main that no release has yet, and the release it is
 # coming in. Take an entry out when that version is published.
 UNRELEASED = {"inline": "0.9", "convert": "0.9", "convert-c": "0.9", "convert-js": "0.9", "convert-java": "0.9",
-              "debugging": "0.10", "repl": "0.10", "tasks": "0.11"}
+              "debugging": "0.10", "repl": "0.10", "tasks": "0.11", "packed": "0.13"}
 # The same for a page that is only partly new: the label, and what to say.
 # Empty it, and UNRELEASED_TARGETS, when the release with them is published.
 UNRELEASED_PARTS = {
     "lsp": ("Partly coming in 0.10", "Completion, every use of a name and rename are on main and not in a release yet."),
     "enum-numbers": ("Partly coming in 0.11", "<code>Reply.cases</code> is on main and not in a release yet."),
+    "sized-ints": ("Partly coming in 0.13", "<code>u1</code> to <code>u63</code>, a size of any number of bits, is on main and not in a release yet."),
+    "unsafe": ("Partly coming in 0.13", "The register written as a packed class is on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
 UNRELEASED_EXAMPLES = {}
@@ -347,7 +349,7 @@ DOC_GROUPS = [
     ("Memory", "A collector, owners, and a fixed pool.",
      ["memory", "ownership", "no-collector", "pool", "text", "temporaries", "one-owner", "enums-and-none", "functions-and-errors", "memory-modes"]),
     ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units, and tasks that take turns.",
-     ["firmware", "board", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "enum-numbers", "units-made", "tasks"]),
+     ["firmware", "board", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks"]),
     ("The type system", "Generics, interfaces and what a module keeps to itself.",
      ["generics", "interfaces", "private"]),
     ("Memory by hand", "Pointers and registers, inside unsafe blocks.",
@@ -823,9 +825,10 @@ DONE = [
     ("A prompt to try things at (0.10, not released yet)", "<code>zeno repl</code> runs each line as it is typed, in one program that grows; the editor completes names, finds every use of one, and renames it.", "repl"),
     ("Tasks that take turns (0.11, not released yet)", "<code>import tasks</code>: functions run every so often, after a time, when a queue has something, or when a pin's edges came, one at a time, in every build and on a board. <code>Reply.cases</code> walks the cases of an enum.", "tasks"),
     ("A task that waits (0.12, not released yet)", "<code>task function blink() { ... wait 500 ms ... wait until ready ... }</code>: one function that the loop runs in steps, each <code>wait</code> giving the others their turns, on a board with no collector too.", "tasks"),
+    ("A class whose bytes are promised (0.13, not released yet)", "<code>packed class Request high first { station: u8 ... }</code>: a frame or a register as its page draws it, with <code>bytes()</code>, <code>from_bytes</code> and <code>number()</code>, fields of any number of bits, in every build and target.", "packed"),
 ]
 NEXT = [
-    ("Now", "The layout of an object", "A class laid out as the hardware's registers and packets lay theirs: packed, with fields of a few bits."),
+    ("Now", "The clock of a board", "A board gives a whole clock, and tasks count in it, so that the loop of a board with no float unit does no float arithmetic."),
     ("Next", "On a real board", "Everything the board module has was tried on two emulated boards. No program of Zeno's has run on real hardware yet."),
     ("Planned", "Called from C", "A Zeno function handed to C, and to the other languages, for callbacks."),
 ]
