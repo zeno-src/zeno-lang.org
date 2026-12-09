@@ -318,6 +318,7 @@ UNRELEASED_PARTS = {
     "enum-numbers": ("Partly coming in 0.11", "<code>Reply.cases</code> is on main and not in a release yet."),
     "sized-ints": ("Partly coming in 0.13", "<code>u1</code> to <code>u63</code>, a size of any number of bits, is on main and not in a release yet."),
     "unsafe": ("Partly coming in 0.13", "The register written as a packed class is on main and not in a release yet."),
+    "board": ("Partly coming in 0.14", "A clock the board gives whole, <code>ZENO_BOARD_MICROS</code>, is on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
 UNRELEASED_EXAMPLES = {}
@@ -826,9 +827,9 @@ DONE = [
     ("Tasks that take turns (0.11, not released yet)", "<code>import tasks</code>: functions run every so often, after a time, when a queue has something, or when a pin's edges came, one at a time, in every build and on a board. <code>Reply.cases</code> walks the cases of an enum.", "tasks"),
     ("A task that waits (0.12, not released yet)", "<code>task function blink() { ... wait 500 ms ... wait until ready ... }</code>: one function that the loop runs in steps, each <code>wait</code> giving the others their turns, on a board with no collector too.", "tasks"),
     ("A class whose bytes are promised (0.13, not released yet)", "<code>packed class Request high first { station: u8 ... }</code>: a frame or a register as its page draws it, with <code>bytes()</code>, <code>from_bytes</code> and <code>number()</code>, fields of any number of bits, in every build and target.", "packed"),
+    ("The clock of a board (0.14, not released yet)", "A board may give its clock in whole microseconds, and <code>tasks</code> counts in them: the loop of a board with no float unit does no float arithmetic. A program is written as before.", "board"),
 ]
 NEXT = [
-    ("Now", "The clock of a board", "A board gives a whole clock, and tasks count in it, so that the loop of a board with no float unit does no float arithmetic."),
     ("Next", "On a real board", "Everything the board module has was tried on two emulated boards. No program of Zeno's has run on real hardware yet."),
     ("Planned", "Called from C", "A Zeno function handed to C, and to the other languages, for callbacks."),
 ]
