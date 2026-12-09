@@ -828,6 +828,7 @@ DONE = [
     ("A task that waits (0.12, not released yet)", "<code>task function blink() { ... wait 500 ms ... wait until ready ... }</code>: one function that the loop runs in steps, each <code>wait</code> giving the others their turns, on a board with no collector too.", "tasks"),
     ("A class whose bytes are promised (0.13, not released yet)", "<code>packed class Request high first { station: u8 ... }</code>: a frame or a register as its page draws it, with <code>bytes()</code>, <code>from_bytes</code> and <code>number()</code>, fields of any number of bits, in every build and target.", "packed"),
     ("The clock of a board (0.14, not released yet)", "A board may give its clock in whole microseconds, and <code>tasks</code> counts in them: the loop of a board with no float unit does no float arithmetic. A program is written as before.", "board"),
+    ("A command line that says what it does not know (0.15, not released yet)", "Each command refuses a word it does not take, naming the nearest option (<code>--no-colector</code>: did you mean <code>--no-collector</code>?), and <code>zeno build -o build/blink</code> names what is built.", "plan-command-line"),
 ]
 NEXT = [
     ("Next", "On a real board", "Everything the board module has was tried on two emulated boards. No program of Zeno's has run on real hardware yet."),

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part E: five answers, from the code (2026-12-09, builder) · Zeno</title>
+<meta name="description" content="The answers to the questions of plan-command-line.md.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="Part E: five answers, from the code (2026-12-09, builder) · Zeno">
+<meta property="og:description" content="The answers to the questions of plan-command-line.md.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/docs/plan-command-line-answers/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Part E: five answers, from the code (2026-12-09, builder) · Zeno">
+<meta name="twitter:description" content="The answers to the questions of plan-command-line.md.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/docs/plan-command-line-answers/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/" aria-current="page">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="doc-layout">
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/packed/">Packed classes: a class whose bytes are promised</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-clock/">Part D: tasks counts in whole microseconds</a><a href="/docs/plan-clock-answers/">Part D: four answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-command-line/">Part E: the command line refuses what it does not know</a><a href="/docs/plan-command-line-answers/" aria-current="page">Part E: five answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-layout/">Part C: the layout of a class, packed class</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<article class="prose">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
+  <h1>Part E: five answers, from the code (2026-12-09, builder)</h1>
+  
+  <p>The answers to the questions of <a href="/docs/plan-command-line/"><code>plan-command-line.md</code></a>.</p>
+<p>Read on next-0.14.0 (9f0906b), <code>src/main.rs</code> <code>main()</code> (lines 1687-2135), and tried.</p>
+<h2 id="1-what-each-command-takes-today-and-where-words-fall-through">1. What each command takes today, and where words fall through</h2>
+<p><strong>How it is read.</strong> After <code>repl</code> (which refuses every word itself) and the
+<code>run</code> split (the words after the first word that does not start with
+<code>--</code> are the program's), ONE chain in <code>main()</code> pulls Zeno's options out
+of the words for EVERY command, with <code>any(...)</code> + <code>retain(...)</code>:
+<code>--strict --memory --firmware --no-collector --vm --llvm --web --owned
+--collector --release --fast --minimal --debug</code>, and with a value
+<code>--target X|--target=X</code>, <code>--board F|--board=F</code>, <code>--pool N</code>,
+<code>--text-room N</code>. Then it matches the command. So a known option is taken
+by every command, whether or not it uses it, and what is left is read by
+position.</p>
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>uses</th>
+<th>leftovers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tokens</code> <code>parse</code> <code>join</code> <code>bytecode</code></td>
+<td>nothing</td>
+<td><code>args[1]</code> is the file, <code>args[2..]</code> ignored</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td><code>--strict</code>, <code>--no-collector</code>, <code>--owned</code>/<code>--collector</code> (memory)</td>
+<td><code>args[2..]</code> ignored: <code>check t.zeno --frob</code> and <code>check a.zeno b.zeno</code> say "No errors found."</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td><code>--strict</code>, <code>--vm</code>, <code>--owned</code>/<code>--collector</code></td>
+<td>words after the file are the program's (kept); an unknown word before the file is taken AS the file: <code>run --frob t.zeno</code> -&gt; "cannot read <code>--frob</code>"</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>all the build options, <code>--target</code>, <code>--board</code>, <code>--web</code>, <code>--pool</code>, <code>--text-room</code>, <code>--debug</code>, <code>--memory</code></td>
+<td><code>args[2..]</code> ignored (<code>-o name</code> lost here); <code>build -o y x.zeno</code> -&gt; "cannot read <code>-o</code>"</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>--only T</code>, <code>--build</code>, <code>--strict</code>; with <code>--build</code>: <code>--firmware --no-collector --llvm --release --board --memory --pool --text-room --owned --collector --debug</code></td>
+<td>every leftover is a file or folder: <code>test --frob t.zeno</code> -&gt; "cannot read <code>--frob</code>", then runs t.zeno, exit 1</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>--check</code></td>
+<td>every leftover is a file: same as <code>test</code></td>
+</tr>
+<tr>
+<td><code>new</code></td>
+<td><code>--package</code></td>
+<td>already refuses any <code>-word</code> and a second name</td>
+</tr>
+<tr>
+<td><code>fetch</code></td>
+<td><code>--update</code></td>
+<td><code>args[1]</code> is the folder: <code>fetch --frob</code> -&gt; "no file <code>--frob/zeno.package</code>"</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>words</td>
+<td>already refuses <code>-word</code></td>
+</tr>
+<tr>
+<td><code>publish</code></td>
+<td>one version</td>
+<td>already refuses <code>-word</code> and a second</td>
+</tr>
+<tr>
+<td><code>registry</code></td>
+<td><code>accept F A V --owner W</code>, <code>index F</code></td>
+<td>own grammar, refuses the rest</td>
+</tr>
+<tr>
+<td><code>convert</code></td>
+<td>its own (<code>convert::command</code>)</td>
+<td>already refuses an unknown option</td>
+</tr>
+<tr>
+<td><code>lsp</code></td>
+<td>nothing</td>
+<td>all ignored</td>
+</tr>
+<tr>
+<td><code>playground</code></td>
+<td>nothing</td>
+<td>all ignored (<code>playground --frob</code> writes the page)</td>
+</tr>
+<tr>
+<td><code>repl</code></td>
+<td>nothing</td>
+<td>already refuses all</td>
+</tr>
+<tr>
+<td><code>help</code>, <code>version</code></td>
+<td>nothing</td>
+<td>ignored</td>
+</tr>
+</tbody>
+</table>
+<p>Already refused across commands: <code>--board</code> and <code>--pool</code>/<code>--text-room</code>
+outside build/test --build; <code>--owned</code> with <code>--collector</code>; the
+incompatible pairs of <code>build</code> (<code>--web</code> with compile options, <code>--target</code>
+with compile options, <code>--minimal</code> with <code>--llvm</code>, <code>--board</code> with
+<code>--llvm/--web/--target/--collector</code>); <code>test --build</code> with
+<code>--fast/--minimal/--web/--target</code>; <code>--debug</code> per <code>debug_refused</code>.</p>
+<p><strong>One place.</strong> Yes: one check right after the <code>run</code> split and before the
+chain, from a table <code>command -&gt; (flags, options with a value, how many
+files)</code>, naming the nearest option of THAT command (edit distance 1-2).
+<code>new</code>, <code>search</code>, <code>publish</code>, <code>convert</code>, <code>registry</code>, <code>repl</code> keep their own
+refusals (already right); the table only adds <code>-o</code> to <code>build</code>.</p>
+<p><strong>Point 4 of the plan, known options that do nothing for a command
+today (silently):</strong>
+- <code>check</code>: <code>--firmware</code> (checks WITHOUT firmware rules: <code>Rules{firmware:false}</code>), <code>--memory --vm --llvm --web --target --release --fast --minimal --debug</code>.
+- <code>run</code>: <code>--memory --firmware --no-collector --llvm --web --target --release --fast --minimal --debug</code> (before the file).
+- <code>tokens/parse/join/bytecode</code>: every option, <code>--strict</code> included.
+- <code>format</code>: every option but <code>--check</code>.
+- <code>test</code> without <code>--build</code>: every build option (<code>--firmware</code>, <code>--llvm</code>, <code>--release</code>, <code>--memory</code>, <code>--no-collector</code>, <code>--owned</code>, <code>--debug</code>...).
+- <code>build</code>: <code>--strict</code> (a build is always strict) and <code>--vm</code>.
+- <code>lsp</code>, <code>playground</code>, <code>fetch</code>, <code>help</code>, <code>version</code>: any.
+Proposal: the per-command table lists what a command USES, so all of
+these are refused by the same check ("<code>zeno check</code> has no option
+<code>--firmware</code>: it is an option of <code>zeno build</code>"). <code>check --firmware</code> is
+the one that misleads most. <code>build --strict</code>: accept (harmless, the
+docs say <code>--strict</code> "may appear anywhere after the command")? I'd keep
+<code>--strict</code> for build and test --build as a no-op, refuse <code>--vm</code> there.</p>
+<h2 id="2-what-each-kind-of-build-writes-by-name-all-in-the-folder-zeno-is-run-in-from-the-files-stem">2. What each kind of build writes, by name (all in the folder <code>zeno</code> is run in, from the file's stem)</h2>
+<ul>
+<li>C (ordinary, <code>--firmware</code>, <code>--no-collector</code>, <code>--owned</code>, <code>--release</code>, <code>--fast</code>, <code>--minimal</code>, <code>--memory</code>, <code>--debug</code>): <code>stem.c</code> and the program <code>stem</code> (<code>stem.exe</code> on Windows, <code>emit_c::program_file</code>). With no C compiler: only <code>stem.c</code>.</li>
+<li><code>--llvm</code>: <code>stem.ll</code>, <code>stem_runtime.c</code>, the program.</li>
+<li><code>--board F</code>: <code>stem.c</code>, <code>stem.elf</code> (<code>build_for_board</code>). Nothing else.</li>
+<li><code>--web</code>: <code>stem.web.html</code>.</li>
+<li><code>--target T</code>: <code>stem.EXT</code> (js, ts, html, py, php, lua, rb, dart, kt, go, java, cs, cpp, rs, wasm). Go only: a stem starting with <code>_</code> or <code>.</code> becomes <code>program_x</code>, one ending <code>_test</code> becomes <code>x_test_program</code> (<code>go run</code> would refuse or not see it). wasm: Rust in a temp folder, kept file <code>stem.wasm</code>. html: refuses to write over the program's own page.</li>
+<li>A program of several files (imports): same names, from the main file; nothing per module.</li>
+<li>Does a target need the name to be the program's? No: Java's class is <code>ZenoProgram</code> (not public) and the run line is <code>java file.java</code> (source launcher, any name); Kotlin's run line makes <code>{name}.jar</code> from the stem; Go only by the two name rules above; <code>dotnet run file.cs</code>, <code>dart run</code>, <code>kotlinc</code> and <code>go run</code> need their extension.</li>
+</ul>
+<p><strong>Proposal for <code>-o P</code>:</strong>
+- <code>P</code> is the file the build says it built, exactly as written (relative to where <code>zeno</code> runs). Its folder must exist, else refused before anything (as <code>cc</code> does), naming the folder.
+- The others go beside it, named from <code>P</code> with the build's own extension taken off if it has it: C <code>P.c</code> (+ <code>P.exe</code> on Windows, as <code>cc -o</code> does on MinGW: <code>program_file</code> as today); LLVM <code>P.ll</code>, <code>P_runtime.c</code>; board <code>-o out/app.elf</code> -&gt; <code>out/app.c</code> (and <code>-o out/app</code> -&gt; <code>out/app</code> + <code>out/app.c</code>: the ELF named exactly); <code>--web</code> P is the page.
+- <code>--target</code>: <code>P</code> must end in the target's extension, else refused (go, cs, dart, kotlin, java need it; one rule for all); for go the two name rules are refused in words, not renamed. Kotlin's run line uses <code>P</code>'s stem for the jar.
+- Refused: <code>-o</code> twice; <code>-o</code> with nothing or a <code>-word</code> after it; <code>-o</code> naming the <code>.zeno</code> file itself, or (existing checks, extended) a file <code>c.library</code> names or the program's own page.
+- "Built P. Run it with ./P" says the name as given.</p>
+<h2 id="3-where-a-name-comes-from-besides-the-file">3. Where a name comes from besides the file</h2>
+<p>Nowhere for <code>zeno build</code>: it takes a file, never a folder, and does not read the package's <code>package</code> name. <code>zeno test --build</code> names <code>stem-tests</code> (on a computer in a temp folder, thrown away; kept in the working folder with <code>--debug</code>, and for <code>--board</code> as <code>stem-tests.c/.elf</code>). Proposal: <code>-o</code> is refused for <code>zeno test</code> ("<code>-o</code> names what <code>zeno build</code> writes; <code>zeno test --build</code> may build several files"), so nothing to win over.</p>
+<h2 id="4-who-passes-a-word-that-would-now-be-refused">4. Who passes a word that would now be refused</h2>
+<p>None found, if <code>check --no-collector</code>, <code>test --build --firmware --no-collector</code> and <code>build --memory</code> stay. Checked: VS Code extension (<code>["lsp"]</code>, no transport, so no <code>--stdio</code>), the vim/neovim/helix/emacs lines in editors/README (<code>zeno lsp</code>), <code>editors/talk.py</code>, <code>tools/same.py</code> WAYS, <code>tools/targets.py</code>, <code>board.py</code>, <code>plain.py</code>, <code>minimal.py</code>, <code>convert.py</code>, <code>release-check.sh</code>, <code>install.sh</code> (<code>--version</code>), every <code>cmd=</code> of the book's samples (<code>check --strict</code>, <code>check --no-collector</code>, <code>build --memory/--minimal/--llvm/--firmware/--web/--target X</code>, <code>test --only/--build ...</code>, <code>playground</code>, <code>repl &lt; file</code>), the site's <code>tools/build.py</code> (<code>run</code>, <code>build --web</code>, <code>build --target js</code>, <code>playground</code>). One risk outside the repo: some LSP clients append <code>--stdio</code> by habit. Proposal: <code>zeno lsp</code> takes <code>--stdio</code> as its one word (what it does anyway), refuses the rest.</p>
+<h2 id="5-a-command-besides-run-that-passes-words-on">5. A command besides <code>run</code> that passes words on</h2>
+<p>None. <code>zeno test</code> takes files and folders (no words passed to tests); <code>zeno repl</code> takes nothing; <code>convert</code> takes the file(s) it converts. Only <code>run</code>.</p>
+<p>Note on <code>run</code>: the split takes the first word not starting with <code>--</code> as the file, so <code>zeno run -o t.zeno</code> takes <code>-o</code> as the file. With the new check, a word before the file that starts with <code>-</code> is an option (refused if unknown), and the file is the first word that does not start with <code>-</code>.</p>
+  <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/plan-command-line-answers.md">docs/plan-command-line-answers.md</a> in the language repository.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/plan-command-line/"><span>Previous</span>Part E: the command line refuses what it does not know</a><a class="next" href="/docs/plan-layout/"><span>Next</span>Part C: the layout of a class, packed class</a></nav>
+</article>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#1-what-each-command-takes-today-and-where-words-fall-through">1. What each command takes today, and where words fall through</a></li><li><a href="#2-what-each-kind-of-build-writes-by-name-all-in-the-folder-zeno-is-run-in-from-the-files-stem">2. What each kind of build writes, by name (all in the folder zeno is run in, from the file's stem)</a></li><li><a href="#3-where-a-name-comes-from-besides-the-file">3. Where a name comes from besides the file</a></li><li><a href="#4-who-passes-a-word-that-would-now-be-refused">4. Who passes a word that would now be refused</a></li><li><a href="#5-a-command-besides-run-that-passes-words-on">5. A command besides run that passes words on</a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
