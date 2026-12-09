@@ -57,7 +57,7 @@
 <article class="prose">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>Design decisions</p>
   <h1>Why Zeno is the way it is</h1>
-  <p class="lede">Every choice in the language, the reason for it, and what was turned down. 942 decisions so far. Ones marked <em>provisional</em> may still change.</p>
+  <p class="lede">Every choice in the language, the reason for it, and what was turned down. 944 decisions so far. Ones marked <em>provisional</em> may still change.</p>
   <p>Every choice in Zeno, and the reason for it. If a choice has no good reason,
 it should not be here; and if a better reason turns up for the opposite
 choice, the choice should change.</p>
@@ -19957,7 +19957,9 @@ zeros, <code>none</code>, or the first case of an enum whose cases carry nothing
 An object, a pin or another value of the board, a function, an enum
 value whose case carries values, and a <code>Resource</code> cannot be kept, and
 are refused at the line that declares the variable, with "make it a
-parameter, or <code>T or none</code>". A parameter is always kept.</p>
+parameter", and, where it can be kept so, "or declare it <code>var p: P or
+none = none</code>, and test it after each <code>wait</code>" (71.9). A parameter is
+always kept.</p>
 <p>With no collector two more are refused, at the declaration of the task
 function's variable or of the function. A kept list, dict or text that
 the program changes in place (any owned value) is refused: the loop of
@@ -20052,6 +20054,41 @@ file, and run it with <code>zeno run</code>".</p>
 inside a block for the REPL alone. Found by trying the targets program
 in the REPL test: the parser's words, "Move it out of this block",
 named a block the person never wrote.</p>
+<h3 id="719-a-test-for-none-holds-until-the-next-wait">71.9 A test for <code>none</code> holds until the next <code>wait</code></h3>
+<p><strong>The rule.</strong> The checker reads a task function as written, and forgets
+what each test for <code>none</code> found after a statement that holds a <code>wait</code>,
+before a loop that holds one (its head and body come again after a
+<code>wait</code>), and before the condition of <code>wait until</code>. A use that needed
+the test is refused with "<code>x</code> was tested for <code>none</code> before a <code>wait</code>,
+and a task does not carry a test across a <code>wait</code>: test it again after
+the <code>wait</code>, or copy it into a <code>let</code> before the <code>wait</code> and use that".
+The rewrite keeps the rest true: the lines of a branch, a loop's body
+or an arm up to their first <code>wait</code> stay in the step of their test; and
+a kept variable that may be <code>none</code> is read in each step from a local of
+its own name that the step starts with, and each line that sets it sets
+its field too, so a test of it holds inside the step as it holds in the
+lines as written. No message comes from the check of the steps: a test
+runs 117 programs (each kind of test, in <code>if</code>, <code>else</code>, <code>while</code> and
+<code>match</code>, before and after a <code>wait</code>, for nine kinds of value) and fails
+on any message that names a field, <code>self</code> or a name the compiler made.</p>
+<p><strong>Why.</strong> Found by the planner's review: <code>if seen is not none { let sure
+= seen ... wait ...}</code> was refused with words about a field the program
+does not have. Keeping the test across the <code>wait</code> was weighed: for a
+variable of the task nothing else can change it, but for one at the
+top of the file another task can, and one rule for both is easier to
+learn than two. The test is cheap to write again.</p>
+<h3 id="7110-two-variables-of-one-name">71.10 Two variables of one name</h3>
+<p><strong>The rule.</strong> Each declaration after the first of a name in a task
+function (two loops <code>for i</code>, a <code>let x</code> in each branch of an <code>if</code>) is
+given a name of its own, and so is each use the checker found means
+it; a message still says the name as written.</p>
+<p><strong>Why.</strong> That is how such functions are written, and the first version
+refused it. The checker already notes, for each use, the declaration
+it means (13.6), so the rewrite needs no rules of scope of its own.</p>
+<p>A function written inside a task function still cannot use a variable
+the task keeps across a <code>wait</code> (71.2): the advice is to copy it into a
+<code>let</code> on the line before. With a collector it could be let through
+later, by giving the function the object's field.</p>
   <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/decisions.md">docs/decisions.md</a> in the language repository.</p>
 </article>
 </div>

@@ -150,12 +150,26 @@ tasks.run()</code></pre>
 <li><strong>What a task keeps across a <code>wait</code>:</strong> its parameters, and numbers,
   sized ints, quantities, <code>bool</code>, <code>str</code>, lists, dicts and <code>or none</code> of
   these. An object, a pin, a function or a <code>Resource</code> declared inside
-  is refused: make it a parameter, or a <code>let</code> at the top of the file.
+  is refused: make it a parameter, or a <code>let</code> at the top of the file
+  (with a collector, also <code>var p: Point or none = none</code>, tested after
+  each <code>wait</code>).
   <strong>With no collector</strong> a task keeps only numbers, texts, <code>bool</code> and
   <code>or none</code> of these (a list is a top-level <code>let</code>, or a <code>tasks.queue</code>),
   and a task function cannot make a task of itself.</li>
 <li>While a <code>wait until</code> waits, <code>tasks.run()</code> does not return: it ends
   when <code>tasks.stop()</code> is called, or when every task has ended.</li>
+<li><strong>A test for <code>none</code> holds until the next <code>wait</code>.</strong> After
+  <code>if reading is not none {</code>, the lines of the block up to its first
+  <code>wait</code> use <code>reading</code> as there; after the <code>wait</code> the task does not
+  carry the test, and a use of it as if it were there is refused with
+  that reason. Copy it into a <code>let</code> before the <code>wait</code>, or test it again
+  after it. A variable declared <code>var last: int or none = none</code> and
+  kept from turn to turn is tested in each turn as any variable is.</li>
+<li>A name declared twice (two loops <code>for i</code>, a <code>let x</code> in each branch
+  of an <code>if</code>) is two variables, as in any function.</li>
+<li>A function written inside a task function cannot use a variable the
+  task keeps across a <code>wait</code>: copy it into a <code>let</code> on the line before
+  the function, and use that.</li>
 <li>In <code>zeno repl</code> a task function runs as in a file, if it is typed
   before any name is declared again (the REPL keeps what follows such
   a name in a block of its own).</li>

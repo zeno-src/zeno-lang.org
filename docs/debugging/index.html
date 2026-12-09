@@ -253,6 +253,22 @@ declared in the C file.</p>
 </tbody>
 </table>
 <p>Nothing is installed into gdb to show a value as Zeno writes it.</p>
+<h3 id="inside-a-task-function">Inside a task function</h3>
+<p>A task function is made into the method <code>step</code> of an object (decision
+71.3), so gdb stops in <code>z_count_task_step</code> for a task function
+<code>count</code>, on the lines of <code>count</code> as written. What the task keeps across
+a <code>wait</code> (its parameters, and each variable used after a <code>wait</code>) is a
+field of that object, not a local: <code>info locals</code> says "No locals".
+Look at the object instead:</p>
+<pre><code>(gdb) break counting.zeno:5
+(gdb) run
+(gdb) print *z_self
+$1 = {z_times = 3, z_i = 0, z_total = 0, z_i_stop = 3, z_at = 1}
+(gdb) print z_self-&gt;z_total
+$2 = 0</code></pre>
+<p><code>z_at</code> is the step the task is at, and a name such as <code>z_i_stop</code> is
+where a <code>for</code> with a <code>wait</code> in it stops. A variable used only between
+two <code>wait</code>s is a local, and <code>print z_name</code> shows it as anywhere else.</p>
 <h2 id="what-to-expect">What to expect</h2>
 <ul>
 <li><strong>A line with no code.</strong> A line that writes no C (a <code>function</code> or a
