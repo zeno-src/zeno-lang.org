@@ -309,17 +309,12 @@ def toc_html(tokens, depth=2):
 
 # Pages about work on main that no release has yet, and the release it is
 # coming in. Take an entry out when that version is published.
-UNRELEASED = {"debugging": "0.10", "repl": "0.10", "tasks": "0.11", "packed": "0.13"}
+UNRELEASED = {}
 # The same for a page that is only partly new: the label, and what to say.
 # Empty it, and UNRELEASED_TARGETS, when the release with them is published.
 UNRELEASED_PARTS = {
-    "lsp": ("Partly coming in 0.10", "Completion, every use of a name and rename are on main and not in a release yet."),
-    "enum-numbers": ("Partly coming in 0.11", "<code>Reply.cases</code> is on main and not in a release yet."),
-    "sized-ints": ("Partly coming in 0.13", "<code>u1</code> to <code>u63</code>, a size of any number of bits, is on main and not in a release yet."),
-    "unsafe": ("Partly coming in 0.13", "The register written as a packed class is on main and not in a release yet."),
     "board-uno-q": ("Coming in the next release", "This board is on the <code>board-uno-q</code> branch of <a href=\"{GITHUB}\">the repository</a> and in no release yet, and it has not run on a real UNO Q yet."),
     "board-build": ("Partly coming in the next release", "<code>boards/arduino-uno-q</code>, the first board for a real chip, is on a branch and in no release yet."),
-    "board": ("Partly coming in 0.14", "A clock the board gives whole, <code>ZENO_BOARD_MICROS</code>, is on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
 UNRELEASED_EXAMPLES = {}
@@ -608,25 +603,25 @@ def build_examples():
 
 GUIDE = [
     ("install", "Install", None, """
-<p>Zeno 0.9 is out, open source under the MIT licence. Install it with one line on macOS and Linux, or a setup program on Windows. Both put <code>zeno</code> on your <code>PATH</code>, and offer a C compiler and git if the machine has none: <code>zeno build</code> needs the first, <code>zeno fetch</code> the second, and nothing else needs either.</p>
+<p>Zeno 0.15 is out, open source under the MIT licence. Install it with one line on macOS and Linux, or a setup program on Windows. Both put <code>zeno</code> on your <code>PATH</code>, and offer a C compiler and git if the machine has none: <code>zeno build</code> needs the first, <code>zeno fetch</code> the second, and nothing else needs either.</p>
 <h3>macOS and Linux</h3>
 <figure class="window shell"><figcaption><!--ICON:terminal--><span class="file">Terminal</span><button class="copy" type="button" data-copy="install-cmd"><!--ICON:copy--><span>Copy</span></button></figcaption>
 <pre id="install-cmd"><code>curl -fsSL https://github.com/zeno-src/zeno-lang/releases/latest/download/install.sh | sh
 zeno new hello
 zeno run hello/main.zeno</code></pre></figure>
 <h3>Windows</h3>
-<p>Download <a href="https://github.com/zeno-src/zeno-lang/releases/download/v0.9.0/zeno-0.9.0-windows-setup.exe">zeno-0.9.0-windows-setup.exe</a>, run it and press Next. One file covers x86-64, 32-bit x86 and ARM64. It is not signed, so Windows warns the first time: choose “More info”, then “Run anyway”.</p>
+<p>Download <a href="https://github.com/zeno-src/zeno-lang/releases/download/v0.15.0/zeno-0.15.0-windows-setup.exe">zeno-0.15.0-windows-setup.exe</a>, run it and press Next. One file covers x86-64, 32-bit x86 and ARM64. It is not signed, so Windows warns the first time: choose “More info”, then “Run anyway”.</p>
 <h3>With a package manager</h3>
-<p>There are packages for apt, pacman, snap and flatpak, installed from the file on the <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.9.0">release page</a>, and a Homebrew tap:</p>
+<p>There are packages for apt, pacman, snap and flatpak, installed from the file on the <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.15.0">release page</a>, and a Homebrew tap:</p>
 <figure class="window shell"><figcaption><!--ICON:terminal--><span class="file">Terminal</span><button class="copy" type="button" data-copy="pkg-cmd"><!--ICON:copy--><span>Copy</span></button></figcaption>
-<pre id="pkg-cmd"><code>sudo apt install ./zeno_0.9.0_amd64.deb                  # Debian, Ubuntu, Raspberry Pi OS
-sudo pacman -U zeno-lang-bin-0.9.0-1-x86_64.pkg.tar.zst  # Arch, Manjaro
-sudo snap install --classic --dangerous zeno_0.9.0_amd64.snap
-flatpak install --user zeno-0.9.0-x86_64.flatpak
+<pre id="pkg-cmd"><code>sudo apt install ./zeno_0.15.0_amd64.deb                 # Debian, Ubuntu, Raspberry Pi OS
+sudo pacman -U zeno-lang-bin-0.15.0-1-x86_64.pkg.tar.zst  # Arch, Manjaro
+sudo snap install --classic --dangerous zeno_0.15.0_amd64.snap
+flatpak install --user zeno-0.15.0-x86_64.flatpak
 
 brew tap zeno-src/zeno-lang https://github.com/zeno-src/zeno-lang
 brew install zeno-src/zeno-lang/zeno                   # macOS and Linux</code></pre></figure>
-<p>The <code>.deb</code> is also there for <code>arm64</code>, <code>armhf</code> and <code>i386</code>, the snap for <code>arm64</code> and <code>armhf</code>, and the flatpak for <code>aarch64</code>. Plain archives for ten kinds of machine, with <code>SHA256SUMS.txt</code>, are on the <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.9.0">release page</a>. <a href="/docs/install/">How the installers work</a> and <a href="/docs/packages/">what each package is</a> are in the docs.</p>
+<p>The <code>.deb</code> is also there for <code>arm64</code>, <code>armhf</code> and <code>i386</code>, the snap for <code>arm64</code> and <code>armhf</code>, and the flatpak for <code>aarch64</code>. Plain archives for ten kinds of machine, with <code>SHA256SUMS.txt</code>, are on the <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.15.0">release page</a>. <a href="/docs/install/">How the installers work</a> and <a href="/docs/packages/">what each package is</a> are in the docs.</p>
 <h3>From source</h3>
 <figure class="window shell"><figcaption><!--ICON:terminal--><span class="file">Terminal</span><button class="copy" type="button" data-copy="src-cmd"><!--ICON:copy--><span>Copy</span></button></figcaption>
 <pre id="src-cmd"><code>git clone https://github.com/zeno-src/zeno-lang
@@ -823,13 +818,13 @@ DONE = [
     ("A file of Python written as Zeno (0.9)", "<code>zeno convert shop.py</code> writes <code>shop.zeno</code>: what it can say in Zeno as Zeno, the rest kept in an <code>inline python</code> block, so that what it writes always runs and prints what the Python printed.", "convert"),
     ("A file of C written as Zeno (0.9)", "<code>zeno convert meter.c</code> writes <code>meter.zeno</code> with C's numbers bit for bit: <code>uint8_t</code> to <code>uint32_t</code> go round as in C, structs are classes copied where C copies, and what it cannot write stays C in an <code>inline c</code> block.", "convert-c"),
     ("JavaScript, TypeScript and Java written as Zeno (0.9)", "<code>zeno convert</code> reads <code>.js</code>, <code>.ts</code> and <code>.java</code> files too, and keeps what it cannot write in an <code>inline node</code> or <code>inline java</code> block.", "convert-js"),
-    ("A debugger on the lines of the program (0.10, not released yet)", "<code>zeno build --debug</code>: gdb stops on a line of the <code>.zeno</code> file, on a computer and on a board, and shows its variables.", "debugging"),
-    ("A prompt to try things at (0.10, not released yet)", "<code>zeno repl</code> runs each line as it is typed, in one program that grows; the editor completes names, finds every use of one, and renames it.", "repl"),
-    ("Tasks that take turns (0.11, not released yet)", "<code>import tasks</code>: functions run every so often, after a time, when a queue has something, or when a pin's edges came, one at a time, in every build and on a board. <code>Reply.cases</code> walks the cases of an enum.", "tasks"),
-    ("A task that waits (0.12, not released yet)", "<code>task function blink() { ... wait 500 ms ... wait until ready ... }</code>: one function that the loop runs in steps, each <code>wait</code> giving the others their turns, on a board with no collector too.", "tasks"),
-    ("A class whose bytes are promised (0.13, not released yet)", "<code>packed class Request high first { station: u8 ... }</code>: a frame or a register as its page draws it, with <code>bytes()</code>, <code>from_bytes</code> and <code>number()</code>, fields of any number of bits, in every build and target.", "packed"),
-    ("The clock of a board (0.14, not released yet)", "A board may give its clock in whole microseconds, and <code>tasks</code> counts in them: the loop of a board with no float unit does no float arithmetic. A program is written as before.", "board"),
-    ("A command line that says what it does not know (0.15, not released yet)", "Each command refuses a word it does not take, naming the nearest option (<code>--no-colector</code>: did you mean <code>--no-collector</code>?), and <code>zeno build -o build/blink</code> names what is built.", "plan-command-line"),
+    ("A debugger on the lines of the program (0.10)", "<code>zeno build --debug</code>: gdb stops on a line of the <code>.zeno</code> file, on a computer and on a board, and shows its variables.", "debugging"),
+    ("A prompt to try things at (0.10)", "<code>zeno repl</code> runs each line as it is typed, in one program that grows; the editor completes names, finds every use of one, and renames it.", "repl"),
+    ("Tasks that take turns (0.11)", "<code>import tasks</code>: functions run every so often, after a time, when a queue has something, or when a pin's edges came, one at a time, in every build and on a board. <code>Reply.cases</code> walks the cases of an enum.", "tasks"),
+    ("A task that waits (0.12)", "<code>task function blink() { ... wait 500 ms ... wait until ready ... }</code>: one function that the loop runs in steps, each <code>wait</code> giving the others their turns, on a board with no collector too.", "tasks"),
+    ("A class whose bytes are promised (0.13)", "<code>packed class Request high first { station: u8 ... }</code>: a frame or a register as its page draws it, with <code>bytes()</code>, <code>from_bytes</code> and <code>number()</code>, fields of any number of bits, in every build and target.", "packed"),
+    ("The clock of a board (0.14)", "A board may give its clock in whole microseconds, and <code>tasks</code> counts in them: the loop of a board with no float unit does no float arithmetic. A program is written as before.", "board"),
+    ("A command line that says what it does not know (0.15)", "Each command refuses a word it does not take, naming the nearest option (<code>--no-colector</code>: did you mean <code>--no-collector</code>?), and <code>zeno build -o build/blink</code> names what is built.", "plan-command-line"),
 ]
 NEXT = [
     ("In progress", "On a real board", "<code>boards/arduino-uno-q</code>, the STM32U585 of an Arduino UNO Q, is written and checked against the chip's own header and on a stand-in for it; the first trial on the board itself is next."),
@@ -844,7 +839,7 @@ def build_roadmap():
         f'<li class="{s.split()[0].lower()}">{icon("clock" if s in ("In progress", "Next") else "map")}<i>{s}</i><b>{t}</b><span>{d}</span></li>'
         for s, t, d in NEXT)
     body = page_head("Roadmap", "Where Zeno stands",
-                     "Zeno 0.9 is out: a program holds another language's code in an inline block, and zeno convert writes Python, C, JavaScript, TypeScript and Java again as Zeno; a function gives several values, enums and interfaces take a type, a block puts back what it opened, and a program is built for a board in one step, reads the board and calls C; zeno build --target writes it in fifteen other languages, zeno build --fast makes it as fast as C and Rust, and a program can choose how its memory is freed. "
+                     "Zeno 0.15 is out: gdb steps through a .zeno file, zeno repl runs a line at a time, tasks take turns and a task function waits, a packed class promises its bytes, and the command line refuses what it does not know; a program holds another language's code in an inline block, and zeno convert writes Python, C, JavaScript, TypeScript and Java again as Zeno; a function gives several values, enums and interfaces take a type, a block puts back what it opened, and a program is built for a board in one step, reads the board and calls C; zeno build --target writes it in fifteen other languages, zeno build --fast makes it as fast as C and Rust, and a program can choose how its memory is freed. "
                      "The goal is one language for every job you would reach for C, C++, Python, JavaScript, Java or Rust to do. "
                      "Each use case arrives with a piece of the compiler. This is the order they have come in, and the order the rest will.", "map") + f"""
 <div class="roadmap">
@@ -874,7 +869,7 @@ def build_about():
 <h2>The name</h2>
 <p>Zeno of Elea argued that Achilles can never catch a tortoise: before he reaches it he must cover half the distance, then half of what is left, forever. The quantum Zeno effect says a system watched closely enough never changes. Both suit a compiler that will always be almost finished. The bar at the top of every page closes half the distance that is left as you scroll, and never arrives.</p>
 <h2>Status</h2>
-<p>Zeno 0.9 is released, with installers for Windows, macOS and Linux, and the code is open source under the MIT licence. It runs programs, checks them, and compiles them to C, to LLVM, to a web page and to fifteen other languages, has a standard library, programs in many files, packages, tests, a formatter and a language server. Version 0.1 means every open question about the language has an answer, though a change can still come before 1.0. It is a language to read, learn from and experiment with. See the <a href="/roadmap/">roadmap</a>.</p>
+<p>Zeno 0.15 is released, with installers for Windows, macOS and Linux, and the code is open source under the MIT licence. It runs programs, checks them, and compiles them to C, to LLVM, to a web page and to fifteen other languages, has a standard library, programs in many files, packages, tests, a formatter and a language server. Version 0.1 means every open question about the language has an answer, though a change can still come before 1.0. It is a language to read, learn from and experiment with. See the <a href="/roadmap/">roadmap</a>.</p>
 <h2>The code</h2>
 <p>The compiler is plain Rust with no dependencies, about {lines_of_code()} lines with its C runtime, in <a href="{GITHUB}">zeno-src/zeno-lang</a>, under the MIT licence. This website is plain HTML, CSS and a little JavaScript, built by a short script that runs every sample through Zeno.</p>
 <h2 id="contact">Contact</h2>
