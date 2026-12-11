@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>supply/ · Zeno</title>
+<meta name="description" content="A buck converter&#x27;s firmware: the control loop of supply.zeno every. A Zeno example, with its output.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="supply/ · Zeno">
+<meta property="og:description" content="A buck converter&#x27;s firmware: the control loop of supply.zeno every. A Zeno example, with its output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/examples/supply/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="supply/ · Zeno">
+<meta name="twitter:description" content="A buck converter&#x27;s firmware: the control loop of supply.zeno every. A Zeno example, with its output.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/examples/supply/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/" aria-current="page">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="narrow">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
+  <h1 class="example-title">A buck converter's firmware: the control loop of supply.zeno every</h1>
+  <p class="lede small">The 3 files of <code>examples/supply/</code>, and what <code>zeno run examples/supply/main.zeno</code> prints.</p>
+  <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">supply/main.zeno</span></figcaption><pre><code class="zeno"># A buck converter's firmware: the control loop of `supply.zeno` every
+# 100 us, and a report every half second.
+#
+#     zeno run examples/supply/main.zeno
+#     zeno test examples/supply
+#
+# Nothing is wired to the simulated board, so the pull-up holds the
+# enable pin high and the supply stays Off. `tests.zeno` puts it on a
+# bench, with a model of the converter. A real supply runs for ever;
+# this one stops after its first report, so that it can be tried.
+import supply
+import tasks
+
+let control = tasks.every(supply.period, supply.control)
+let report = tasks.every(500 ms, supply.report)
+let enough = tasks.after(500 ms, tasks.stop)
+tasks.run()</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">supply/supply.zeno</span></figcaption><pre><code class="zeno"># The module `supply`: the control loop of a buck converter.
+#
+# Every 100 us `control()` reads the output voltage and the inductor
+# current, a PI controller sets the duty of the switch, and a state
+# machine watches for faults: too high a voltage, too much current.
+# `main.zeno` runs it; `tests.zeno` tries it on a bench, against a
+# model of the converter (decision 78).
+from board import analog_pin, pwm_pin, led, input_pin, pull_up
+import math
+
+enum State {
+    Off
+    SoftStart
+    Running
+    Fault(reason: Reason, seen: V, drawn: A)
+}
+
+enum Reason {
+    TooHigh
+    TooMuch
+}
+
+let sense_voltage = analog_pin(0)
+let sense_current = analog_pin(1)
+let switch = pwm_pin(9, 100 kHz)
+let enable = input_pin(2, pull_up)  # low turns the supply on
+
+let divider = 11.0                  # 100k over 10k
+let shunt = 0.01 ohm
+let gain = 20.0                     # the current amplifier
+
+let target = 12 V
+let limit = 8 A
+let too_high = 14.5 V
+
+let kp = 0.02
+let ki = 4.0
+let period = 100 us
+
+var state = State.Off
+var integral = 0.0
+var duty = 0.0
+var setpoint = 0 V
+
+function output_voltage() -&gt; V {
+    return sense_voltage.voltage() * divider
+}
+
+function inductor_current() -&gt; A {
+    return sense_current.voltage() / gain / shunt
+}
+
+function stop(reason: Reason) {
+    switch.duty(0.0)
+    duty = 0.0
+    integral = 0.0
+    state = State.Fault(reason, output_voltage(), inductor_current())
+    led.on()
+}
+
+# One pass of the loop.
+function control() {
+    let v = output_voltage()
+    let i = inductor_current()
+    match state {
+        case Off {
+            if enable.is_low() {
+                setpoint = 0 V
+                state = State.SoftStart
+            }
+        }
+        case SoftStart {
+            setpoint = setpoint + 0.5 V
+            if setpoint &gt;= target {
+                setpoint = target
+                state = State.Running
+            }
+        }
+        case Running {
+            if enable.is_high() {
+                switch.duty(0.0)
+                state = State.Off
+                return
+            }
+        }
+        case Fault(reason, seen, drawn) {
+            return
+        }
+    }
+    if v &gt; too_high {
+        stop(Reason.TooHigh)
+        return
+    }
+    if i &gt; limit {
+        stop(Reason.TooMuch)
+        return
+    }
+    let error = (setpoint - v) / 1 V
+    integral = math.clamp(integral + error * ki * (period / 1 s), 0.0, 0.95)
+    duty = math.clamp(error * kp + integral, 0.0, 0.95)
+    switch.duty(duty)
+}
+
+# A fault holds until it is cleared, as by a button on the front: the
+# supply is Off again, and starts when the enable pin is low.
+function clear() {
+    switch.duty(0.0)
+    duty = 0.0
+    integral = 0.0
+    setpoint = 0 V
+    state = State.Off
+    led.off()
+}
+
+function report() {
+    match state {
+        case Fault(reason, seen, drawn) { print("fault:", reason, seen, drawn) }
+        case _ { print(state, output_voltage(), inductor_current(), f"{duty * 100:.1f} %") }
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">supply/tests.zeno</span></figcaption><pre><code class="zeno"># The supply of `supply.zeno` on a bench (decision 78), against a model
+# of the converter: 24 V in, a first-order output with a time constant
+# of 10 ms, and a load of 2 ohm. Every 100 us the model turns the duty
+# the loop set into the next output voltage, and the bench puts that,
+# through the divider and the current amplifier, on the two analog
+# pins. The clock is the bench's: 200 ms of the supply's time pass in
+# a moment of the computer's, the same every time.
+#
+#     zeno test examples/supply
+import supply
+import bench
+import tasks
+
+let input = 24 V
+let tau = 10 ms
+let load = 2 ohm
+let step_time = 100 us
+
+var output = 0 V
+
+# One step of the model, then what the sensors see of it.
+function step() {
+    output = output + (bench.duty(9) * input - output) * (step_time / tau)
+    bench.voltage(0, output / supply.divider)
+    bench.voltage(1, output / load * supply.shunt * supply.gain)
+}
+
+# The model moves first, then the loop reads it: so the tasks are made
+# in that order, and the ones that end a run after them.
+let plant = tasks.every(step_time, step)
+let control = tasks.every(supply.period, supply.control)
+let short = tasks.after(10 ms, tasks.stop)
+let long = tasks.after(200 ms, tasks.stop)
+plant.stop()
+control.stop()
+short.stop()
+long.stop()
+
+# Each test begins from a cold supply: Off, nothing on the bench.
+function begin() {
+    supply.clear()
+    bench.reset()
+    bench.high(2)
+    output = 0 V
+    step()
+}
+
+# Turned on, and run for 200 ms.
+function bring_up() {
+    bench.low(2)
+    plant.start()
+    control.start()
+    long.start()
+    tasks.run()
+    plant.stop()
+    control.stop()
+}
+
+test "with the duty held at a half the output rises as the model says" {
+    begin()
+    supply.switch.duty(0.5)
+    plant.start()
+    short.start()
+    tasks.run()
+    plant.stop()
+    # 12 V * (1 - 0.99^100), after 100 steps of 100 us.
+    assert abs(output - 7.6076 V) &lt; 0.0001 V
+    # The converter gives the nearest of its 4096 steps under it.
+    let count = int(output / supply.divider / 3.3 V * 4095.0 + 0.5)
+    assert supply.sense_voltage.count() == count
+    assert supply.sense_voltage.voltage() == float(count) / 4095.0 * 3.3 V
+}
+
+test "turned on it starts softly and holds 12 V" {
+    begin()
+    bring_up()
+    assert supply.state == supply.State.Running
+    assert abs(output - 12 V) &lt; 0.12 V
+    assert abs(supply.output_voltage() - 12 V) &lt; 0.12 V
+}
+
+test "too much current stops the switch at the next pass" {
+    begin()
+    bring_up()
+    bench.voltage(1, 9 A * supply.shunt * supply.gain)
+    supply.control()
+    match supply.state {
+        case supply.Fault(reason, seen, drawn) {
+            assert reason == supply.Reason.TooMuch
+            assert abs(drawn - 9 A) &lt; 0.01 A
+        }
+        case _ { assert false, f"the supply is {supply.state}" }
+    }
+    assert bench.duty(9) == 0.0
+    assert bench.is_high(13)
+}
+
+test "too high a voltage stops it too" {
+    begin()
+    bring_up()
+    bench.voltage(0, 14.6 V / supply.divider)
+    supply.control()
+    match supply.state {
+        case supply.Fault(reason, seen, drawn) {
+            assert reason == supply.Reason.TooHigh
+            assert abs(seen - 14.6 V) &lt; 0.01 V
+        }
+        case _ { assert false, f"the supply is {supply.state}" }
+    }
+    assert bench.duty(9) == 0.0
+}</code></pre><div class="out-label">zeno run examples/supply/main.zeno</div><pre class="out"><code>Off 0 V 0 A 0.0 %</code></pre></figure></div>
+  <p class="note-small">This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.28.</p>
+  <p class="source">See it on GitHub: <a href="https://github.com/zeno-src/zeno-lang/tree/main/examples/supply">examples/supply/</a>.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/examples/steady/"><span>Previous</span>steady.zeno</a><a class="next" href="/examples/supply_settings/"><span>Next</span>supply_settings.zeno</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

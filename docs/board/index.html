@@ -50,11 +50,11 @@
 </header>
 <main id="content">
 <div class="doc-layout">
-<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/" aria-current="page">How the board and the clock work</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/packed/">Packed classes: a class whose bytes are promised</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-clock/">Part D: tasks counts in whole microseconds</a><a href="/docs/plan-clock-answers/">Part D: four answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-command-line/">Part E: the command line refuses what it does not know</a><a href="/docs/plan-command-line-answers/">Part E: five answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-layout/">Part C: the layout of a class, packed class</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/" aria-current="page">How the board and the clock work</a><a href="/docs/board-uno-q/">Zeno on the Arduino UNO Q</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/packed/">Packed classes: a class whose bytes are promised</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><a href="/docs/bench/">A bench for the simulated board: the module bench</a><a href="/docs/storage/">Bytes that outlast a reset</a><a href="/docs/i2c/">The I2C bus</a><a href="/docs/spi/">The SPI bus</a><a href="/docs/tables/">Tables: a list written into the program</a><a href="/docs/modbus/">A Modbus slave</a><a href="/docs/logger/">A temperature logger</a><a href="/docs/fat/">A FAT16 volume: examples/fat/</a><a href="/docs/meter/">A Modbus master: examples/meter/</a><a href="/docs/update/">An update over a serial port: examples/update/</a><a href="/docs/guard/">A guard that must not hang: examples/guard/</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-clock/">Part D: tasks counts in whole microseconds</a><a href="/docs/plan-clock-answers/">Part D: four answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-command-line/">Part E: the command line refuses what it does not know</a><a href="/docs/plan-command-line-answers/">Part E: five answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-layout/">Part C: the layout of a class, packed class</a><a href="/docs/plan-serial-answers/">Part F: six answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-serial-on-a-computer/">Part F: a serial program with tasks, tried on a computer</a><a href="/docs/plan-state-and-bench/">Parts G and H: a state machine that functions share, and a bench for the simulated board</a><a href="/docs/plan-state-answers/">Part G: the builder's answers</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
 <article class="prose">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
   <h1>How the board and the clock work</h1>
-  
+  <p class="soon-note"><span class="soon">Partly coming in 0.28</span>The storage, the I2C and SPI buses, <code>restart()</code> and the watchdog are on main and not in a release yet.</p>
   <p><code>examples/blink.zeno</code> was written on the first day, before there was a
 lexer. It is the program Zeno is for:</p>
 <pre><code class="zeno">from board import led
@@ -125,6 +125,21 @@ Zeno. This page is about how both of those work.</p>
 <td></td>
 <td><code>ticker(10 ms)</code></td>
 <td>a steady beat a loop waits for, which says when the loop was late (<a href="/docs/ticker/"><code>ticker.md</code></a>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>storage(64)</code></td>
+<td>the first bytes of the board's storage, which outlast a reset (<a href="/docs/storage/"><code>storage.md</code></a>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>i2c(0, 100 kHz)</code></td>
+<td>the I2C bus with that number, at that speed: the sensors and memories on its two wires (<a href="/docs/i2c/"><code>i2c.md</code></a>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>spi(0, 1 MHz)</code></td>
+<td>the SPI bus with that number, at that speed, in mode 0; <code>mode = 3</code> by name for another: cards, displays and flash memories (<a href="/docs/spi/"><code>spi.md</code></a>)</td>
 </tr>
 <tr>
 <td></td>
@@ -273,9 +288,18 @@ knows about hardware. A program that reads a pin needs a fifth,
 <code>zeno_board_input(pin, pull)</code>, and only such a program calls it
 (<a href="/docs/inputs/"><code>inputs.md</code></a>, decision 45.4). One with a serial port
 needs four more, one that reads a voltage two, one that makes a
-PWM signal one, and one that counts a pin's edges three, by the same
+PWM signal one, one that counts a pin's edges three, and one that keeps
+bytes two and <code>ZENO_STORAGE_BYTES</code>, one with an I2C bus two and
+<code>ZENO_I2C_BUSES</code>, one with an SPI bus two and <code>ZENO_SPI_BUSES</code>, by the same
 rule (<a href="/docs/serial/"><code>serial.md</code></a>, <a href="/docs/analog/"><code>analog.md</code></a>,
-<a href="/docs/pwm/"><code>pwm.md</code></a>, <a href="/docs/interrupts/"><code>interrupts.md</code></a>). What the program calls is written on top of them
+<a href="/docs/pwm/"><code>pwm.md</code></a>, <a href="/docs/interrupts/"><code>interrupts.md</code></a>, <a href="/docs/storage/"><code>storage.md</code></a>,
+<a href="/docs/i2c/"><code>i2c.md</code></a>, <a href="/docs/spi/"><code>spi.md</code></a>), and one that calls <code>restart()</code>
+one, <code>zeno_board_restart</code>, with the line <code>#define ZENO_BOARD_RESTARTS</code>
+(<a href="#starting-again">below</a>), and one with a watchdog two, with the line
+<code>#define ZENO_BOARD_WATCHDOG_LONGEST</code> (<a href="#the-watchdog">below</a>). A port that receives owes the
+program one thing more: to keep the bytes that come while the program
+is busy, in a ring that the UART's receive interrupt fills
+(<a href="/docs/serial/#on-a-board"><code>serial.md</code></a>). What the program calls is written on top of them
 once, for every board:</p>
 <pre><code>static void zeno_pin_on(int64_t pin) { zeno_board_write((int)pin, true); }
 static void zeno_pin_off(int64_t pin) { zeno_board_write((int)pin, false); }
@@ -356,6 +380,82 @@ the runtime itself, with whole numbers and no <code>snprintf</code> or <code>str
 says so when it is compiled.</p>
 <p><a href="https://github.com/zeno-src/zeno-lang/blob/main/boards/lm3s6965evb"><code>boards/lm3s6965evb</code></a> is a whole board written
 this way, and <a href="/docs/board-build/"><code>board-build.md</code></a> walks through it.</p>
+<h2 id="starting-again">Starting again</h2>
+<p>Firmware that has kept an update, or that has found itself in a state
+it cannot leave, starts the chip again, as its reset pin would
+(new in 0.27; decision 87.2):</p>
+<pre><code class="zeno">from board import restart
+
+restart()   # never returns</code></pre>
+<p><code>restart()</code> takes nothing and never returns. The program starts again
+from its first line, with fresh variables; what the board's storage
+holds is what survives (<a href="/docs/storage/"><code>storage.md</code></a>). <code>restart</code> is not a
+word Zeno keeps: a program's own <code>restart</code> is its own, and a ticker's
+<code>restart()</code> is the ticker's.</p>
+<p>The simulated board has one life. It prints a line, as it does for a
+pin, and the program ends there with 0, as <code>program.exit(0)</code> ends it:</p>
+<pre><code>restart: the simulated board has one life, so the program ends here</code></pre>
+<p>What a second life would read is in the file <code>ZENO_STORAGE</code> names. With
+the bench reading the board there is no line. In a test, the test fails
+where <code>restart()</code> was called, as it does at <code>program.exit</code>:</p>
+<pre class="out"><code>error: the program ended here, with `restart()`</code></pre>
+<p>On a board of its own the header does it, with one function and the
+line that says it has it:</p>
+<pre><code>#define ZENO_BOARD_RESTARTS
+static void zeno_board_restart(void);   /* start the chip again: never returns */</code></pre>
+<p>Only a program that calls <code>restart</code> calls it, so a header without it
+builds every other program, and that program stops at the build with
+one error:</p>
+<pre><code>#error "this program calls `restart()`, and the board's header does not say how to start the board again: #define ZENO_BOARD_RESTARTS and write zeno_board_restart (docs/board.md)"</code></pre>
+<p>What the program printed is sent before the function is called.
+<code>boards/lm3s6965evb</code> waits until every UART whose clock is on has sent
+its last byte (on the chip, reading a UART whose clock is off is a bus
+fault), then asks the processor for a reset (the register at
+<code>0xE000ED0C</code>). A board
+without a header of its own, such as <code>boards/qemu-cortex-m3</code>, runs the
+simulated board on the chip, and has one life there too.
+<a href="/examples/update/"><code>examples/update/</code></a> restarts once it has kept an
+update (<a href="/docs/update/"><code>update.md</code></a>).</p>
+<h2 id="the-watchdog">The watchdog</h2>
+<p>Firmware that must not hang has the chip's watchdog start it again
+when it stops feeding it (new in 0.28; decision 88.1):</p>
+<pre><code class="zeno">from board import watchdog
+
+let dog = watchdog(400 ms)   # started: 400 ms with no feed starts the board again
+dog.feed()                   # the time begins again</code></pre>
+<p>The time is in any unit. 0 or less, or longer than the board's
+watchdog counts, is a ValueError that names the longest. Nothing stops
+a watchdog, as nothing stops a chip's. A board has one: <code>watchdog(t)</code>
+again sets its time, feeds it, and gives the same, and <code>print</code> shows it
+as <code>Watchdog(400 ms)</code>. After a restart it is off until the program
+starts it again. <code>watchdog</code> and <code>Watchdog</code> are not words Zeno keeps.</p>
+<p>On a board of its own the header does it, with two functions and the
+line that says it has one and the longest time it counts:</p>
+<pre><code>#define ZENO_BOARD_WATCHDOG_LONGEST 687194767u              /* microseconds */
+static void zeno_board_watchdog_start(uint64_t microseconds);  /* start it, or set its time again; feed it */
+static void zeno_board_watchdog_feed(void);                   /* the time begins again */</code></pre>
+<p>Only a program with a watchdog calls them, so a header without them
+builds every other program, and that program stops at the build with
+one error:</p>
+<pre><code>#error "this program starts a watchdog, and the board's header does not say how: #define ZENO_BOARD_WATCHDOG_LONGEST and write zeno_board_watchdog_start and zeno_board_watchdog_feed (docs/board.md)"</code></pre>
+<p><code>boards/lm3s6965evb</code> uses the chip's Watchdog Timer 0. It counts the
+processor's clock and resets the chip at its second time-out, so it is
+loaded with half the time, rounded up; its longest is 687.194767 s.</p>
+<p>On a chip that runs alone, a program that ends, or stops at an error,
+with its watchdog started is started again after the time. Under QEMU
+or a debugger the end is the end. <a href="/examples/guard/"><code>examples/guard/</code></a>
+is a guard that feeds it only while its work runs (<a href="/docs/guard/"><code>guard.md</code></a>).</p>
+<p>The simulated board has a watchdog too, which counts to the end of its
+clock (decision 88.2). It looks at it when the program feeds it, and
+when it sleeps or waits: <code>sleep</code>, a ticker's <code>wait()</code>, and the pause of
+<code>tasks.run()</code>, so every <code>wait</code> and task. A read that waits, <code>input()</code>
+or <code>read_byte()</code>, is looked at when it returns. If the time has passed,
+the board sleeps up to that moment and bites:</p>
+<pre><code>watchdog: not fed for 400 ms, so the board would start again. The simulated board has one life, so the program ends here</code></pre>
+<p>and the program ends there with 1. In a test, the test fails there:</p>
+<pre class="out"><code>error: the program ended here: the watchdog was not fed for 400 ms</code></pre>
+<p>A loop that never sleeps, waits or feeds is not caught on a computer.
+Only a chip's watchdog catches that.</p>
 <h2 id="what-blink-compiles-to">What <code>blink</code> compiles to</h2>
 <p>All of <code>zeno_program</code> in <code>blink.c</code>:</p>
 <pre><code>while (true) {
@@ -464,11 +564,12 @@ as <code>now() - start &gt;= 200 ms</code> after sleeping that long.</p>
   the simulated board has no way to: the only edges it counts are the
   ones the program drives itself (<a href="/docs/interrupts/"><code>interrupts.md</code></a>).</li>
 <li><strong>Everything else on a microcontroller</strong>: a function of the program
-  run by an interrupt, the time of an edge, I2C and SPI.
-  (A serial port, reading a voltage, a PWM signal, a steady beat and
-  counted edges are there: <a href="/docs/serial/"><code>serial.md</code></a>,
-  <a href="/docs/analog/"><code>analog.md</code></a>, <a href="/docs/pwm/"><code>pwm.md</code></a>,
-  <a href="/docs/ticker/"><code>ticker.md</code></a>, <a href="/docs/interrupts/"><code>interrupts.md</code></a>.) Each would be a few more functions in the board
+  run by an interrupt, the time of an edge.
+  (A serial port, reading a voltage, a PWM signal, a steady beat,
+  counted edges, bytes that outlast a reset, an I2C bus and an SPI bus
+  are there: <a href="/docs/serial/"><code>serial.md</code></a>, <a href="/docs/analog/"><code>analog.md</code></a>, <a href="/docs/pwm/"><code>pwm.md</code></a>,
+  <a href="/docs/ticker/"><code>ticker.md</code></a>, <a href="/docs/interrupts/"><code>interrupts.md</code></a>,
+  <a href="/docs/storage/"><code>storage.md</code></a>, <a href="/docs/i2c/"><code>i2c.md</code></a>, <a href="/docs/spi/"><code>spi.md</code></a>.) Each would be a few more functions in the board
   layer. Until then a program can reach the hardware itself, through
   registers at the addresses the data sheet gives
   (<a href="/docs/unsafe/"><code>unsafe.md</code></a>).</li>
@@ -520,9 +621,9 @@ as <code>now() - start &gt;= 200 ms</code> after sleeping that long.</p>
    How could the checker enforce it?</li>
 </ol>
   <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/board.md">docs/board.md</a> in the language repository.</p>
-  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/firmware/"><span>Previous</span>How a firmware build handles errors</a><a class="next" href="/docs/inputs/"><span>Next</span>Inputs: a pin the program reads</a></nav>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/firmware/"><span>Previous</span>How a firmware build handles errors</a><a class="next" href="/docs/board-uno-q/"><span>Next</span>Zeno on the Arduino UNO Q</a></nav>
 </article>
-<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#two-modules">Two modules</a></li><li><a href="#a-pin-is-a-number">A pin is a number</a></li><li><a href="#the-simulated-board">The simulated board</a></li><li><a href="#four-functions">Four functions</a></li><li><a href="#a-clock-in-whole-microseconds">A clock in whole microseconds</a></li><li><a href="#printing-reading-and-stopping">Printing, reading and stopping</a></li><li><a href="#what-blink-compiles-to">What blink compiles to</a></li><li><a href="#putting-a-real-board-underneath">Putting a real board underneath</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#what-it-does-not-do-yet">What it does not do yet</a></li><li><a href="#things-to-try">Things to try</a></li></ul></aside>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#two-modules">Two modules</a></li><li><a href="#a-pin-is-a-number">A pin is a number</a></li><li><a href="#the-simulated-board">The simulated board</a></li><li><a href="#four-functions">Four functions</a></li><li><a href="#a-clock-in-whole-microseconds">A clock in whole microseconds</a></li><li><a href="#printing-reading-and-stopping">Printing, reading and stopping</a></li><li><a href="#starting-again">Starting again</a></li><li><a href="#the-watchdog">The watchdog</a></li><li><a href="#what-blink-compiles-to">What blink compiles to</a></li><li><a href="#putting-a-real-board-underneath">Putting a real board underneath</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#what-it-does-not-do-yet">What it does not do yet</a></li><li><a href="#things-to-try">Things to try</a></li></ul></aside>
 </div>
 </main>
 <footer class="foot">

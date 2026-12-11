@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>update/ · Zeno</title>
+<meta name="description" content="An update of the program, received on UART1 with XMODEM and kept in a. A Zeno example, with its output.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="update/ · Zeno">
+<meta property="og:description" content="An update of the program, received on UART1 with XMODEM and kept in a. A Zeno example, with its output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/examples/update/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="update/ · Zeno">
+<meta name="twitter:description" content="An update of the program, received on UART1 with XMODEM and kept in a. A Zeno example, with its output.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/examples/update/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/" aria-current="page">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="narrow">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
+  <h1 class="example-title">An update of the program, received on UART1 with XMODEM and kept in a</h1>
+  <p class="lede small">The 6 files of <code>examples/update/</code>, and what <code>zeno run examples/update/main.zeno</code> prints.</p>
+  <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">update/main.zeno</span></figcaption><pre><code class="zeno"># An update of the program, received on UART1 with XMODEM and kept in a
+# 24C256 on I2C bus 0 of the LM3S6965 board. When an update is whole and
+# right the board notes it and starts again, as it would to let a boot
+# loader put it in place; the second life says what it holds.
+#
+#     zeno build --board boards/lm3s6965evb main.zeno
+#     python3 tools/board.py --only examples/update
+import tasks
+import xmodem
+import update
+
+xmodem.listen()
+update.keeper()
+update.update()
+tasks.run()</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">update/crc.zeno</span></figcaption><pre><code class="zeno"># The two checks of an update: CRC-16 of XMODEM (polynomial 0x1021, from
+# 0, high bit first) for each block on the wire, and CRC-32 (of zip and
+# Ethernet) for the whole image.
+const crc16_table: table[u16] = [
+    0x0000, 0x1021, 0x2042, 0x3063, 0x4084, 0x50A5, 0x60C6, 0x70E7,
+    0x8108, 0x9129, 0xA14A, 0xB16B, 0xC18C, 0xD1AD, 0xE1CE, 0xF1EF,
+    0x1231, 0x0210, 0x3273, 0x2252, 0x52B5, 0x4294, 0x72F7, 0x62D6,
+    0x9339, 0x8318, 0xB37B, 0xA35A, 0xD3BD, 0xC39C, 0xF3FF, 0xE3DE,
+    0x2462, 0x3443, 0x0420, 0x1401, 0x64E6, 0x74C7, 0x44A4, 0x5485,
+    0xA56A, 0xB54B, 0x8528, 0x9509, 0xE5EE, 0xF5CF, 0xC5AC, 0xD58D,
+    0x3653, 0x2672, 0x1611, 0x0630, 0x76D7, 0x66F6, 0x5695, 0x46B4,
+    0xB75B, 0xA77A, 0x9719, 0x8738, 0xF7DF, 0xE7FE, 0xD79D, 0xC7BC,
+    0x48C4, 0x58E5, 0x6886, 0x78A7, 0x0840, 0x1861, 0x2802, 0x3823,
+    0xC9CC, 0xD9ED, 0xE98E, 0xF9AF, 0x8948, 0x9969, 0xA90A, 0xB92B,
+    0x5AF5, 0x4AD4, 0x7AB7, 0x6A96, 0x1A71, 0x0A50, 0x3A33, 0x2A12,
+    0xDBFD, 0xCBDC, 0xFBBF, 0xEB9E, 0x9B79, 0x8B58, 0xBB3B, 0xAB1A,
+    0x6CA6, 0x7C87, 0x4CE4, 0x5CC5, 0x2C22, 0x3C03, 0x0C60, 0x1C41,
+    0xEDAE, 0xFD8F, 0xCDEC, 0xDDCD, 0xAD2A, 0xBD0B, 0x8D68, 0x9D49,
+    0x7E97, 0x6EB6, 0x5ED5, 0x4EF4, 0x3E13, 0x2E32, 0x1E51, 0x0E70,
+    0xFF9F, 0xEFBE, 0xDFDD, 0xCFFC, 0xBF1B, 0xAF3A, 0x9F59, 0x8F78,
+    0x9188, 0x81A9, 0xB1CA, 0xA1EB, 0xD10C, 0xC12D, 0xF14E, 0xE16F,
+    0x1080, 0x00A1, 0x30C2, 0x20E3, 0x5004, 0x4025, 0x7046, 0x6067,
+    0x83B9, 0x9398, 0xA3FB, 0xB3DA, 0xC33D, 0xD31C, 0xE37F, 0xF35E,
+    0x02B1, 0x1290, 0x22F3, 0x32D2, 0x4235, 0x5214, 0x6277, 0x7256,
+    0xB5EA, 0xA5CB, 0x95A8, 0x8589, 0xF56E, 0xE54F, 0xD52C, 0xC50D,
+    0x34E2, 0x24C3, 0x14A0, 0x0481, 0x7466, 0x6447, 0x5424, 0x4405,
+    0xA7DB, 0xB7FA, 0x8799, 0x97B8, 0xE75F, 0xF77E, 0xC71D, 0xD73C,
+    0x26D3, 0x36F2, 0x0691, 0x16B0, 0x6657, 0x7676, 0x4615, 0x5634,
+    0xD94C, 0xC96D, 0xF90E, 0xE92F, 0x99C8, 0x89E9, 0xB98A, 0xA9AB,
+    0x5844, 0x4865, 0x7806, 0x6827, 0x18C0, 0x08E1, 0x3882, 0x28A3,
+    0xCB7D, 0xDB5C, 0xEB3F, 0xFB1E, 0x8BF9, 0x9BD8, 0xABBB, 0xBB9A,
+    0x4A75, 0x5A54, 0x6A37, 0x7A16, 0x0AF1, 0x1AD0, 0x2AB3, 0x3A92,
+    0xFD2E, 0xED0F, 0xDD6C, 0xCD4D, 0xBDAA, 0xAD8B, 0x9DE8, 0x8DC9,
+    0x7C26, 0x6C07, 0x5C64, 0x4C45, 0x3CA2, 0x2C83, 0x1CE0, 0x0CC1,
+    0xEF1F, 0xFF3E, 0xCF5D, 0xDF7C, 0xAF9B, 0xBFBA, 0x8FD9, 0x9FF8,
+    0x6E17, 0x7E36, 0x4E55, 0x5E74, 0x2E93, 0x3EB2, 0x0ED1, 0x1EF0,
+]
+
+const crc32_table: table[u32] = [
+    0x00000000, 0x77073096, 0xEE0E612C, 0x990951BA, 0x076DC419, 0x706AF48F, 0xE963A535, 0x9E6495A3,
+    0x0EDB8832, 0x79DCB8A4, 0xE0D5E91E, 0x97D2D988, 0x09B64C2B, 0x7EB17CBD, 0xE7B82D07, 0x90BF1D91,
+    0x1DB71064, 0x6AB020F2, 0xF3B97148, 0x84BE41DE, 0x1ADAD47D, 0x6DDDE4EB, 0xF4D4B551, 0x83D385C7,
+    0x136C9856, 0x646BA8C0, 0xFD62F97A, 0x8A65C9EC, 0x14015C4F, 0x63066CD9, 0xFA0F3D63, 0x8D080DF5,
+    0x3B6E20C8, 0x4C69105E, 0xD56041E4, 0xA2677172, 0x3C03E4D1, 0x4B04D447, 0xD20D85FD, 0xA50AB56B,
+    0x35B5A8FA, 0x42B2986C, 0xDBBBC9D6, 0xACBCF940, 0x32D86CE3, 0x45DF5C75, 0xDCD60DCF, 0xABD13D59,
+    0x26D930AC, 0x51DE003A, 0xC8D75180, 0xBFD06116, 0x21B4F4B5, 0x56B3C423, 0xCFBA9599, 0xB8BDA50F,
+    0x2802B89E, 0x5F058808, 0xC60CD9B2, 0xB10BE924, 0x2F6F7C87, 0x58684C11, 0xC1611DAB, 0xB6662D3D,
+    0x76DC4190, 0x01DB7106, 0x98D220BC, 0xEFD5102A, 0x71B18589, 0x06B6B51F, 0x9FBFE4A5, 0xE8B8D433,
+    0x7807C9A2, 0x0F00F934, 0x9609A88E, 0xE10E9818, 0x7F6A0DBB, 0x086D3D2D, 0x91646C97, 0xE6635C01,
+    0x6B6B51F4, 0x1C6C6162, 0x856530D8, 0xF262004E, 0x6C0695ED, 0x1B01A57B, 0x8208F4C1, 0xF50FC457,
+    0x65B0D9C6, 0x12B7E950, 0x8BBEB8EA, 0xFCB9887C, 0x62DD1DDF, 0x15DA2D49, 0x8CD37CF3, 0xFBD44C65,
+    0x4DB26158, 0x3AB551CE, 0xA3BC0074, 0xD4BB30E2, 0x4ADFA541, 0x3DD895D7, 0xA4D1C46D, 0xD3D6F4FB,
+    0x4369E96A, 0x346ED9FC, 0xAD678846, 0xDA60B8D0, 0x44042D73, 0x33031DE5, 0xAA0A4C5F, 0xDD0D7CC9,
+    0x5005713C, 0x270241AA, 0xBE0B1010, 0xC90C2086, 0x5768B525, 0x206F85B3, 0xB966D409, 0xCE61E49F,
+    0x5EDEF90E, 0x29D9C998, 0xB0D09822, 0xC7D7A8B4, 0x59B33D17, 0x2EB40D81, 0xB7BD5C3B, 0xC0BA6CAD,
+    0xEDB88320, 0x9ABFB3B6, 0x03B6E20C, 0x74B1D29A, 0xEAD54739, 0x9DD277AF, 0x04DB2615, 0x73DC1683,
+    0xE3630B12, 0x94643B84, 0x0D6D6A3E, 0x7A6A5AA8, 0xE40ECF0B, 0x9309FF9D, 0x0A00AE27, 0x7D079EB1,
+    0xF00F9344, 0x8708A3D2, 0x1E01F268, 0x6906C2FE, 0xF762575D, 0x806567CB, 0x196C3671, 0x6E6B06E7,
+    0xFED41B76, 0x89D32BE0, 0x10DA7A5A, 0x67DD4ACC, 0xF9B9DF6F, 0x8EBEEFF9, 0x17B7BE43, 0x60B08ED5,
+    0xD6D6A3E8, 0xA1D1937E, 0x38D8C2C4, 0x4FDFF252, 0xD1BB67F1, 0xA6BC5767, 0x3FB506DD, 0x48B2364B,
+    0xD80D2BDA, 0xAF0A1B4C, 0x36034AF6, 0x41047A60, 0xDF60EFC3, 0xA867DF55, 0x316E8EEF, 0x4669BE79,
+    0xCB61B38C, 0xBC66831A, 0x256FD2A0, 0x5268E236, 0xCC0C7795, 0xBB0B4703, 0x220216B9, 0x5505262F,
+    0xC5BA3BBE, 0xB2BD0B28, 0x2BB45A92, 0x5CB36A04, 0xC2D7FFA7, 0xB5D0CF31, 0x2CD99E8B, 0x5BDEAE1D,
+    0x9B64C2B0, 0xEC63F226, 0x756AA39C, 0x026D930A, 0x9C0906A9, 0xEB0E363F, 0x72076785, 0x05005713,
+    0x95BF4A82, 0xE2B87A14, 0x7BB12BAE, 0x0CB61B38, 0x92D28E9B, 0xE5D5BE0D, 0x7CDCEFB7, 0x0BDBDF21,
+    0x86D3D2D4, 0xF1D4E242, 0x68DDB3F8, 0x1FDA836E, 0x81BE16CD, 0xF6B9265B, 0x6FB077E1, 0x18B74777,
+    0x88085AE6, 0xFF0F6A70, 0x66063BCA, 0x11010B5C, 0x8F659EFF, 0xF862AE69, 0x616BFFD3, 0x166CCF45,
+    0xA00AE278, 0xD70DD2EE, 0x4E048354, 0x3903B3C2, 0xA7672661, 0xD06016F7, 0x4969474D, 0x3E6E77DB,
+    0xAED16A4A, 0xD9D65ADC, 0x40DF0B66, 0x37D83BF0, 0xA9BCAE53, 0xDEBB9EC5, 0x47B2CF7F, 0x30B5FFE9,
+    0xBDBDF21C, 0xCABAC28A, 0x53B39330, 0x24B4A3A6, 0xBAD03605, 0xCDD70693, 0x54DE5729, 0x23D967BF,
+    0xB3667A2E, 0xC4614AB8, 0x5D681B02, 0x2A6F2B94, 0xB40BBE37, 0xC30C8EA1, 0x5A05DF1B, 0x2D02EF8D,
+]
+
+function crc16(bytes: list[u8]) -&gt; u16 {
+    var crc = 0
+    for byte in bytes {
+        crc = ((crc &lt;&lt; 8) &amp; 0xFFFF) ^ crc16_table[(crc &gt;&gt; 8) ^ byte]
+    }
+    return u16(crc)
+}
+
+# CRC-32 is worked out over pieces: begin with `crc32_begin`, pass what
+# `crc32_more` gave to the next piece, and `crc32_end` gives the check.
+const crc32_begin = 0xFFFFFFFF
+
+function crc32_more(crc: int, bytes: list[u8]) -&gt; int {
+    var now = crc
+    for byte in bytes {
+        now = (now &gt;&gt; 8) ^ crc32_table[(now ^ byte) &amp; 0xFF]
+    }
+    return now
+}
+
+function crc32_end(crc: int) -&gt; u32 {
+    return u32(crc ^ 0xFFFFFFFF)
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">update/eeprom.zeno</span></figcaption><pre><code class="zeno"># A 24C256 on an I2C bus: 32,768 bytes, written a page of 64 at a time,
+# with a two-byte position before the bytes. After a write the chip is
+# busy for a few milliseconds and does not answer: ask `ready` first.
+from board import i2c
+
+const SIZE = 32768
+const PAGE = 64
+
+function ready(bus: I2C, address: int) -&gt; bool {
+    return bus.answers(address)
+}
+
+# Writes `bytes`, which must lie inside one page, at position `at`.
+function write_page(bus: I2C, address: int, at: int, bytes: list[u8]) -&gt; bool {
+    var out: list[u8] = [u8(at &gt;&gt; 8), u8(at &amp; 0xFF)]
+    out.extend(bytes)
+    return bus.write(address, out)
+}
+
+function read(bus: I2C, address: int, at: int, count: int) -&gt; list[u8] or none {
+    return bus.write_read(address, [u8(at &gt;&gt; 8), u8(at &amp; 0xFF)], count)
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">update/tests.zeno</span></figcaption><pre><code class="zeno"># The update receiver on a computer: the bench plays the sender on
+# serial port 1 and the 24C256 on I2C bus 0.
+#
+#     zeno test .
+import bench
+import tasks
+import time
+import crc
+import xmodem
+import update
+from board import storage
+
+# ------------------------------------------------------------- the chip
+let cells: list[u8] = [0xFF] * 32768
+var pages = 0
+
+function chip(sent: list[u8], count: int) -&gt; list[u8] or none {
+    if len(sent) &lt; 2 {
+        return []
+    }
+    let at = sent[0] * 256 + sent[1]
+    if len(sent) &gt; 2 {
+        cells.put(at, sent.slice(2))
+        pages += 1
+    }
+    return cells.slice(at, at + count)
+}
+
+# ----------------------------------------------------------- the sender
+packed class Header low first {
+    magic: u32
+    version: u16
+    kind: u16
+    length: u32
+    check: u32
+}
+
+let image: list[u8] = []
+var acked = 0
+# What the sender does wrong, once each: the number of the block, and 0
+# for nothing.
+var break_block = 0
+var lose_ack = 0
+var stop_at = 0
+
+function make(length: int, right: bool) {
+    var payload: list[u8] = []
+    for i in range(length) {
+        payload.append(u8((i * 7 + i // 256) &amp; 0xFF))
+    }
+    var check = int(crc.crc32_end(crc.crc32_more(crc.crc32_begin, payload)))
+    if not right {
+        check = check ^ 1
+    }
+    image.clear()
+    image.extend(Header(magic=u32(update.MAGIC), version=u16(0x0102), kind=u16(1), length=u32(length), check=u32(check)).bytes())
+    image.extend(payload)
+    while len(image) % 128 != 0 {
+        image.append(0x1A)
+    }
+    acked = 0
+}
+
+function frame(n: int, spoil: bool) -&gt; list[u8] {
+    let data = image.slice((n - 1) * 128, n * 128)
+    let check = crc.crc16(data)
+    var out: list[u8] = [u8(xmodem.SOH), u8(n &amp; 0xFF), u8(255 - (n &amp; 0xFF))]
+    out.extend(data)
+    out.extend([check &gt;&gt; 8, check &amp; 0xFF])
+    if spoil {
+        out[9] = out[9] ^ 0x40
+    }
+    return out
+}
+
+# `acked` blocks have been taken; the next one goes out at `C`, at an
+# ACK and again at a NAK.
+function next() -&gt; list[u8] {
+    let n = acked + 1
+    if n == stop_at {
+        return []
+    }
+    if acked * 128 &gt;= len(image) {
+        return [u8(xmodem.EOT)]
+    }
+    if break_block == n {
+        break_block = 0
+        return frame(n, true)
+    }
+    return frame(n, false)
+}
+
+function sender(got: list[u8]) -&gt; list[u8] {
+    if len(got) != 1 or acked * 128 &gt; len(image) {
+        return []
+    }
+    if got[0] == xmodem.ACK {
+        if lose_ack == acked + 1 {
+            lose_ack = 0
+        } else {
+            acked += 1
+        }
+        if acked * 128 &gt; len(image) {
+            return []
+        }
+    }
+    return next()
+}
+
+function over() {
+    if xmodem.state != xmodem.State.Receiving and xmodem.state != xmodem.State.Idle {
+        tasks.stop()
+    }
+}
+
+xmodem.listen()
+update.keeper()
+tasks.every(1 ms, over)
+
+function transfer() -&gt; xmodem.State {
+    bench.reset()
+    bench.serial_function(1, sender)
+    bench.i2c_function(0, update.CHIP, chip)
+    xmodem.receive()
+    tasks.run()
+    return xmodem.state
+}
+
+test "an image of 5000 bytes arrives and is kept" {
+    make(5000, true)
+    assert transfer() == xmodem.State.Complete
+    assert xmodem.blocks == 40 and xmodem.again == 0
+    assert cells.slice(0, len(image)) == image
+    assert cells[len(image)] == 0xFF
+    assert pages == 80
+    let head = update.header()
+    assert head is not none
+    if head is not none {
+        assert head.length == 5000
+        assert update.check_of(5000) == head.check
+    }
+}
+
+test "a broken block is asked for again" {
+    make(1000, true)
+    break_block = 3
+    assert transfer() == xmodem.State.Complete
+    assert xmodem.blocks == 8 and xmodem.again == 1
+    assert cells.slice(0, len(image)) == image
+}
+
+test "a lost ACK: the block comes twice and is kept once" {
+    make(1000, true)
+    lose_ack = 4
+    pages = 0
+    assert transfer() == xmodem.State.Complete
+    assert xmodem.blocks == 8 and xmodem.again == 1
+    assert pages == 16
+    assert cells.slice(0, len(image)) == image
+}
+
+test "a sender that stops: ten asks, two seconds each at most, then given up" {
+    make(1000, true)
+    stop_at = 5
+    let before = time.now()
+    assert transfer() == xmodem.State.GaveUp
+    assert xmodem.blocks == 4
+    assert time.now() - before &gt;= 10 s
+    assert time.now() - before &lt; 11 s
+    stop_at = 0
+}
+
+test "a wrong check is seen when the chip is read back" {
+    make(700, false)
+    assert transfer() == xmodem.State.Complete
+    let head = update.header()
+    assert head is not none
+    if head is not none {
+        assert update.check_of(700) != head.check
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">update/update.zeno</span></figcaption><pre><code class="zeno"># What keeps an update: each block the receiver has goes into a 24C256
+# on I2C bus 0, a page at a time; when the transfer is whole and the
+# check of what the chip holds is right, the board's own storage notes
+# which update waits there. `main.zeno` is the firmware; `tests.zeno`
+# plays the sender and the chip on the bench.
+import tasks
+import time
+import crc
+import eeprom
+import xmodem
+from board import i2c
+from board import storage
+from board import restart
+
+const MAGIC = 0x5A494D47
+const CHIP = 0x50
+
+packed class Header low first {
+    magic: u32
+    version: u16
+    kind: u16
+    length: u32
+    check: u32
+}
+
+let bus = i2c(0, 400 kHz)
+let notes = storage(16)
+
+# Keeps each block the receiver has, a page at a time.
+task function keeper() {
+    while true {
+        wait until xmodem.has_block
+        var at = 0
+        var ok = xmodem.position + len(xmodem.block) &lt;= eeprom.SIZE
+        while ok and at &lt; len(xmodem.block) {
+            wait until eeprom.ready(bus, CHIP)
+            ok = eeprom.write_page(bus, CHIP, xmodem.position + at, xmodem.block.slice(at, at + eeprom.PAGE))
+            at += eeprom.PAGE
+        }
+        xmodem.taken(ok)
+    }
+}
+
+# The header of what the chip holds, if it is one.
+function header() -&gt; Header or none {
+    let bytes = eeprom.read(bus, CHIP, 0, 16)
+    if bytes is none {
+        return none
+    }
+    let head = Header.from_bytes(bytes)
+    if head is none or head.magic != MAGIC or head.length &gt; eeprom.SIZE - 16 {
+        return none
+    }
+    return head
+}
+
+# The check of the `length` bytes after the header, read back from the chip.
+function check_of(length: int) -&gt; u32 or none {
+    var sum = crc.crc32_begin
+    var at = 0
+    while at &lt; length {
+        let count = min(eeprom.PAGE, length - at)
+        let bytes = eeprom.read(bus, CHIP, 16 + at, count)
+        if bytes is none {
+            return none
+        }
+        sum = crc.crc32_more(sum, bytes)
+        at += count
+    }
+    return crc.crc32_end(sum)
+}
+
+task function update() {
+    let old = Header.from_bytes(notes.read(0, 16))
+    if old is not none and old.magic == MAGIC {
+        print(f"holds version {old.version &gt;&gt; 8}.{old.version &amp; 0xFF}, {old.length} bytes")
+    } else {
+        print("holds no update")
+    }
+    xmodem.receive()
+    wait until xmodem.state != xmodem.State.Receiving and xmodem.state != xmodem.State.Idle
+    print(f"{xmodem.state}: {xmodem.blocks} blocks, {xmodem.again} asked again")
+    if xmodem.state == xmodem.State.Complete {
+        wait until eeprom.ready(bus, CHIP)
+        let head = header()
+        if head is none {
+            print("not an update")
+        } else {
+            let check = check_of(int(head.length))
+            if check is none or check != head.check {
+                print("the check is wrong")
+            } else {
+                notes.write(0, head.bytes())
+                print(f"version {head.version &gt;&gt; 8}.{head.version &amp; 0xFF} waits, {head.length} bytes, check {head.check:08X}")
+                restart()
+            }
+        }
+    }
+    print("done")
+    tasks.stop()
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">update/xmodem.zeno</span></figcaption><pre><code class="zeno"># The receiving end of XMODEM with CRC, on serial port 1: blocks of 128
+# bytes (SOH) or 1024 (STX), each with its number, the number turned
+# over, and a CRC-16. The receiver asks with `C`, takes a block, hands it
+# to whoever keeps it (`has_block`, `block`, `taken`), and answers ACK
+# once it is kept. A block that comes broken, or stops half way, gets a
+# NAK and is sent again; the block before, sent again because the ACK
+# was lost, gets an ACK and is not kept twice.
+import tasks
+import time
+import crc
+from board import serial
+
+const SOH = 0x01
+const STX = 0x02
+const EOT = 0x04
+const ACK = 0x06
+const NAK = 0x15
+const CAN = 0x18
+
+enum State {
+    Idle
+    Receiving
+    Complete
+    GaveUp
+    Cancelled
+}
+
+let line = serial(1, 115200 baud)
+# What has come since the last answer.
+let come: list[u8] = []
+# The block to keep, and where in the transfer its first byte lies.
+let block: list[u8] = []
+var position = 0
+var has_block = false
+var kept = false
+
+var state = State.Idle
+var blocks = 0
+var again = 0
+
+function answer(byte: int) {
+    come.clear()
+    line.write_bytes([u8(byte)])
+}
+
+# How many bytes the block that is coming has, 0 while nothing has come.
+function wanted() -&gt; int {
+    if len(come) == 0 {
+        return 0
+    }
+    if come[0] == SOH {
+        return 133
+    }
+    if come[0] == STX {
+        return 1029
+    }
+    return 1
+}
+
+function whole() -&gt; bool {
+    return wanted() &gt; 0 and len(come) &gt;= wanted()
+}
+
+# Is the whole block that came a good one?
+function good() -&gt; bool {
+    let size = wanted()
+    if size &lt; 133 or come[1] + come[2] != 255 {
+        return false
+    }
+    let check = crc.crc16(come.slice(3, size - 2))
+    return come[size - 2] == check &gt;&gt; 8 and come[size - 1] == check &amp; 0xFF
+}
+
+# The keeper says it has kept the block (or could not).
+function taken(ok: bool) {
+    kept = ok
+    has_block = false
+}
+
+task function listen() {
+    while true {
+        wait until line.has_byte()
+        while line.has_byte() {
+            let byte = line.read_byte()
+            if byte is not none {
+                come.append(byte)
+            }
+        }
+    }
+}
+
+# Receives one file. `state` says how it ended.
+task function receive() {
+    var expected = 1
+    var tries = 0
+    var reply = 0x43
+    position = 0
+    blocks = 0
+    again = 0
+    state = State.Receiving
+    while state == State.Receiving {
+        answer(reply)
+        let asked = time.now()
+        wait until len(come) &gt; 0 or time.now() - asked &gt; 1 s
+        if len(come) &gt; 0 {
+            # A block is under way: it has a second to come whole.
+            wait until whole() or time.now() - asked &gt; 2 s
+        }
+        if whole() and come[0] == EOT {
+            answer(ACK)
+            state = State.Complete
+        } else if whole() and come[0] == CAN {
+            state = State.Cancelled
+        } else if whole() and good() and come[1] == expected &amp; 0xFF {
+            block.clear()
+            block.extend(come.slice(3, wanted() - 2))
+            has_block = true
+            wait until not has_block
+            if kept {
+                position += len(block)
+                blocks += 1
+                expected += 1
+                tries = 0
+                reply = ACK
+            } else {
+                answer(CAN)
+                answer(CAN)
+                state = State.GaveUp
+            }
+        } else if whole() and good() and come[1] == (expected - 1) &amp; 0xFF and blocks &gt; 0 {
+            # The block before, again: our ACK was lost.
+            again += 1
+            reply = ACK
+        } else {
+            tries += 1
+            again += 1
+            if tries &gt;= 10 {
+                answer(CAN)
+                answer(CAN)
+                state = State.GaveUp
+            } else if blocks &gt; 0 {
+                reply = NAK
+            }
+        }
+    }
+}</code></pre><div class="out-label">zeno run examples/update/main.zeno</div><pre class="out"><code>holds no update
+CCCCCCCCCCGaveUp: 0 blocks, 10 asked again
+done</code></pre></figure></div>
+  <p class="note-small">This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.28.</p>
+  <p class="source">See it on GitHub: <a href="https://github.com/zeno-src/zeno-lang/tree/main/examples/update">examples/update/</a>.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/examples/todo/"><span>Previous</span>todo.zeno</a><a class="next" href="/examples/video/"><span>Next</span>video.zeno</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

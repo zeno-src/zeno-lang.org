@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>logger/ · Zeno</title>
+<meta name="description" content="A temperature logger on the LM3S6965 board: every period it reads the. A Zeno example, with its output.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="logger/ · Zeno">
+<meta property="og:description" content="A temperature logger on the LM3S6965 board: every period it reads the. A Zeno example, with its output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/examples/logger/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="logger/ · Zeno">
+<meta name="twitter:description" content="A temperature logger on the LM3S6965 board: every period it reads the. A Zeno example, with its output.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/examples/logger/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/" aria-current="page">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="narrow">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
+  <h1 class="example-title">A temperature logger on the LM3S6965 board: every period it reads the</h1>
+  <p class="lede small">The 5 files of <code>examples/logger/</code>, and what <code>zeno run examples/logger/main.zeno</code> prints.</p>
+  <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">logger/main.zeno</span></figcaption><pre><code class="zeno"># A temperature logger on the LM3S6965 board: every period it reads the
+# TMP105 and the DS1338 clock, shows the reading on the display, and
+# adds a line of text to a block of the SD card. Block 0 says how many
+# blocks of lines the card holds. The card and the display share SPI
+# bus 0, each at its own speed and in its own mode.
+#
+#     zeno run examples/logger/main.zeno
+#     zeno test examples/logger
+#     python3 tools/board.py --only logger      (on QEMU, all four devices)
+#
+# On a computer nothing answers on the buses: it says so and stops. With
+# the four devices it logs 24 lines, says `done`, and keeps its screen.
+
+from board import i2c, pin
+import tasks
+import card
+import display
+import thermometer.tmp105
+import clock
+import logbook
+
+class Log {
+    # The lines of the block being filled, and the block they go to.
+    text: list[u8]
+    next: int
+    lines: int
+    low: float
+    high: float
+    # The last readings, in sixteenths of a degree.
+    history: list[int]
+}
+
+let period = 200 ms
+let wanted = 24
+
+let wire = i2c(0, 100 kHz)
+# The card listens while this is low, the display while it is high.
+let card_select = pin(24)
+card_select.on()
+let screen = display.start(0, pin(3), pin(23))
+let small = display.small()
+let big = display.big()
+let sd = card.start(0, card_select, 1 MHz)
+let log = Log(text=[], next=1, lines=0, low=1000.0, high=-1000.0, history=[])
+
+# The block being filled goes to the card, and block 0 is told.
+function flush() {
+    if sd is none or len(log.text) == 0 {
+        return
+    }
+    if card.write_block(sd, log.next, logbook.filled(log.text)) {
+        card.write_block(sd, 0, logbook.header(log.next))
+        log.next += 1
+    }
+    log.text.clear()
+}
+
+function keep(line: str) {
+    let bytes = line.bytes()
+    if not logbook.room(log.text, bytes) {
+        flush()
+    }
+    log.text.extend(bytes)
+    log.lines += 1
+}
+
+function draw(moment: clock.Moment, celsius: float) {
+    display.box(screen, 0, 0, 128, 64, 0)
+    display.text(screen, small, 0, 0, clock.text(moment), 10)
+    let after = display.text(screen, big, 0, 12, f"{celsius:6.2f}", 15)
+    display.text(screen, small, after + 1, 19, "C", 10)
+    display.text(screen, small, 0, 30, f"{log.low:.2f} to {log.high:.2f}", 8)
+    display.text(screen, small, 0, 40, f"{log.lines} lines, block {log.next}", 8)
+    # The last readings as columns, a point for each sixteenth above the lowest.
+    var floor = log.history[0]
+    for reading in log.history {
+        floor = min(floor, reading)
+    }
+    for at in range(len(log.history)) {
+        let high = min(14, 1 + log.history[at] - floor)
+        display.box(screen, at * 2, 64 - high, 1, high, 12)
+    }
+    display.show(screen, 0, 64)
+}
+
+function sample() {
+    let celsius = thermometer.tmp105.read(wire)
+    let moment = clock.now(wire)
+    if celsius is none or moment is none {
+        print("no answer")
+        tasks.stop()
+        return
+    }
+    log.low = min(log.low, celsius)
+    log.high = max(log.high, celsius)
+    log.history.append(int(celsius * 16.0))
+    if len(log.history) &gt; 64 {
+        log.history.pop(0)
+    }
+    let line = f"{clock.text(moment)},{celsius:.2f}\n"
+    keep(line)
+    print(line.strip())
+    draw(moment, celsius)
+    if log.lines == wanted {
+        flush()
+        # The card had the bus last: the screen is drawn once more, in
+        # its own mode, with the count of blocks the card now holds.
+        draw(moment, celsius)
+        tasks.stop()
+    }
+}
+
+# What the card holds from the last run: the lines of its last block,
+# and the next block is the one after it.
+function last_block() {
+    if sd is none {
+        print("no card")
+        return
+    }
+    let first = card.read_block(sd, 0)
+    if first is none {
+        return
+    }
+    let blocks = logbook.blocks_in(first)
+    if blocks == 0 {
+        print("an empty card")
+        return
+    }
+    print(f"{blocks} blocks on the card; the last:")
+    let bytes = card.read_block(sd, blocks)
+    if bytes is none {
+        return
+    }
+    for line in logbook.lines_in(bytes) {
+        print(line)
+    }
+    log.next = blocks + 1
+}
+
+last_block()
+thermometer.tmp105.begin(wire)
+let sampling = tasks.every(period, sample)
+tasks.run()
+if log.lines &lt; wanted {
+    print("stopped")
+} else {
+    # A logger's screen stays on.
+    print("done")
+    while true {
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">logger/clock.zeno</span></figcaption><pre><code class="zeno"># The DS1338 clock on an I2C bus: seven registers from 0, each two
+# decimal digits in a byte (seconds, minutes, hours, day of the week,
+# day, month, year after 2000).
+
+let address = 0x68
+
+class Moment {
+    year: int
+    month: int
+    day: int
+    hour: int
+    minute: int
+    second: int
+}
+
+# 0x59 is 59.
+function decimal(byte: int) -&gt; int {
+    return (byte &gt;&gt; 4) * 10 + (byte &amp; 0x0F)
+}
+
+# 59 is 0x59.
+function digits(number: int) -&gt; u8 {
+    return u8((number // 10) &lt;&lt; 4 | number % 10)
+}
+
+# The time now, or none when the clock does not answer. The top bit of
+# the seconds stops the clock, and the hours above 0x3F say 12-hour.
+function now(bus: I2C) -&gt; Moment or none {
+    let bytes = bus.write_read(address, [0], 7)
+    if bytes is none {
+        return none
+    }
+    return Moment(year=2000 + decimal(bytes[6]), month=decimal(bytes[5]), day=decimal(bytes[4]), hour=decimal(bytes[2] &amp; 0x3F), minute=decimal(bytes[1]), second=decimal(bytes[0] &amp; 0x7F))
+}
+
+# Sets the clock, from register 0; Monday is day 1. False when it does
+# not answer.
+function set(bus: I2C, moment: Moment) -&gt; bool {
+    return bus.write(address, [0, digits(moment.second), digits(moment.minute), digits(moment.hour), 1, digits(moment.day), digits(moment.month), digits(moment.year - 2000)])
+}
+
+function text(moment: Moment) -&gt; str {
+    return f"{moment.year:04}-{moment.month:02}-{moment.day:02} {moment.hour:02}:{moment.minute:02}:{moment.second:02}"
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">logger/logbook.zeno</span></figcaption><pre><code class="zeno"># The lines of a logger as blocks of 512 bytes for a card. Block 0 holds
+# a header that says how many blocks of lines follow it; each of those
+# holds whole lines of text, and line ends after the last.
+
+packed class Header high first {
+    magic: u32
+    blocks: u32
+}
+
+# "ZLOG": a card with this at its start was written by the logger.
+let magic: u32 = 0x5A4C4F47
+
+let block_size = 512
+
+# The bytes of block 0 for a card that holds `blocks` blocks of lines.
+function header(blocks: int) -&gt; list[u8] {
+    var bytes: list[u8] = Header(magic=magic, blocks=u32(blocks)).bytes()
+    while len(bytes) &lt; block_size {
+        bytes.append(0)
+    }
+    return bytes
+}
+
+# How many blocks of lines block 0 says there are: 0 for a card the
+# logger did not write.
+function blocks_in(first: list[u8]) -&gt; int {
+    let found = Header.from_bytes(first.slice(0, Header.size))
+    if found is none or found.magic != magic {
+        return 0
+    }
+    return int(found.blocks)
+}
+
+# A block filled up with line ends, ready for the card.
+function filled(text: list[u8]) -&gt; list[u8] {
+    var block: list[u8] = text.slice(0)
+    while len(block) &lt; block_size {
+        block.append(10)
+    }
+    return block
+}
+
+# Does a line of this many bytes still fit after `text`?
+function room(text: list[u8], line: list[u8]) -&gt; bool {
+    return len(text) + len(line) &lt;= block_size
+}
+
+# The lines a block holds: its text up to each line end, the empty ones
+# left out. A line that is not text is shown as `?`.
+function lines_in(block: list[u8]) -&gt; list[str] {
+    let lines: list[str] = []
+    var start = 0
+    for at in range(len(block)) {
+        if block[at] == 10 {
+            if at &gt; start {
+                let line = str.from_bytes(block.slice(start, at))
+                if line is none {
+                    lines.append("?")
+                } else {
+                    lines.append(line)
+                }
+            }
+            start = at + 1
+        }
+    }
+    return lines
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">logger/tests.zeno</span></figcaption><pre><code class="zeno"># The logger's clock and its blocks for the card, on the bench: the
+# clock is a DS1338 of bytes in a row, as the bench keeps it. The card
+# itself is tried on the simulated board (tools/board.py), which has one.
+#
+#     zeno test examples/logger
+from board import i2c
+import bench
+import clock
+import logbook
+
+let bus = i2c(0, 100 kHz)
+
+# A clock that holds these seven registers, and the rest of its 64.
+function clock_at(registers: list[u8]) {
+    var bytes: list[u8] = registers.slice(0)
+    while len(bytes) &lt; 64 {
+        bytes.append(0)
+    }
+    bench.i2c_device(0, clock.address, bytes)
+}
+
+# The clock's time as text, or "none" when it does not answer.
+function told() -&gt; str {
+    let moment = clock.now(bus)
+    if moment is none {
+        return "none"
+    }
+    return clock.text(moment)
+}
+
+test "the clock reads its digits" {
+    clock_at([0x59, 0x07, 0x23, 4, 0x31, 0x12, 0x26])
+    assert told() == "2026-12-31 23:07:59"
+}
+
+test "a stopped clock and the 12-hour bit leave the numbers alone" {
+    clock_at([0x80 | 0x05, 0x00, 0x40 | 0x11, 1, 0x01, 0x01, 0x00])
+    assert told() == "2000-01-01 11:00:05"
+}
+
+test "set writes the digits from register 0" {
+    clock_at([])
+    assert clock.set(bus, clock.Moment(year=2026, month=12, day=10, hour=8, minute=45, second=30))
+    let held = bench.i2c_registers(0, clock.address)
+    assert held.slice(0, 7) == [0x30, 0x45, 0x08, 1, 0x10, 0x12, 0x26]
+    assert told() == "2026-12-10 08:45:30"
+}
+
+test "no clock, no time" {
+    bench.reset()
+    assert told() == "none"
+    assert not clock.set(bus, clock.Moment(year=2026, month=1, day=1, hour=0, minute=0, second=0))
+}
+
+test "the header says how many blocks follow" {
+    let first = logbook.header(3)
+    assert len(first) == logbook.block_size
+    assert first.slice(0, 8) == [0x5A, 0x4C, 0x4F, 0x47, 0, 0, 0, 3]
+    assert logbook.blocks_in(first) == 3
+}
+
+test "a card the logger did not write holds no blocks" {
+    var empty: list[u8] = []
+    while len(empty) &lt; logbook.block_size {
+        empty.append(0)
+    }
+    assert logbook.blocks_in(empty) == 0
+}
+
+test "lines go into a block and come out again" {
+    var text: list[u8] = []
+    for line in ["2026-12-10 08:45:30 21.5", "2026-12-10 08:45:31 °C"] {
+        text.extend(f"{line}\n".bytes())
+    }
+    let block = logbook.filled(text)
+    assert len(block) == logbook.block_size
+    assert logbook.lines_in(block) == ["2026-12-10 08:45:30 21.5", "2026-12-10 08:45:31 °C"]
+}
+
+test "a line that is not text shows as a question mark" {
+    let block = logbook.filled([0x41, 10, 0xFF, 0xFE, 10, 0x42, 10])
+    assert logbook.lines_in(block) == ["A", "?", "B"]
+}
+
+test "room for a line" {
+    var text: list[u8] = []
+    while len(text) &lt; logbook.block_size - 4 {
+        text.append(0x41)
+    }
+    assert logbook.room(text, [1, 2, 3, 4])
+    assert not logbook.room(text, [1, 2, 3, 4, 5])
+}</code></pre><div class="out-label">zeno run examples/logger/main.zeno</div><pre class="out"><code>pin 24 on
+spi 0: 15 00 3f
+pin 3 on
+pin 3 off
+spi 0: 75 00 3f
+pin 3 on
+pin 3 off
+spi 0: 81 32
+pin 3 on
+pin 3 off
+spi 0: 85
+pin 3 on
+pin 3 off
+spi 0: a0 52
+pin 3 on
+pin 3 off
+spi 0: a1 00
+pin 3 on
+pin 3 off
+spi 0: a2 4c
+pin 3 on
+pin 3 off
+spi 0: a4
+pin 3 on
+pin 3 off
+spi 0: a8 3f
+pin 3 on
+pin 3 off
+spi 0: b1 22
+pin 3 on
+pin 3 off
+spi 0: b2 46
+pin 3 on
+pin 3 off
+spi 0: b3 f1
+pin 3 on
+pin 3 off
+spi 0: bf 0d
+pin 3 on
+pin 3 off
+spi 0: be 02
+pin 3 on
+pin 3 off
+spi 0: bc 10
+pin 3 on
+pin 3 off
+spi 0: b8 01 11 22 32 43 54 65 76
+pin 3 on
+pin 3 off
+spi 0: ad 03
+pin 3 on
+pin 3 off
+spi 0: af
+pin 3 on
+spi 0: 10 bytes of ff, back ff ff ff ff ff ff ff ff ff ff
+pin 24 off
+spi 0: ff 40 00 00 00 00 95
+spi 0: ff, back ff
+spi 0: ff, back ff
+spi 0: ff, back ff
+spi 0: ff, back ff
+spi 0: ff, back ff
+spi 0: ff, back ff
+spi 0: ff, back ff
+spi 0: ff, back ff
+pin 24 on
+no card
+i2c 0 to 0x48: 01 60, no answer
+i2c 0 to 0x48: 00, then from 0x48, no answer
+i2c 0 to 0x68: 00, then from 0x68, no answer
+no answer
+stopped</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">logger/zeno.package</span></figcaption><pre><code># The logger uses the drivers of three other examples, each a package
+# of its own folder (decision 84.5).
+package logger
+
+needs card in "../card"
+needs display in "../display"
+needs thermometer in "../thermometer"</code></pre></figure></div>
+  <p class="note-small">This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.28.</p>
+  <p class="source">See it on GitHub: <a href="https://github.com/zeno-src/zeno-lang/tree/main/examples/logger">examples/logger/</a>.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/examples/hexdump/"><span>Previous</span>hexdump.zeno</a><a class="next" href="/examples/meter/"><span>Next</span>meter/</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

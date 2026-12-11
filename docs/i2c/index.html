@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The I2C bus · Zeno</title>
+<meta name="description" content="Two wires, clock and data, and on them the sensors, memories, clocks and displays of a board, each at its own seven-bit address.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="The I2C bus · Zeno">
+<meta property="og:description" content="Two wires, clock and data, and on them the sensors, memories, clocks and displays of a board, each at its own seven-bit address.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/docs/i2c/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The I2C bus · Zeno">
+<meta name="twitter:description" content="Two wires, clock and data, and on them the sensors, memories, clocks and displays of a board, each at its own seven-bit address.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/docs/i2c/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/" aria-current="page">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="doc-layout">
+<nav class="doc-nav" aria-label="Docs"><h4>The front end</h4><a href="/docs/lexer/">How the lexer works</a><a href="/docs/parser/">How the parser works</a><a href="/docs/checker/">How the type checker works</a><h4>The engines</h4><a href="/docs/interpreter/">How the interpreter works</a><a href="/docs/vm/">How the bytecode VM works</a><a href="/docs/compiler/">How compiling to C works</a><a href="/docs/llvm/">How the LLVM backend works</a><a href="/docs/minimal/">The least C: zeno build --minimal</a><h4>Memory</h4><a href="/docs/memory/">How memory is managed</a><a href="/docs/ownership/">Owned values: memory freed at a line you can point to</a><a href="/docs/no-collector/">A build with no collector</a><a href="/docs/pool/">The memory pool</a><a href="/docs/text/">Text that is kept</a><a href="/docs/temporaries/">What a statement owns</a><a href="/docs/one-owner/">One owner</a><a href="/docs/enums-and-none/">Enum values and none, with one owner</a><a href="/docs/functions-and-errors/">Functions and errors, with one owner</a><a href="/docs/memory-modes/">Choosing how memory is freed</a><h4>Firmware and hardware</h4><a href="/docs/firmware/">How a firmware build handles errors</a><a href="/docs/board/">How the board and the clock work</a><a href="/docs/board-uno-q/">Zeno on the Arduino UNO Q</a><a href="/docs/inputs/">Inputs: a pin the program reads</a><a href="/docs/serial/">A serial port</a><a href="/docs/analog/">Reading a voltage: an analog pin</a><a href="/docs/sized-ints/">How the bit operators and the sized whole numbers work</a><a href="/docs/f32/">f32: a float of 32 bits</a><a href="/docs/u64/">u64: a whole number of 64 bits with no sign</a><a href="/docs/fixed-lists/">A list of a fixed length</a><a href="/docs/bytes/">Bytes from and to a file</a><a href="/docs/packed/">Packed classes: a class whose bytes are promised</a><a href="/docs/enum-numbers/">An enum whose cases stand for numbers</a><a href="/docs/units-made/">Units made of units: V  A is W</a><a href="/docs/tasks/">Tasks that take turns: the module tasks</a><a href="/docs/bench/">A bench for the simulated board: the module bench</a><a href="/docs/storage/">Bytes that outlast a reset</a><a href="/docs/i2c/" aria-current="page">The I2C bus</a><a href="/docs/spi/">The SPI bus</a><a href="/docs/tables/">Tables: a list written into the program</a><a href="/docs/modbus/">A Modbus slave</a><a href="/docs/logger/">A temperature logger</a><a href="/docs/fat/">A FAT16 volume: examples/fat/</a><a href="/docs/meter/">A Modbus master: examples/meter/</a><a href="/docs/update/">An update over a serial port: examples/update/</a><a href="/docs/guard/">A guard that must not hang: examples/guard/</a><h4>The type system</h4><a href="/docs/generics/">How generics work</a><a href="/docs/interfaces/">Interfaces</a><a href="/docs/private/">private</a><h4>Memory by hand</h4><a href="/docs/unsafe/">Memory by hand: unsafe { }, pointers and registers</a><h4>The standard library</h4><a href="/docs/library/">The standard library, part 1: text and lists</a><a href="/docs/reading-and-writing/">The standard library, part 2: reading and writing</a><a href="/docs/running-programs/">Starting another program</a><a href="/docs/ending-a-program/">Ending a program, its environment, and the error stream</a><a href="/docs/math/">The standard library, part 3: more of math</a><a href="/docs/library-in-zeno/">A library written in Zeno: math.hypot, and the module random</a><a href="/docs/dict/">The standard library, part 4: a dictionary</a><a href="/docs/json/">JSON: text that other programs read and write</a><h4>Programs in many files</h4><a href="/docs/modules/">Programs in several files</a><a href="/docs/using-packages/">Using packages: modules from another folder</a><a href="/docs/registry/">The registry: a package by its name</a><h4>The web</h4><a href="/docs/web/">How a Zeno program runs in a web page</a><a href="/docs/playground/">The playground: Zeno in a page, with nothing installed</a><h4>Other languages</h4><a href="/docs/targets/">Targets: a Zeno program written in another language</a><a href="/docs/python/">Libraries of Python</a><a href="/docs/node/">Libraries of JavaScript</a><a href="/docs/java/">Libraries of Java</a><a href="/docs/ruby/">Libraries of Ruby</a><a href="/docs/php/">Libraries of PHP</a><a href="/docs/lua/">Libraries of Lua</a><a href="/docs/csharp/">Libraries of C# and .NET</a><a href="/docs/c/">Libraries of C, Go and Rust</a><a href="/docs/inline/">Another language's code in a Zeno file: inline blocks</a><a href="/docs/convert/">A file of Python written again as Zeno: zeno convert</a><a href="/docs/convert-c/">A file of C written again as Zeno: zeno convert</a><a href="/docs/convert-js/">A file of JavaScript or TypeScript written again as Zeno: zeno convert</a><a href="/docs/convert-java/">A file of Java written again as Zeno: zeno convert</a><h4>Tools</h4><a href="/docs/install/">Installing Zeno: a setup program, and one line</a><a href="/docs/packages/">Packages: Zeno for apt, pacman, snap, flatpak, Homebrew and winget</a><a href="/docs/release/">Releasing Zeno: one zeno for each kind of machine</a><a href="/docs/new/">Starting a program: zeno new</a><a href="/docs/testing/">Tests: test, assert and zeno test</a><a href="/docs/format/">The formatter</a><a href="/docs/lsp/">The language server</a><a href="/docs/debugging/">Stepping through a .zeno file: zeno build --debug</a><a href="/docs/repl/">The REPL: zeno repl</a><h4>The audit and 0.1</h4><a href="/docs/audit/">The audit: unambiguous and intuitive</a><a href="/docs/gaps/">The gaps programs ran into: +=, and a format on a quantity</a><a href="/docs/version-0.1/">Zeno 0.1: what is in it, and what is not</a><a href="/docs/found-by-the-book/">What writing the book found</a><h4>More</h4><a href="/docs/board-build/">One step to a board: zeno build --board</a><a href="/docs/dict-owned/">A dict that owns its values</a><a href="/docs/files-in-pieces/">A file in pieces</a><a href="/docs/folders/">Folders</a><a href="/docs/generic-owned/">A value with one owner in a generic</a><a href="/docs/inner-functions/">A function inside a function, and a default that is worked out</a><a href="/docs/interrupts/">Interrupts: the board counts a pin's edges</a><a href="/docs/kept-functions/">A function that is kept takes what it uses</a><a href="/docs/method-values/">A method used as a value</a><a href="/docs/missing/">What Zeno does not have yet, and what to do about each</a><a href="/docs/none-list/">A list of numbers that may be none, with no collector</a><a href="/docs/plain-c/">A compiler that is neither GCC nor Clang</a><a href="/docs/plan-9-14/">The plan for items 9 to 14</a><a href="/docs/plan-after-tasks/">The plan after tasks: one small row, then a task that waits</a><a href="/docs/plan-clock/">Part D: tasks counts in whole microseconds</a><a href="/docs/plan-clock-answers/">Part D: four answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-command-line/">Part E: the command line refuses what it does not know</a><a href="/docs/plan-command-line-answers/">Part E: five answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-layout/">Part C: the layout of a class, packed class</a><a href="/docs/plan-serial-answers/">Part F: six answers, from the code (2026-12-09, builder)</a><a href="/docs/plan-serial-on-a-computer/">Part F: a serial program with tasks, tried on a computer</a><a href="/docs/plan-state-and-bench/">Parts G and H: a state machine that functions share, and a bench for the simulated board</a><a href="/docs/plan-state-answers/">Part G: the builder's answers</a><a href="/docs/plan-tools-and-tasks/">The plan after the converters: 0.9.0 made ready, the tools, then tasks</a><a href="/docs/pool-size/">The size of the pool on the command line, and spare blocks that are checked</a><a href="/docs/pwm/">A PWM signal: a pin on for a share of the time</a><a href="/docs/raises-in-types/">raises in a function type</a><a href="/docs/resource/">Cleaning up when a block ends</a><a href="/docs/several-values/">Several values from one function</a><a href="/docs/stores/">Stores: where each package manager looks for Zeno</a><a href="/docs/take/">take in front of a field or an item</a><a href="/docs/ticker/">A ticker: a steady beat</a></nav>
+<article class="prose">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
+  <h1>The I2C bus</h1>
+  <p class="soon-note"><span class="soon">Coming in 0.28</span>This is on <a href="https://github.com/zeno-src/zeno-lang">main</a> and not in a release yet: build Zeno from source to try it, or wait for 0.28.</p>
+  <p>Two wires, clock and data, and on them the sensors, memories, clocks
+and displays of a board, each at its own seven-bit address.</p>
+<pre><code class="zeno">from board import i2c
+
+let bus = i2c(0, 100 kHz)
+
+bus.write(0x48, [1, 0x60])               # register 1 of the sensor: 12 bits
+let bytes = bus.write_read(0x48, [0], 2) # register 0: the temperature
+print(bytes)                             # [25, 128] for 25.5 degrees</code></pre>
+<p>The reasons for each choice are in chapter 81 of
+<a href="/decisions/"><code>decisions.md</code></a>. The example
+<a href="/examples/thermometer/"><code>examples/thermometer/</code></a> reads a TMP105
+every second, and its <code>tests.zeno</code> tries the driver against a sensor of
+the bench.</p>
+<h2 id="opening-one">Opening one</h2>
+<p><code>i2c(bus, speed)</code> is bus <code>bus</code> of the board, run at <code>speed</code>: a
+frequency in any unit (<code>100 kHz</code>, <code>0.4 MHz</code>). It gives an <code>I2C</code>.</p>
+<ul>
+<li>A bus the board does not have is a <code>ValueError</code>, and so is a speed
+  of 0 or less:</li>
+</ul>
+<pre><code>ValueError: this board has no I2C bus 4. Its buses are 0 to 3</code></pre>
+<p>The simulated board has four.
+- <strong>An <code>I2C</code> keeps its speed</strong>, as an <code>SPI</code> keeps its speed and mode
+  (<a href="/docs/spi/"><code>spi.md</code></a>): a call through it sets the bus again first if
+  another value of it last set it otherwise, and the simulated board
+  says so, <code>i2c 0: now 100 kHz</code> (decision 84.2).
+- <code>I2C</code> is a type, so a function can take a bus (<code>function read(bus:
+  I2C)</code>), and buses go in lists and fields. <code>bus.number</code> is which bus
+  it is.</p>
+<h2 id="using-one">Using one</h2>
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus.write(address, bytes)</code></td>
+<td>sends a <code>list[u8]</code> to the device: <code>true</code> if it took every byte</td>
+</tr>
+<tr>
+<td><code>bus.read(address, count)</code></td>
+<td><code>count</code> bytes from the device: a <code>list[u8]</code>, or <code>none</code> if it did not answer</td>
+</tr>
+<tr>
+<td><code>bus.write_read(address, bytes, count)</code></td>
+<td>sends the bytes, then reads <code>count</code>, in one transfer, as a sensor's register is read: <code>list[u8] or none</code></td>
+</tr>
+<tr>
+<td><code>bus.answers(address)</code></td>
+<td>is there a device at this address?</td>
+</tr>
+</tbody>
+</table>
+<p>A device that does not answer is <code>false</code> or <code>none</code>, never an error: a
+sensor unplugged, or not yet awake, is something firmware expects and
+handles. The address and the count are checked, as an index is:</p>
+<pre><code>ValueError: an I2C address is 0 to 127, seven bits as a data sheet gives it, and this one is 144
+IndexError: a count of bytes read on an I2C bus is 0 to 65535, and this one is -1</code></pre>
+<p>The address is the seven bits a data sheet gives (<code>0x48</code>), not shifted
+left with the read bit: <code>0x90</code> is refused. Bytes are written out as
+<code>list[u8]</code>, <code>[]</code> included (<code>bus.write(0x50, [])</code>).</p>
+<h2 id="on-a-computer">On a computer</h2>
+<p>Nothing is on the simulated board's buses, so nothing answers. It
+prints a line for each call, as it does for a pin that changes:</p>
+<pre><code>i2c 0 to 0x48: 01 60, no answer
+i2c 0 from 0x48, no answer
+i2c 0 to 0x48: 00, then from 0x48, no answer
+i2c 0 at 0x49, no answer</code></pre>
+<h2 id="a-device-on-the-bench">A device on the bench</h2>
+<p>A test puts devices on the bus with the bench (<a href="/docs/bench/"><code>bench.md</code></a>).
+With the bench in use it is the whole bus, in every file of the
+program: each call of a bus is made the bench's where it is written,
+and the simulated board prints no lines.</p>
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bench.i2c_device(bus, address, registers)</code></td>
+<td>a device that holds a copy of these bytes, in a row</td>
+</tr>
+<tr>
+<td><code>bench.i2c_function(bus, address, respond)</code></td>
+<td>a device that is a function of the test</td>
+</tr>
+<tr>
+<td><code>bench.i2c_registers(bus, address)</code></td>
+<td>a copy of what a device of bytes holds now</td>
+</tr>
+<tr>
+<td><code>bench.reset()</code></td>
+<td>takes every device off, with the rest the bench set</td>
+</tr>
+</tbody>
+</table>
+<p>A device of bytes is how most sensors and memories behave. The first
+byte the program writes says where in the row it is; the bytes after
+it are stored from there on. A read gives the bytes from where it is.
+Each byte stored or read moves it one on, and past the last byte it
+goes round to the first. A write of no bytes, and <code>answers</code>, change
+nothing.</p>
+<pre><code class="zeno">bench.i2c_device(0, 0x48, [0x19, 0x80, 0, 0])
+print(bus.write_read(0x48, [0], 2))          # [25, 128]
+bus.write(0x48, [1, 0x60])
+print(bench.i2c_registers(0, 0x48))          # [25, 96, 0, 0]</code></pre>
+<p>A function device is called once for each transfer, with the bytes
+the program sent (<code>[]</code> when none) and how many it asks for. It gives
+exactly that many, or <code>none</code> for no answer; a write and <code>answers</code> ask
+for 0, so <code>[]</code> answers them:</p>
+<pre><code class="zeno">function respond(sent: list[u8], count: int) -&gt; list[u8] or none {
+    if count == 0 {
+        return []
+    }
+    return [0x19, 0x80]
+}
+
+bench.i2c_function(0, 0x48, respond)</code></pre>
+<p>The same place again sets what the device there is. What the bench
+cannot do is a <code>ValueError</code>: a function that gives another count than
+was asked, <code>i2c_registers</code> of a function device or of a place with no
+device, a device of no bytes:</p>
+<pre><code>ValueError: the bench's device at 0x48 on I2C bus 0 gave 2 bytes, and 3 were asked for</code></pre>
+<p>With the bench in use, a method of a bus cannot be taken as a value
+(<code>let send = bus.write</code>): there is no bus to hold it, only the calls,
+each made the bench's in its place. An error the bench raises, the
+checks of the address and the count included, is said at the line of
+<code>library/bench.zeno</code> that raised it.</p>
+<h2 id="on-a-board">On a board</h2>
+<p>A compiled program with a bus calls two more functions of the board
+layer (<a href="/docs/board/"><code>board.md</code></a>), and needs <code>ZENO_I2C_BUSES</code>, how many
+buses the board has:</p>
+<pre><code>#define ZENO_I2C_BUSES 1
+static void zeno_board_i2c_open(int bus, double hertz);
+static bool zeno_board_i2c_transfer(int bus, int address,
+                                    const uint8_t *send, size_t sent,
+                                    uint8_t *read, size_t count);</code></pre>
+<p>One transfer: a START, the address, the <code>sent</code> bytes, then, if <code>count</code>
+is above 0, a repeated START and <code>count</code> bytes read into <code>read</code>, then
+a STOP. True if the device took the address and every byte. With
+<code>sent</code> and <code>count</code> both 0 it asks only whether the device answers.</p>
+<p>A transfer must come back. A device that holds the clock low must not
+hang the program: give each wait a deadline on the board's clock, as
+the LM3S6965's header does (25 ms), and say false past it.</p>
+<p>Only a program with a bus calls them, so a header written without them
+still builds every program that has none. A program with a bus over a
+header without <code>ZENO_I2C_BUSES</code> stops at the build, with this one
+error and none of the C compiler's after it:</p>
+<pre><code>#error "this program uses an I2C bus, and the board's header does not say how many it has: #define ZENO_I2C_BUSES and write zeno_board_i2c_open and zeno_board_i2c_transfer (docs/i2c.md)"</code></pre>
+<h3 id="the-lm3s6965-under-qemu">The LM3S6965 under QEMU</h3>
+<p><code>boards/lm3s6965evb/board.h</code> drives I2C0, its master, from the chip's
+registers. QEMU puts devices on it:</p>
+<pre><code>zeno build --board boards/lm3s6965evb examples/thermometer/main.zeno
+qemu-system-arm -M lm3s6965evb -nographic -semihosting \
+    -device tmp105,address=0x48 -kernel main.elf</code></pre>
+<p><code>-device at24c-eeprom,address=0x50,drive=memory,rom-size=4096</code> with
+<code>-drive if=none,id=memory,format=raw,file=eeprom.bin</code> adds a memory
+that keeps its bytes in the file, and <code>-device ds1338,address=0x68</code> a
+clock. The sensor's temperature is set over QEMU's machine protocol
+(<code>qom-set</code>, property <code>temperature</code>, in thousandths of a degree) before
+the board starts: on the command line it is lost at the reset.</p>
+<p>Two things that header does in its own way, said in its comments:</p>
+<ul>
+<li>QEMU's model of this master makes no repeated start, so between the
+  bytes sent and the bytes read the header sends a STOP and a fresh
+  START. Most sensors keep their register across it.</li>
+<li>The chip cannot send an address alone, so <code>answers()</code> and a write of
+  no bytes read one byte there. Most devices do not mind; an EEPROM's
+  position moves on by one. On the bench they move nothing.</li>
+</ul>
+<h3 id="with-sts-hal">With ST's HAL</h3>
+<p>A sketch, not tried on hardware:</p>
+<pre><code>#define ZENO_I2C_BUSES 1
+extern I2C_HandleTypeDef hi2c1;   /* set up by CubeMX, speed included */
+
+static void zeno_board_i2c_open(int bus, double hertz) {
+    (void)bus;
+    (void)hertz;
+}
+
+static bool zeno_board_i2c_transfer(int bus, int address, const uint8_t *send, size_t sent,
+                                    uint8_t *read, size_t count) {
+    (void)bus;
+    uint16_t at = (uint16_t)(address &lt;&lt; 1);
+    if (sent == 0 &amp;&amp; count == 0) return HAL_I2C_IsDeviceReady(&amp;hi2c1, at, 1, 25) == HAL_OK;
+    if (count == 0)
+        return HAL_I2C_Master_Transmit(&amp;hi2c1, at, (uint8_t *)send, (uint16_t)sent, 25) == HAL_OK;
+    if (sent == 0) return HAL_I2C_Master_Receive(&amp;hi2c1, at, read, (uint16_t)count, 25) == HAL_OK;
+    /* A register of one or two bytes, a repeated start, and the read. */
+    if (sent &lt;= 2) {
+        uint16_t reg = sent == 1 ? send[0] : (uint16_t)(send[0] &lt;&lt; 8 | send[1]);
+        uint16_t size = sent == 1 ? I2C_MEMADD_SIZE_8BIT : I2C_MEMADD_SIZE_16BIT;
+        return HAL_I2C_Mem_Read(&amp;hi2c1, at, reg, size, read, (uint16_t)count, 25) == HAL_OK;
+    }
+    /* More bytes sent: the same, in two frames of one transfer. */
+    if (HAL_I2C_Master_Seq_Transmit_IT(&amp;hi2c1, at, (uint8_t *)send, (uint16_t)sent, I2C_FIRST_FRAME) != HAL_OK)
+        return false;
+    while (HAL_I2C_GetState(&amp;hi2c1) != HAL_I2C_STATE_READY) {}
+    if (HAL_I2C_GetError(&amp;hi2c1) != HAL_I2C_ERROR_NONE) return false;
+    if (HAL_I2C_Master_Seq_Receive_IT(&amp;hi2c1, at, read, (uint16_t)count, I2C_LAST_FRAME) != HAL_OK)
+        return false;
+    while (HAL_I2C_GetState(&amp;hi2c1) != HAL_I2C_STATE_READY) {}
+    return HAL_I2C_GetError(&amp;hi2c1) == HAL_I2C_ERROR_NONE;
+}</code></pre>
+<p>(The two waits there want a deadline too.)</p>
+<h2 id="left-for-later">Left for later</h2>
+<ul>
+<li>SPI is done (<a href="/docs/spi/"><code>spi.md</code></a>).</li>
+<li>A ten-bit address, clock stretching set by the program, a bus of the
+  program's own on two pins (bit-banged), a device answering as a
+  slave.</li>
+</ul>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Add <code>celsius_alert(bus, high)</code> to <code>tmp105.zeno</code>, which writes the
+   high limit to register 3, and a test on the bench that reads it back.</li>
+<li>Write a driver for an AT24C32 (two address bytes, pages of 32) and
+   try it on the bench and under QEMU with the drive file.</li>
+<li>Make a function device that answers like a TMP105 whose temperature
+   rises by a degree a second of the bench's clock, and test that the
+   thermometer prints what it should after <code>bench.advance(3 s)</code>.</li>
+</ol>
+  <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/i2c.md">docs/i2c.md</a> in the language repository.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/storage/"><span>Previous</span>Bytes that outlast a reset</a><a class="next" href="/docs/spi/"><span>Next</span>The SPI bus</a></nav>
+</article>
+<aside class="doc-toc"><h4>On this page</h4><ul><li><a href="#opening-one">Opening one</a></li><li><a href="#using-one">Using one</a></li><li><a href="#on-a-computer">On a computer</a></li><li><a href="#a-device-on-the-bench">A device on the bench</a></li><li><a href="#on-a-board">On a board</a></li><li><a href="#left-for-later">Left for later</a></li><li><a href="#exercises">Exercises</a></li></ul></aside>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

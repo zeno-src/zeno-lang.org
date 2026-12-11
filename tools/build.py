@@ -309,15 +309,21 @@ def toc_html(tokens, depth=2):
 
 # Pages about work on main that no release has yet, and the release it is
 # coming in. Take an entry out when that version is published.
-UNRELEASED = {}
+UNRELEASED = {page: "0.28" for page in ["bench", "storage", "i2c", "spi", "tables", "modbus", "logger", "fat", "meter", "update", "guard"]}
 # The same for a page that is only partly new: the label, and what to say.
 # Empty it, and UNRELEASED_TARGETS, when the release with them is published.
 UNRELEASED_PARTS = {
-    "board-uno-q": ("Coming in the next release", "This board is on the <code>board-uno-q</code> branch of <a href=\"{GITHUB}\">the repository</a> and in no release yet, and it has not run on a real UNO Q yet."),
-    "board-build": ("Partly coming in the next release", "<code>boards/arduino-uno-q</code>, the first board for a real chip, is on a branch and in no release yet."),
+    "board-uno-q": ("Coming in 0.28", "This board is on <a href=\"{GITHUB}\">main</a> and in no release yet, and it has not run on a real UNO Q yet."),
+    "board-build": ("Partly coming in 0.28", "<code>boards/arduino-uno-q</code>, the first board for a real chip, is on main and in no release yet."),
+    "board": ("Partly coming in 0.28", "The storage, the I2C and SPI buses, <code>restart()</code> and the watchdog are on main and not in a release yet."),
+    "serial": ("Partly coming in 0.28", "A port tried on a computer, and the bytes the LM3S6965 board keeps by interrupt, are on main and not in a release yet."),
+    "packed": ("Partly coming in 0.28", "<code>set_bytes</code>, and <code>from_bytes</code> with <code>at</code>, are on main and not in a release yet."),
+    "enums-and-none": ("Partly coming in 0.28", "An enum whose cases carry only numbers copied like a number is on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
-UNRELEASED_EXAMPLES = {}
+UNRELEASED_EXAMPLES = {name: "This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.28."
+                       for name in ["card", "display", "fat", "guard", "logger", "meter", "modbus_slave", "supply", "supply_settings",
+                                    "thermometer", "update"]}
 # Targets of `zeno build --target` that are on main and in no release yet.
 UNRELEASED_TARGETS = set()
 
@@ -345,8 +351,8 @@ DOC_GROUPS = [
      ["interpreter", "vm", "compiler", "llvm", "minimal"]),
     ("Memory", "A collector, owners, and a fixed pool.",
      ["memory", "ownership", "no-collector", "pool", "text", "temporaries", "one-owner", "enums-and-none", "functions-and-errors", "memory-modes"]),
-    ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units, and tasks that take turns.",
-     ["firmware", "board", "board-uno-q", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks"]),
+    ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units, tasks that take turns, a bench to test on, storage, I2C and SPI buses, tables in flash, and the programs they came from.",
+     ["firmware", "board", "board-uno-q", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks", "bench", "storage", "i2c", "spi", "tables", "modbus", "logger", "fat", "meter", "update", "guard"]),
     ("The type system", "Generics, interfaces and what a module keeps to itself.",
      ["generics", "interfaces", "private"]),
     ("Memory by hand", "Pointers and registers, inside unsafe blocks.",
@@ -825,6 +831,12 @@ DONE = [
     ("A class whose bytes are promised (0.13)", "<code>packed class Request high first { station: u8 ... }</code>: a frame or a register as its page draws it, with <code>bytes()</code>, <code>from_bytes</code> and <code>number()</code>, fields of any number of bits, in every build and target.", "packed"),
     ("The clock of a board (0.14)", "A board may give its clock in whole microseconds, and <code>tasks</code> counts in them: the loop of a board with no float unit does no float arithmetic. A program is written as before.", "board"),
     ("A command line that says what it does not know (0.15)", "Each command refuses a word it does not take, naming the nearest option (<code>--no-colector</code>: did you mean <code>--no-collector</code>?), and <code>zeno build -o build/blink</code> names what is built.", "plan-command-line"),
+    ("A bench for the simulated board (0.28, not released yet)", "<code>import bench</code>: a test sets what the pins read and moves the clock, and drives a control loop on a computer.", "bench"),
+    ("Bytes that outlast a reset (0.28, not released yet)", "<code>from board import storage</code>: flash or an EEPROM on a board, a file on a computer.", "storage"),
+    ("The buses of a board (0.28, not released yet)", "<code>from board import i2c</code> and <code>spi</code>: sensors, clocks, cards and displays, on a board and on the bench.", "i2c"),
+    ("Tables in flash (0.28, not released yet)", "<code>const font: table[u8] = [...]</code>: a font or a CRC table that nobody may change, kept in flash.", "tables"),
+    ("A logger, a FAT16 volume, a Modbus master and an update (0.28, not released yet)", "Programs written on the LM3S6965 board and what they asked for: <code>xs.put</code>, <code>text.bytes()</code>, <code>zeno check --board</code>, the bytes a port keeps by interrupt, and <code>restart()</code>.", "logger"),
+    ("A watchdog (0.28, not released yet)", "<code>watchdog(400 ms)</code> and <code>feed()</code>: the board starts again when the work hangs, and the bench counts the bites.", "guard"),
 ]
 NEXT = [
     ("In progress", "On a real board", "<code>boards/arduino-uno-q</code>, the STM32U585 of an Arduino UNO Q, is written and checked against the chip's own header and on a stand-in for it; the first trial on the board itself is next."),
