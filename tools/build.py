@@ -309,7 +309,7 @@ def toc_html(tokens, depth=2):
 
 # Pages about work on main that no release has yet, and the release it is
 # coming in. Take an entry out when that version is published.
-UNRELEASED = {page: "0.29" for page in ["bench", "storage", "i2c", "spi", "tables", "modbus", "logger", "fat", "meter", "update", "guard", "panel"]}
+UNRELEASED = {page: "0.29" for page in ["bench", "storage", "i2c", "spi", "tables", "modbus", "logger", "fat", "meter", "update", "guard", "panel", "order"]}
 # The same for a page that is only partly new: the label, and what to say.
 # Empty it, and UNRELEASED_TARGETS, when the release with them is published.
 UNRELEASED_PARTS = {
@@ -319,6 +319,8 @@ UNRELEASED_PARTS = {
     "board": ("Partly coming in 0.29", "The storage, the I2C and SPI buses, <code>restart()</code> and the watchdog are on main and not in a release yet."),
     "serial": ("Partly coming in 0.29", "A port tried on a computer, and the bytes the LM3S6965 board keeps by interrupt, are on main and not in a release yet."),
     "packed": ("Partly coming in 0.29", "<code>set_bytes</code>, and <code>from_bytes</code> with <code>at</code>, are on main and not in a release yet."),
+    "modules": ("Partly coming in 0.29", "The module <code>order</code> is on main and not in a release yet."),
+    "library-in-zeno": ("Partly coming in 0.29", "The module <code>order</code> is on main and not in a release yet."),
     "enums-and-none": ("Partly coming in 0.29", "An enum whose cases carry only numbers copied like a number is on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
@@ -839,6 +841,7 @@ DONE = [
     ("A logger, a FAT16 volume, a Modbus master and an update (0.29, not released yet)", "Programs written on the LM3S6965 board and what they asked for: <code>xs.put</code>, <code>text.bytes()</code>, <code>zeno check --board</code>, the bytes a port keeps by interrupt, and <code>restart()</code>.", "logger"),
     ("A watchdog (0.29, not released yet)", "<code>watchdog(400 ms)</code> and <code>feed()</code>: the board starts again when the work hangs, and the bench counts the bites.", "guard"),
     ("A front panel (0.29, not released yet)", "The LM3S6965 board counts a pin's edges, so a press is kept while the program draws; a board says which part it lacks when a build stops; and <code>examples/panel</code> changes three settings with five buttons.", "panel"),
+    ("A heap and a search in order (0.29, not released yet)", "<code>import order</code>: <code>order.heap()</code> gives back its smallest item first, and <code>order.place</code> and <code>order.has</code> search a list in order, in every build, on a board and in every target.", "order"),
 ]
 NEXT = [
     ("In progress", "On a real board", "<code>boards/arduino-uno-q</code>, the STM32U585 of an Arduino UNO Q, is written and checked against the chip's own header and on a stand-in for it; the first trial on the board itself is next."),
