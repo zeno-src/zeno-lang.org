@@ -54,7 +54,7 @@
 <article class="prose">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><a href="/docs/">Docs</a></p>
   <h1>The module order: a heap, and a search in a list in order</h1>
-  <p class="soon-note"><span class="soon">Coming in 0.29</span>This is on <a href="https://github.com/zeno-src/zeno-lang">main</a> and not in a release yet: build Zeno from source to try it, or wait for 0.29.</p>
+  
   <p><code>order</code> is written in Zeno, as <code>random</code> and <code>tasks</code> are
 (<a href="/docs/library-in-zeno/"><code>library-in-zeno.md</code></a>), so it runs the same in
 <code>zeno run</code>, in every build, on a board and in every target language.</p>
@@ -125,6 +125,10 @@ the count has binary digits, and so does <code>place</code>.</p>
   <code>&lt;</code> is false both ways for it, so a heap that holds one, or a list
   with one, gives items in no promised order. <code>has</code> never finds <code>nan</code>.
   Keep <code>nan</code> out, or test for it (<code>x != x</code>) before putting it in.</li>
+<li><strong>A program's own <code>order.zeno</code> and a package that imports Zeno's
+  <code>order</code>.</strong> The program's file wins in its own files (90.3), but if a
+  package it needs imports Zeno's <code>order</code>, the build stops and asks for
+  the file to be renamed (90.4).</li>
 </ul>
 <p>The decisions are chapter 90 of <a href="/decisions/"><code>decisions.md</code></a>.</p>
   <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/order.md">docs/order.md</a> in the language repository.</p>

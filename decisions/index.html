@@ -57,7 +57,7 @@
 <article class="prose">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>Design decisions</p>
   <h1>Why Zeno is the way it is</h1>
-  <p class="lede">Every choice in the language, the reason for it, and what was turned down. 1066 decisions so far. Ones marked <em>provisional</em> may still change.</p>
+  <p class="lede">Every choice in the language, the reason for it, and what was turned down. 1067 decisions so far. Ones marked <em>provisional</em> may still change.</p>
   <p>Every choice in Zeno, and the reason for it. If a choice has no good reason,
 it should not be here; and if a better reason turns up for the opposite
 choice, the choice should change.</p>
@@ -22381,6 +22381,21 @@ or Rust's <code>peek</code> are not used: <code>take</code> is a word of the lan
 <p><strong>The rule.</strong> As with <code>tasks</code> (68.8), a program's own <code>order.zeno</code> or
 package <code>order</code> still wins over the library's.</p>
 <p><strong>Why.</strong> A program that ran before must not mean something else now.</p>
+<h3 id="904-a-packages-import-order-beside-the-programs-own-orderzeno">90.4 A package's <code>import order</code> beside the program's own <code>order.zeno</code></h3>
+<p><strong>The rule.</strong> When the program has its own <code>order.zeno</code> (90.3) and a
+package it needs imports the <code>order</code> that comes with Zeno, the build
+stops with one error at the package's line: two modules would both be
+<code>order</code>, so the program's file needs another name. The same holds for
+<code>tasks</code>.</p>
+<p><strong>Why.</strong> Before, the library's part took the module's place without a
+word, and the program's own <code>order.hello()</code> was then refused as a name
+<code>order</code> does not have: a true program, a false reason. Giving the two
+modules two names inside the compiler would mean a second name for
+every module that came later, through the checker and every engine,
+for a case no program has met yet. A program that ran before still
+runs: until <code>order</code> came with Zeno, no package could import it. It is
+the rule Zeno already has for two files that would both be one module:
+say so, and name the file to rename.</p>
   <p class="source">This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/docs/decisions.md">docs/decisions.md</a> in the language repository.</p>
 </article>
 </div>

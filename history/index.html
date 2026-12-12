@@ -52,12 +52,12 @@
 <div class="doc-layout wide-toc">
 <aside class="doc-nav decisions-nav" aria-label="History">
   <h4>Contents</h4>
-  <ul><li><a href="#the-releases">The releases</a></li><li><a href="#zeno-010">Zeno 0.1.0</a></li><li><a href="#zeno-020">Zeno 0.2.0</a></li><li><a href="#zeno-030">Zeno 0.3.0</a></li><li><a href="#zeno-040">Zeno 0.4.0</a></li><li><a href="#zeno-050">Zeno 0.5.0</a></li><li><a href="#zeno-051">Zeno 0.5.1</a></li><li><a href="#zeno-052">Zeno 0.5.2</a></li><li><a href="#zeno-060">Zeno 0.6.0</a></li><li><a href="#zeno-070">Zeno 0.7.0</a></li><li><a href="#zeno-080">Zeno 0.8.0</a></li><li><a href="#zeno-090">Zeno 0.9.0</a></li><li><a href="#zeno-0150">Zeno 0.15.0</a></li><li><a href="#unreleased">Unreleased</a></li></ul>
+  <ul><li><a href="#the-releases">The releases</a></li><li><a href="#zeno-010">Zeno 0.1.0</a></li><li><a href="#zeno-020">Zeno 0.2.0</a></li><li><a href="#zeno-030">Zeno 0.3.0</a></li><li><a href="#zeno-040">Zeno 0.4.0</a></li><li><a href="#zeno-050">Zeno 0.5.0</a></li><li><a href="#zeno-051">Zeno 0.5.1</a></li><li><a href="#zeno-052">Zeno 0.5.2</a></li><li><a href="#zeno-060">Zeno 0.6.0</a></li><li><a href="#zeno-070">Zeno 0.7.0</a></li><li><a href="#zeno-080">Zeno 0.8.0</a></li><li><a href="#zeno-090">Zeno 0.9.0</a></li><li><a href="#zeno-0150">Zeno 0.15.0</a></li><li><a href="#zeno-0290">Zeno 0.29.0</a></li><li><a href="#unreleased">Unreleased</a></li></ul>
 </aside>
 <article class="prose history">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</p>
   <h1>How Zeno was built</h1>
-  <p class="lede">593 commits and 12 releases so far, from the first file to what is on main today.</p>
+  <p class="lede">598 commits and 13 releases so far, from the first file to what is on main today.</p>
   <p>This page lists every commit in the Zeno repository, oldest first, under
 the release it went into. Read from the top, it is the story of how the
 language was built, from an empty folder on 14 November 2026 to what is on
@@ -84,7 +84,8 @@ to be built is in <a href="/docs/missing/"><code>docs/missing.md</code></a>.</p>
 <li><a href="#zeno-080"><strong>Zeno 0.8.0</strong></a>, 20 November 2026, 103 commits: several values, generic enums, and a block that puts back what it opened</li>
 <li><a href="#zeno-090"><strong>Zeno 0.9.0</strong></a>, 8 December 2026, 27 commits: another language's code in a .zeno file, and zeno convert</li>
 <li><a href="#zeno-0150"><strong>Zeno 0.15.0</strong></a>, 9 December 2026, 52 commits: the tools around a program, tasks, packed classes, and a strict command line</li>
-<li><a href="#unreleased"><strong>Unreleased</strong></a>, on <code>main</code> now, 76 commits: firmware parts, the board's buses, the UNO Q, and the module order</li>
+<li><a href="#zeno-0290"><strong>Zeno 0.29.0</strong></a>, 11 December 2026, 78 commits: firmware parts, the board's buses, the UNO Q, and the module order</li>
+<li><a href="#unreleased"><strong>Unreleased</strong></a>, on <code>main</code> now, 3 commits: after 0.29.0</li>
 </ul>
 <h2 id="zeno-010">Zeno 0.1.0</h2>
 <p class="when">Released 15 November 2026 · 156 commits · <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.1.0">the release on GitHub</a></p>
@@ -864,8 +865,8 @@ know.</p>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/885cf0980f220e9731f2e237341fe77a04ea7bd6"><code>885cf09</code></a><span>zeno repl: asking for the line before a statement the checker wrote overflowed in a debug build.</span></li>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b35a0327adde2cbde8be821d619b26ac8f40a867"><code>b35a032</code></a><span>Zeno 0.15.0: the notes, the book, the README, the packages and the install pages. <strong>This commit is Zeno 0.15.0.</strong></span></li>
 </ul>
-<h2 id="unreleased">Unreleased</h2>
-<p class="when">Not in a release yet · 76 commits · 9 to 11 December 2026</p>
+<h2 id="zeno-0290">Zeno 0.29.0</h2>
+<p class="when">Released 11 December 2026 · 78 commits · <a href="https://github.com/zeno-src/zeno-lang/releases/tag/v0.29.0">the release on GitHub</a></p>
 <p>Zeno 0.29.0 brings what was made for 0.16.0 to 0.28.0 as well, which
 were not released on their own. A program keeps bytes that outlast a
 reset, talks to devices over I2C and SPI, keeps constant tables in
@@ -968,8 +969,16 @@ port in a test. The Arduino UNO Q is a board of its own, and the module
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/4ba6fe0241614df115924b9ba584e31d9c902344"><code>4ba6fe0</code></a><span>Main merged into the module order again.</span></li>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/3834a19912cc5d91b92d417a022696b0676787c4"><code>3834a19</code></a><span>Main merged into the module order once more.</span></li>
 <li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/52ba717cf5aa77acd20e5a0345f27376bbc7aaf3"><code>52ba717</code></a><span>The module order comes onto main.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/3d9bb37563b06cb7c536c5d02bea0aebb790a0e6"><code>3d9bb37</code></a><span>One error when a package imports Zeno's order or tasks beside the program's own file of that name.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/ebe2bc159a71dfbec2a633b02c8b29a18261fe37"><code>ebe2bc1</code></a><span>That error comes onto main. <strong>This commit is Zeno 0.29.0.</strong></span></li>
 </ul>
-  <div class="source"><p>This file is written by <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history.py"><code>tools/history.py</code></a> from the commits themselves and the notes in <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history-notes.txt"><code>tools/history-notes.txt</code></a>. It lists 593 commits, up to <code>52ba717</code> of 11 December 2026. A commit that only brings this file or its notes up to date is not listed.</p><p>This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/HISTORY.md">HISTORY.md</a> in the language repository.</p></div>
+<h2 id="unreleased">Unreleased</h2>
+<p class="when">Not in a release yet · 3 commits · 11 to 12 December 2026</p>
+<ul class="commits"><li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/e7106680a5aa413e01484e24bac63d8f3770d70c"><code>e710668</code></a><span>The Homebrew, pacman and winget recipes for 0.29.0, with its checksums.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b7c7571ee76dcbe4084f1f3a6a7c4356a3cb34c0"><code>b7c7571</code></a><span>The notes of 0.29.0 name the module order, and the history lists what came between 0.15.0 and 0.29.0.</span></li>
+<li><a class="commit" href="https://github.com/zeno-src/zeno-lang/commit/b5585b88947291720b7c929249fed7dede537de0"><code>b5585b8</code></a><span>The notes of 0.29.0 say what was checked: 965 tests on Linux, 963 on macOS, 961 on Windows, and the programs of each target.</span></li>
+</ul>
+  <div class="source"><p>This file is written by <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history.py"><code>tools/history.py</code></a> from the commits themselves and the notes in <a href="https://github.com/zeno-src/zeno-lang/blob/main/tools/history-notes.txt"><code>tools/history-notes.txt</code></a>. It lists 598 commits, up to <code>b5585b8</code> of 11 December 2026. A commit that only brings this file or its notes up to date is not listed.</p><p>This page is <a href="https://github.com/zeno-src/zeno-lang/blob/main/HISTORY.md">HISTORY.md</a> in the language repository.</p></div>
 </article>
 </div>
 </main>
