@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>net/ · Zeno</title>
+<meta name="description" content="A board on a network: it answers ARP and ping at 10.0.0.2, echoes UDP. A Zeno example, with its output.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="net/ · Zeno">
+<meta property="og:description" content="A board on a network: it answers ARP and ping at 10.0.0.2, echoes UDP. A Zeno example, with its output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/examples/net/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="net/ · Zeno">
+<meta name="twitter:description" content="A board on a network: it answers ARP and ping at 10.0.0.2, echoes UDP. A Zeno example, with its output.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/examples/net/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/" aria-current="page">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="narrow">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
+  <h1 class="example-title">A board on a network: it answers ARP and ping at 10.0.0.2, echoes UDP</h1>
+  <p class="lede small">The 5 files of <code>examples/net/</code>, and what <code>zeno run examples/net/main.zeno</code> prints.</p>
+  <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">net/main.zeno</span></figcaption><pre><code class="zeno"># A board on a network: it answers ARP and ping at 10.0.0.2, echoes UDP
+# sent to port 7, and says each second how long it has run, by UDP
+# broadcast to port 5000.
+#
+#     zeno build --board boards/lm3s6965evb examples/net/main.zeno
+#     python3 tools/board.py --only examples/net     (on QEMU, on a network)
+#     zeno test examples/net                         (the frames by hand)
+import mac
+import net
+import time
+
+let my_mac: list[u8, 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x01]
+let my_ip: list[u8, 4] = [10, 0, 0, 2]
+
+mac.open(my_mac)
+print("ready")
+var said = time.now()
+var answered = 0
+while true {
+    let frame = mac.receive()
+    if frame is not none {
+        let back = net.answer(frame, my_mac, my_ip)
+        if back is not none {
+            mac.send(back)
+            answered += 1
+        }
+    }
+    if time.now() - said &gt;= 1000 ms {
+        said = said + 1000 ms
+        mac.send(net.beacon(my_mac, my_ip, f"up {answered}"))
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">net/mac.zeno</span></figcaption><pre><code class="zeno"># The Ethernet controller of an LM3S6965, by its registers (data sheet,
+# "Ethernet Controller"). Zeno's board has no part for Ethernet, so this
+# is `register` and `unsafe`, and it asks: no interrupt.
+from board import register
+
+let clocks = register(u32, 0x400F_E108)       # RCGC2: bit 28 the MAC, bit 30 the PHY
+let receive_control = register(u32, 0x4004_8008)
+let transmit_control = register(u32, 0x4004_800C)
+let data = register(u32, 0x4004_8010)
+let address_low = register(u32, 0x4004_8014)
+let address_high = register(u32, 0x4004_8018)
+let packets = register(u32, 0x4004_8034)      # frames waiting
+let transmit = register(u32, 0x4004_8038)     # bit 0: send what was written
+
+function open(mac: list[u8]) {
+    unsafe {
+        clocks.write(u32(int(clocks.read()) | 1 &lt;&lt; 28 | 1 &lt;&lt; 30))
+        address_low.write(u32(int(mac[0]) | int(mac[1]) &lt;&lt; 8 | int(mac[2]) &lt;&lt; 16 | int(mac[3]) &lt;&lt; 24))
+        address_high.write(u32(int(mac[4]) | int(mac[5]) &lt;&lt; 8))
+        transmit_control.write(0x17)          # on, pad short frames, add the check, full duplex
+        receive_control.write(0x19)           # on, clear the queue, drop frames with a bad check
+    }
+}
+
+# The oldest frame that came, without its check, or none.
+function receive() -&gt; list[u8] or none {
+    var frame: list[u8] = []
+    unsafe {
+        if packets.read() == 0 {
+            return none
+        }
+        # The first word: the length in its low half (the two bytes of
+        # the length, the frame and its four bytes of check), then the
+        # frame's first two bytes.
+        var word = int(data.read())
+        let length = word &amp; 0xFFFF
+        var have = 2
+        frame.append(u8(word &gt;&gt; 16 &amp; 0xFF))
+        frame.append(u8(word &gt;&gt; 24 &amp; 0xFF))
+        while have + 2 &lt; length {
+            word = int(data.read())
+            for shift in range(0, 4) {
+                if 2 + len(frame) &lt; length - 4 {
+                    frame.append(u8(word &gt;&gt; 8 * shift &amp; 0xFF))
+                }
+            }
+            have += 4
+        }
+    }
+    return frame
+}
+
+function send(frame: list[u8]) {
+    unsafe {
+        # The first word: the length of what follows the 14 bytes of the
+        # header, then the frame's first two bytes.
+        data.write(u32(len(frame) - 14 | int(frame[0]) &lt;&lt; 16 | int(frame[1]) &lt;&lt; 24))
+        var at = 2
+        while at &lt; len(frame) {
+            var word = 0
+            for shift in range(0, 4) {
+                if at + shift &lt; len(frame) {
+                    word = word | int(frame[at + shift]) &lt;&lt; 8 * shift
+                }
+            }
+            data.write(u32(word))
+            at += 4
+        }
+        transmit.write(1)
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">net/net.zeno</span></figcaption><pre><code class="zeno"># The least of a network a board needs to be found and asked: it answers
+# ARP for its address, answers a ping, and echoes UDP sent to port 7.
+# Each frame as its page draws it, high byte first.
+
+packed class Ethernet high first {
+    target: list[u8, 6]
+    source: list[u8, 6]
+    kind: u16
+}
+
+packed class Arp high first {
+    hardware: u16
+    protocol: u16
+    hardware_size: u8
+    protocol_size: u8
+    operation: u16
+    sender_mac: list[u8, 6]
+    sender_ip: list[u8, 4]
+    target_mac: list[u8, 6]
+    target_ip: list[u8, 4]
+}
+
+packed class Ip high first {
+    version: u4
+    header_words: u4
+    service: u8
+    length: u16
+    id: u16
+    flags: u3
+    fragment: u13
+    ttl: u8
+    protocol: u8
+    checksum: u16
+    source: list[u8, 4]
+    target: list[u8, 4]
+}
+
+packed class Icmp high first {
+    kind: u8
+    code: u8
+    checksum: u16
+    id: u16
+    sequence: u16
+}
+
+packed class Udp high first {
+    source: u16
+    target: u16
+    length: u16
+    checksum: u16
+}
+
+packed class Tcp high first {
+    source: u16
+    target: u16
+    sequence: u32
+    acknowledged: u32
+    header_words: u4
+    spare: u4
+    less: bool          # CWR
+    echo: bool          # ECE
+    urgent_set: bool
+    ack: bool
+    push: bool
+    reset: bool
+    syn: bool
+    fin: bool
+    window: u16
+    checksum: u16
+    urgent: u16
+}
+
+let arp_kind: u16 = 0x0806
+let ip_kind: u16 = 0x0800
+let icmp_protocol = 1
+let udp_protocol = 17
+let tcp_protocol = 6
+let echo_port: u16 = 7
+
+# The sum of `count` bytes from `start` as 16 bit numbers, high byte
+# first, with the carries still in it. The sums of pieces add up to the
+# sum of the whole, when every piece but the last has an even count.
+function word_sum(bytes: list[u8], start: int, count: int) -&gt; int {
+    var sum = 0
+    var at = start
+    while at + 1 &lt; start + count {
+        sum += int(bytes[at]) &lt;&lt; 8 | int(bytes[at + 1])
+        at += 2
+    }
+    if at &lt; start + count {
+        sum += int(bytes[at]) &lt;&lt; 8
+    }
+    return sum
+}
+
+# The Internet checksum of a word sum: its carries folded in, and the
+# ones' complement of what is left.
+function folded(sum: int) -&gt; u16 {
+    var left = sum
+    while left &gt; 0xFFFF {
+        left = (left &amp; 0xFFFF) + (left &gt;&gt; 16)
+    }
+    return u16(left ^ 0xFFFF)
+}
+
+# The Internet checksum of `count` bytes from `start`: the ones'
+# complement of their sum as 16 bit numbers, high byte first.
+function checksum(bytes: list[u8], start: int, count: int) -&gt; u16 {
+    return folded(word_sum(bytes, start, count))
+}
+
+# The check of a TCP segment of `count` bytes from `start`: over the
+# two addresses, the protocol and the length too, as if they stood in
+# front of it. The segment is summed where it is.
+function tcp_check(source: list[u8, 4], target: list[u8, 4], bytes: list[u8], start: int, count: int) -&gt; u16 {
+    return folded(word_sum(source, 0, 4) + word_sum(target, 0, 4) + tcp_protocol + count + word_sum(bytes, start, count))
+}
+
+# An IP packet from `source` to `target` round `inside`, in a frame to
+# the address `to`.
+function packet(to: list[u8, 6], my_mac: list[u8, 6], source: list[u8, 4], target: list[u8, 4], protocol: int, inside: list[u8]) -&gt; list[u8] {
+    var out = Ethernet(target=to.copy(), source=my_mac.copy(), kind=ip_kind).bytes()
+    var ip = Ip(version=4, header_words=5, service=0, length=u16(Ip.size + len(inside)), id=0, flags=2, fragment=0, ttl=64, protocol=u8(protocol), checksum=0, source=source.copy(), target=target.copy())
+    ip.checksum = checksum(ip.bytes(), 0, Ip.size)
+    out.extend(ip.bytes())
+    out.extend(inside)
+    return out
+}
+
+# The frame to send back for a frame that came, or none.
+function answer(frame: list[u8], my_mac: list[u8, 6], my_ip: list[u8, 4]) -&gt; list[u8] or none {
+    let ethernet = Ethernet.from_bytes(frame, at=0)
+    if ethernet is none {
+        return none
+    }
+    if ethernet.kind == arp_kind {
+        let arp = Arp.from_bytes(frame, at=Ethernet.size)
+        if arp is none {
+            return none
+        }
+        if arp.operation != 1 or arp.target_ip != my_ip {
+            return none
+        }
+        var out = Ethernet(target=ethernet.source.copy(), source=my_mac.copy(), kind=arp_kind).bytes()
+        out.extend(Arp(hardware=1, protocol=ip_kind, hardware_size=6, protocol_size=4, operation=2, sender_mac=my_mac.copy(), sender_ip=my_ip.copy(), target_mac=arp.sender_mac.copy(), target_ip=arp.sender_ip.copy()).bytes())
+        return out
+    }
+    if ethernet.kind != ip_kind {
+        return none
+    }
+    let ip = Ip.from_bytes(frame, at=Ethernet.size)
+    if ip is none {
+        return none
+    }
+    let start = Ethernet.size + Ip.size
+    let end = Ethernet.size + int(ip.length)
+    if ip.version != 4 or ip.header_words != 5 or ip.target != my_ip or ip.fragment != 0 or ip.flags &amp; 1 != 0 or end &gt; len(frame) or end &lt; start {
+        return none
+    }
+    if checksum(frame, Ethernet.size, Ip.size) != 0 {
+        return none
+    }
+    if ip.protocol == icmp_protocol {
+        let icmp = Icmp.from_bytes(frame, at=start)
+        if icmp is none {
+            return none
+        }
+        if icmp.kind != 8 or checksum(frame, start, end - start) != 0 {
+            return none
+        }
+        var inside = Icmp(kind=0, code=0, checksum=0, id=icmp.id, sequence=icmp.sequence).bytes()
+        inside.extend(frame.slice(start + Icmp.size, end))
+        let sum = checksum(inside, 0, len(inside))
+        inside[2] = u8(sum &gt;&gt; 8)
+        inside[3] = u8(sum &amp; 0xFF)
+        return packet(ethernet.source, my_mac, my_ip, ip.source, icmp_protocol, inside)
+    }
+    if ip.protocol == udp_protocol {
+        let udp = Udp.from_bytes(frame, at=start)
+        if udp is none {
+            return none
+        }
+        if udp.target != echo_port or int(udp.length) != end - start {
+            return none
+        }
+        var inside = Udp(source=echo_port, target=udp.source, length=udp.length, checksum=0).bytes()
+        inside.extend(frame.slice(start + Udp.size, end))
+        return packet(ethernet.source, my_mac, my_ip, ip.source, udp_protocol, inside)
+    }
+    return none
+}
+
+# A UDP broadcast from port 5000 to port 5000 with `text` inside.
+function beacon(my_mac: list[u8, 6], my_ip: list[u8, 4], text: str) -&gt; list[u8] {
+    let said = text.bytes()
+    var inside = Udp(source=5000, target=5000, length=u16(Udp.size + len(said)), checksum=0).bytes()
+    inside.extend(said)
+    return packet([0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF], my_mac, my_ip, [255, 255, 255, 255], udp_protocol, inside)
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">net/tests.zeno</span></figcaption><pre><code class="zeno">import net
+
+let my_mac: list[u8, 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x01]
+let my_ip: list[u8, 4] = [10, 0, 0, 2]
+
+function hex(bytes: list[u8] or none) -&gt; str {
+    if bytes is none {
+        return "none"
+    }
+    var text = ""
+    for byte in bytes {
+        text += f"{byte:02x}"
+    }
+    return text
+}
+
+function frame(text: str) -&gt; list[u8] raises ValueError {
+    var bytes: list[u8] = []
+    for at in range(0, len(text) // 2) {
+        bytes.append(u8(int(text.slice(2 * at, 2 * at + 2), base=16)))
+    }
+    return bytes
+}
+
+test "the checksum of the page" {
+    # RFC 1071's own numbers.
+    assert net.checksum([0x00, 0x01, 0xf2, 0x03, 0xf4, 0xf5, 0xf6, 0xf7], 0, 8) == 0x220d
+    assert net.checksum([0x00, 0x01, 0xf2], 0, 3) == 0x0dfe
+}
+
+test "an ARP request for the board is answered, one for another is not" {
+    assert hex(net.answer(frame("ffffffffffff52540012aa010806000108000604000152540012aa010a0000010000000000000a000002000000000000000000000000000000000000"), my_mac, my_ip)) == "52540012aa01020000000001080600010800060400020200000000010a00000252540012aa010a000001"
+    assert net.answer(frame("ffffffffffff52540012aa010806000108000604000152540012aa010a0000010000000000000a000003000000000000000000000000000000000000"), my_mac, my_ip) is none
+}
+
+test "a ping is answered with its own bytes, a damaged one is not" {
+    assert hex(net.answer(frame("02000000000152540012aa0108004500003d123440004001148a0a0000010a0000020800f504beef0007303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50"), my_mac, my_ip)) == "52540012aa0102000000000108004500003d00004000400126be0a0000020a0000010000fd04beef0007303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50"
+    assert net.answer(frame("02000000000152540012aa0108004500003d123440004001148a0a0000010a0000020800f504beef0007303132333435363739393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50"), my_mac, my_ip) is none
+}
+
+test "UDP to port 7 comes back, to another port does not" {
+    assert hex(net.answer(frame("02000000000152540012aa01080045000028123440004011148f0a0000010a0000029c4000070014000068656c6c6f2c20626f617264"), my_mac, my_ip)) == "52540012aa0102000000000108004500002800004000401126c30a0000020a00000100079c400014000068656c6c6f2c20626f617264"
+    assert net.answer(frame("02000000000152540012aa01080045000028123440004011148f0a0000010a0000029c4000090014000068656c6c6f2c20626f617264"), my_mac, my_ip) is none
+}
+
+test "the answer to a ping is from the board" {
+    let back = net.answer(frame("02000000000152540012aa0108004500003d123440004001148a0a0000010a0000020800f504beef0007303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50"), my_mac, my_ip)
+    assert back is not none
+    assert back.slice(6, 12) == my_mac
+    assert len(back) == 75
+}
+
+test "a frame cut short is no frame" {
+    assert net.answer(frame("02000000000152540012aa0108004500003d123440004001148a0a0000010a0000020800f504beef"), my_mac, my_ip) is none
+    assert net.answer(frame("02000000000152540012aa010800450000281234"), my_mac, my_ip) is none
+    assert net.answer([], my_mac, my_ip) is none
+}</code></pre><div class="out-label">zeno run examples/net/main.zeno</div><pre class="out"><code>register 0x400fe108 = 0x50000000
+register 0x40048014 = 0x00000002
+register 0x40048018 = 0x00000100
+register 0x4004800c = 0x00000017
+register 0x40048008 = 0x00000019
+ready
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0020
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x20000045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xcc301140
+register 0x40048010 = 0x0200000a
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x88138813
+register 0x40048010 = 0x00000c00
+register 0x40048010 = 0x30207075
+register 0x40048038 = 0x00000001</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">net/zeno.package</span></figcaption><pre><code># The board on a network: ARP, ping and UDP on the LM3S6965 board.
+# examples/modbus_tcp takes its frames and its Ethernet from here.
+package net</code></pre></figure></div>
+  <p class="note-small">This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.33.</p>
+  <p class="source">See it on GitHub: <a href="https://github.com/zeno-src/zeno-lang/tree/main/examples/net">examples/net/</a>.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/examples/modbus_tcp/"><span>Previous</span>modbus_tcp/</a><a class="next" href="/examples/noise/"><span>Next</span>noise.zeno</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

@@ -52,7 +52,7 @@
 <div class="narrow">
   <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
   <h1 class="example-title">The front panel of a supply on the LM3S6965 evaluation board: three</h1>
-  <p class="lede small">The 5 files of <code>examples/panel/</code>, and what <code>zeno run examples/panel/main.zeno</code> prints.</p>
+  <p class="lede small">The 6 files of <code>examples/panel/</code>, and what <code>zeno run examples/panel/main.zeno</code> prints.</p>
   <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">panel/main.zeno</span></figcaption><pre><code class="zeno"># The front panel of a supply on the LM3S6965 evaluation board: three
 # settings on its display, changed with its five buttons. Up and down
 # choose a setting, left and right change it, select keeps all three in
@@ -87,13 +87,9 @@ function look() {
 panel.begin(screen, small, big)
 print("ready")
 tasks.every(10 ms, look)
-tasks.run()</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">panel/keys.zeno</span></figcaption><pre><code class="zeno"># The five buttons of the LM3S6965 evaluation board. Each joins its pin
-# to ground while it is pressed. The board counts the falling edges, so
-# a press that comes and goes while the screen is drawn is not lost. A
-# button bounces: edges within 30 ms of a press are the same press. A
-# button held down gives its press again and again after half a second.
-import time
-from board import falling, input_pin, pull_up
+tasks.run()</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">panel/key.zeno</span></figcaption><pre><code class="zeno"># The five keys of the panel, apart from the buttons that make them, so
+# that a program can press them some other way: examples/knob turns
+# left and right with a knob.
 
 enum Key {
     up
@@ -101,7 +97,14 @@ enum Key {
     left
     right
     select
-}
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">panel/keys.zeno</span></figcaption><pre><code class="zeno"># The five buttons of the LM3S6965 evaluation board. Each joins its pin
+# to ground while it is pressed. The board counts the falling edges, so
+# a press that comes and goes while the screen is drawn is not lost. A
+# button bounces: edges within 30 ms of a press are the same press. A
+# button held down gives its press again and again after half a second.
+import time
+from board import falling, input_pin, pull_up
+from key import Key
 
 class Button {
     key: Key
@@ -150,7 +153,7 @@ function pressed() -&gt; list[Key] {
 # change it, select keeps all three in the board's storage.
 import display
 from board import storage
-from keys import Key
+from key import Key
 
 class Setting {
     name: str
@@ -244,7 +247,7 @@ import display
 import keys
 import panel
 from board import pin
-from keys import Key
+from key import Key
 
 let screen = display.start(0, pin(3), pin(23))
 let small = display.small()

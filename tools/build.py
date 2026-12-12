@@ -309,13 +309,19 @@ def toc_html(tokens, depth=2):
 
 # Pages about work on main that no release has yet, and the release it is
 # coming in. Take an entry out when that version is published.
-UNRELEASED = {}
+UNRELEASED = {page: "0.33" for page in ["knob", "net", "int-base", "modbus-tcp", "dhcp", "http-get"]}
 # The same for a page that is only partly new: the label, and what to say.
 # Empty it, and UNRELEASED_TARGETS, when the release with them is published.
 UNRELEASED_PARTS = {
+    "board": ("Partly coming in 0.33", "<code>from board import encoder</code>, a knob on two pins, is on main and not in a release yet."),
+    "fixed-lists": ("Partly coming in 0.33", "A parameter of a fixed length that looks, and a fixed list given to a built-in that only reads it, are on main and not in a release yet."),
+    "library": ("Partly coming in 0.33", "<code>xs.copy()</code>, <code>xs.cut(start, end)</code> and <code>extend</code> on an item of a list are on main and not in a release yet."),
+    "testing": ("Partly coming in 0.33", "<code>assert x is not none</code> holding for the lines after it is on main and not in a release yet."),
+    "pool-size": ("Partly coming in 0.33", "The messages of a full pool and a full text room that name <code>--pool</code> and <code>--text-room</code> are on main and not in a release yet."),
 }
 # Examples that need what no release has yet, and what to say under each.
-UNRELEASED_EXAMPLES = {}
+UNRELEASED_EXAMPLES = {name: "This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.33."
+                       for name in ["knob", "net", "modbus_tcp", "dhcp", "http_get"]}
 # Targets of `zeno build --target` that are on main and in no release yet.
 UNRELEASED_TARGETS = set()
 
@@ -344,13 +350,13 @@ DOC_GROUPS = [
     ("Memory", "A collector, owners, and a fixed pool.",
      ["memory", "ownership", "no-collector", "pool", "text", "temporaries", "one-owner", "enums-and-none", "functions-and-errors", "memory-modes"]),
     ("Firmware and hardware", "Errors as values, pins, inputs, a serial port and an ADC, sized numbers, bytes and units, tasks that take turns, a bench to test on, storage, I2C and SPI buses, tables in flash, and the programs they came from.",
-     ["firmware", "board", "board-uno-q", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks", "bench", "storage", "i2c", "spi", "tables", "modbus", "logger", "fat", "meter", "update", "guard"]),
+     ["firmware", "board", "board-uno-q", "inputs", "serial", "analog", "sized-ints", "f32", "u64", "fixed-lists", "bytes", "packed", "enum-numbers", "units-made", "tasks", "bench", "storage", "i2c", "spi", "tables", "modbus", "logger", "fat", "meter", "update", "guard", "panel", "knob", "net", "modbus-tcp", "dhcp", "http-get"]),
     ("The type system", "Generics, interfaces and what a module keeps to itself.",
      ["generics", "interfaces", "private"]),
     ("Memory by hand", "Pointers and registers, inside unsafe blocks.",
      ["unsafe"]),
     ("The standard library", "Text, lists, files and input, other programs, maths, random numbers, dictionaries and JSON.",
-     ["library", "reading-and-writing", "running-programs", "ending-a-program", "math", "library-in-zeno", "dict", "json"]),
+     ["library", "reading-and-writing", "running-programs", "ending-a-program", "math", "int-base", "library-in-zeno", "dict", "json"]),
     ("Programs in many files", "Modules, imports, packages of Zeno code, and the registry that finds one by its name.",
      ["modules", "using-packages", "registry"]),
     ("The web", "A program in a web page, built to WebAssembly.",
@@ -831,6 +837,10 @@ DONE = [
     ("A watchdog (0.29)", "<code>watchdog(400 ms)</code> and <code>feed()</code>: the board starts again when the work hangs, and the bench counts the bites.", "guard"),
     ("A front panel (0.29)", "The LM3S6965 board counts a pin's edges, so a press is kept while the program draws; a board says which part it lacks when a build stops; and <code>examples/panel</code> changes three settings with five buttons.", "panel"),
     ("A heap and a search in order (0.29)", "<code>import order</code>: <code>order.heap()</code> gives back its smallest item first, and <code>order.place</code> and <code>order.has</code> search a list in order, in every build, on a board and in every target.", "order"),
+    ("A knob (0.33, not released yet)", "<code>from board import encoder</code>: the board follows a rotary encoder's two pins, and <code>knob.steps()</code> gives the steps since the last look, counted the right way.", "knob"),
+    ("A board on a network (0.33, not released yet)", "<code>examples/net</code> answers ARP, ping and UDP on the LM3S6965 board, each frame a packed class; <code>xs.copy()</code>, <code>int(text, base = 16)</code>, and a fixed list given where a built-in only reads it.", "net"),
+    ("Modbus over TCP (0.33, not released yet)", "<code>xs.cut(start, end)</code> takes items out where the list is, <code>extend</code> adds to an item of a list, and <code>examples/modbus_tcp</code> answers a computer's own TCP.", "modbus-tcp"),
+    ("An address by DHCP, and a call out (0.33, not released yet)", "<code>examples/dhcp</code> asks the network for its address, and <code>examples/http_get</code> calls a server with an HTTP GET and reads the answer from its bytes.", "dhcp"),
 ]
 NEXT = [
     ("In progress", "On a real board", "<code>boards/arduino-uno-q</code>, the STM32U585 of an Arduino UNO Q, is written and checked against the chip's own header and on a stand-in for it; the first trial on the board itself is next."),

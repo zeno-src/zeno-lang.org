@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dhcp/ · Zeno</title>
+<meta name="description" content="A board that asks for its address, then answers ARP, ping and UDP. A Zeno example, with its output.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="dhcp/ · Zeno">
+<meta property="og:description" content="A board that asks for its address, then answers ARP, ping and UDP. A Zeno example, with its output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/examples/dhcp/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dhcp/ · Zeno">
+<meta name="twitter:description" content="A board that asks for its address, then answers ARP, ping and UDP. A Zeno example, with its output.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/examples/dhcp/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/" aria-current="page">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="narrow">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
+  <h1 class="example-title">A board that asks for its address, then answers ARP, ping and UDP</h1>
+  <p class="lede small">The 4 files of <code>examples/dhcp/</code>, and what <code>zeno run examples/dhcp/main.zeno</code> prints.</p>
+  <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">dhcp/main.zeno</span></figcaption><pre><code class="zeno"># A board that asks for its address, then answers ARP, ping and UDP
+# echo at it.
+import net.mac
+import net
+import dhcp
+import time
+
+let my_mac: list[u8, 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x01]
+
+net.mac.open(my_mac)
+print("ready")
+var looked = time.now()
+var told = false
+while true {
+    let frame = net.mac.receive()
+    if frame is not none {
+        var back = dhcp.arrive(frame, my_mac, time.now())
+        if back is none and dhcp.lease.state == dhcp.State.bound {
+            back = net.answer(frame, my_mac, dhcp.lease.ip)
+        }
+        if back is not none {
+            net.mac.send(back)
+        }
+    }
+    if time.now() - looked &gt;= 100 ms {
+        looked = looked + 100 ms
+        let again = dhcp.tick(my_mac, time.now())
+        if again is not none {
+            net.mac.send(again)
+        }
+    }
+    if dhcp.lease.state == dhcp.State.bound and not told {
+        told = true
+        print(f"I am {dhcp.lease.ip[0]}.{dhcp.lease.ip[1]}.{dhcp.lease.ip[2]}.{dhcp.lease.ip[3]} for {dhcp.lease.lasts}, by {dhcp.lease.server[0]}.{dhcp.lease.server[1]}.{dhcp.lease.server[2]}.{dhcp.lease.server[3]}")
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">dhcp/dhcp.zeno</span></figcaption><pre><code class="zeno"># A DHCP client: the board asks the network who it is. It sends a
+# DISCOVER, takes the first OFFER, asks for that address with a REQUEST,
+# and has it when the ACK comes; at half the time it was given, it asks
+# again. A message nobody answers is sent again after 2 s, 4 s, then
+# every 8 s; a REQUEST four times unanswered, a refusal, or a lease
+# that ran out start it over with a new DISCOVER.
+import net
+
+packed class Bootp high first {
+    operation: u8
+    hardware: u8
+    hardware_size: u8
+    hops: u8
+    id: u32
+    seconds: u16
+    flags: u16
+    client: list[u8, 4]
+    yours: list[u8, 4]
+    next: list[u8, 4]
+    relay: list[u8, 4]
+    client_mac: list[u8, 16]
+    name: list[u8, 64]
+    file: list[u8, 128]
+    magic: u32
+}
+
+enum State {
+    asking
+    offered
+    bound
+    renewing
+}
+
+class Lease {
+    state: State
+    id: u32
+    ip: list[u8, 4]
+    server: list[u8, 4]
+    router: list[u8, 4]
+    mask: list[u8, 4]
+    lasts: s
+    since: ms
+    sent: ms
+    tries: int
+}
+
+let magic: u32 = 0x63825363
+let client_port: u16 = 68
+let server_port: u16 = 67
+let everyone: list[u8, 6] = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+
+let lease = Lease(state=State.asking, id=0x5A454E4F, ip=[0, 0, 0, 0], server=[0, 0, 0, 0], router=[0, 0, 0, 0], mask=[0, 0, 0, 0], lasts=0 s, since=0 ms, sent=0 ms, tries=0)
+
+# A message of `kind` (1 DISCOVER, 3 REQUEST) in a broadcast frame.
+function message(my_mac: list[u8, 6], kind: int) -&gt; list[u8] {
+    var mac16: list[u8, 16] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    for i in range(6) {
+        mac16[i] = my_mac[i]
+    }
+    let renewing = lease.state == State.renewing
+    var client: list[u8, 4] = [0, 0, 0, 0]
+    if renewing {
+        client = lease.ip.copy()
+    }
+    var inside = Bootp(operation=1, hardware=1, hardware_size=6, hops=0, id=lease.id, seconds=0, flags=0x8000, client=client, yours=[0, 0, 0, 0], next=[0, 0, 0, 0], relay=[0, 0, 0, 0], client_mac=mac16, name=[0] * 64, file=[0] * 128, magic=magic).bytes()
+    inside.extend([53, 1, u8(kind)])
+    if kind == 3 and not renewing {
+        inside.extend([50, 4])
+        inside.extend(lease.ip)
+        inside.extend([54, 4])
+        inside.extend(lease.server)
+    }
+    inside.extend([55, 2, 1, 3, 255])
+    var udp = net.Udp(source=client_port, target=server_port, length=u16(net.Udp.size + len(inside)), checksum=0).bytes()
+    udp.extend(inside)
+    var source: list[u8, 4] = [0, 0, 0, 0]
+    if renewing {
+        source = lease.ip.copy()
+    }
+    return net.packet(everyone, my_mac, source, [255, 255, 255, 255], net.udp_protocol, udp)
+}
+
+# Starts over from nothing: a new question, with a new number.
+function start_over(my_mac: list[u8, 6], now: ms) -&gt; list[u8] {
+    lease.state = State.asking
+    lease.id = u32((int(lease.id) + 1) &amp; 0xFFFF_FFFF)
+    lease.ip.put(0, [0, 0, 0, 0])
+    lease.tries = 0
+    return ask(my_mac, now)
+}
+
+# The first thing to send, and the thing to send again.
+function ask(my_mac: list[u8, 6], now: ms) -&gt; list[u8] {
+    lease.sent = now
+    lease.tries += 1
+    if lease.state == State.asking {
+        return message(my_mac, 1)
+    }
+    return message(my_mac, 3)
+}
+
+# A frame that came: the frame to send back, or none. After an ACK the
+# lease is bound and `lease.ip` is the board's address.
+function arrive(frame: list[u8], my_mac: list[u8, 6], now: ms) -&gt; list[u8] or none {
+    let start = net.Ethernet.size + net.Ip.size
+    let ethernet = net.Ethernet.from_bytes(frame, at=0)
+    let ip = net.Ip.from_bytes(frame, at=net.Ethernet.size)
+    let udp = net.Udp.from_bytes(frame, at=start)
+    let bootp = Bootp.from_bytes(frame, at=start + net.Udp.size)
+    if ethernet is none or ip is none or udp is none or bootp is none {
+        return none
+    }
+    if ethernet.kind != net.ip_kind or ip.protocol != net.udp_protocol or ip.header_words != 5 or udp.target != client_port {
+        return none
+    }
+    # the message ends where the UDP length says, and no further
+    let end = start + int(udp.length)
+    if end &gt; len(frame) or end &lt; start + net.Udp.size + Bootp.size {
+        return none
+    }
+    if bootp.operation != 2 or bootp.id != lease.id or bootp.magic != magic or bootp.client_mac.slice(0, 6) != my_mac {
+        return none
+    }
+    # the options: a kind, a length, and that many bytes
+    var kind = 0
+    var at = start + net.Udp.size + Bootp.size
+    var server: list[u8, 4] = [0, 0, 0, 0]
+    var router: list[u8, 4] = [0, 0, 0, 0]
+    var mask: list[u8, 4] = [0, 0, 0, 0]
+    var lasts = 0
+    while at &lt; end and frame[at] != 255 {
+        if frame[at] == 0 {
+            at += 1
+            continue
+        }
+        if at + 1 &gt;= end or at + 2 + int(frame[at + 1]) &gt; end {
+            return none
+        }
+        let option = int(frame[at])
+        let size = int(frame[at + 1])
+        let value = frame.slice(at + 2, at + 2 + size)
+        if option == 53 and size == 1 {
+            kind = int(value[0])
+        }
+        if option == 54 and size == 4 {
+            server.put(0, value)
+        }
+        if option == 3 and size &gt;= 4 {
+            router.put(0, value.slice(0, 4))
+        }
+        if option == 1 and size == 4 {
+            mask.put(0, value)
+        }
+        if option == 51 and size == 4 {
+            lasts = int(value[0]) &lt;&lt; 24 | int(value[1]) &lt;&lt; 16 | int(value[2]) &lt;&lt; 8 | int(value[3])
+        }
+        at += 2 + size
+    }
+    if kind == 2 and lease.state == State.asking {
+        lease.ip.put(0, bootp.yours)
+        lease.server.put(0, server)
+        lease.state = State.offered
+        lease.tries = 0
+        return ask(my_mac, now)
+    }
+    if kind == 5 and (lease.state == State.offered or lease.state == State.renewing) {
+        lease.ip.put(0, bootp.yours)
+        lease.router.put(0, router)
+        lease.mask.put(0, mask)
+        lease.lasts = lasts * 1 s
+        lease.since = now
+        lease.state = State.bound
+        lease.tries = 0
+        return none
+    }
+    if kind == 6 {
+        # refused: start again
+        return start_over(my_mac, now)
+    }
+    return none
+}
+
+# Called now and then: what to send, or none. An unanswered message is
+# sent again after 2 s, 4 s, and then every 8 s; a bound lease is
+# renewed at half its time; one that ran out is given up.
+function tick(my_mac: list[u8, 6], now: ms) -&gt; list[u8] or none {
+    if lease.state == State.bound {
+        if now - lease.since &gt;= lease.lasts / 2 {
+            lease.state = State.renewing
+            lease.tries = 0
+            return ask(my_mac, now)
+        }
+        return none
+    }
+    if lease.state == State.renewing and now - lease.since &gt;= lease.lasts {
+        return start_over(my_mac, now)
+    }
+    var wait = 2000 ms
+    for i in range(min(lease.tries - 1, 2)) {
+        wait = wait * 2
+    }
+    if lease.tries == 0 {
+        return start_over(my_mac, now)
+    }
+    if now - lease.sent &gt;= wait {
+        if lease.state == State.offered and lease.tries &gt;= 4 {
+            return start_over(my_mac, now)
+        }
+        return ask(my_mac, now)
+    }
+    return none
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">dhcp/tests.zeno</span></figcaption><pre><code class="zeno">import net
+import dhcp
+
+let my_mac: list[u8, 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x01]
+let server_mac: list[u8, 6] = [0x52, 0x55, 0x0A, 0x00, 0x02, 0x02]
+
+# What a server sends: `kind` 2 OFFER, 5 ACK, 6 NAK.
+function reply(kind: int, id: u32, yours: list[u8, 4], lasts: int) -&gt; list[u8] {
+    var mac16: list[u8, 16] = [0] * 16
+    mac16.put(0, my_mac)
+    var inside = dhcp.Bootp(operation=2, hardware=1, hardware_size=6, hops=0, id=id, seconds=0, flags=0x8000, client=[0, 0, 0, 0], yours=yours.copy(), next=[10, 0, 2, 2], relay=[0, 0, 0, 0], client_mac=mac16, name=[0] * 64, file=[0] * 128, magic=dhcp.magic).bytes()
+    inside.extend([53, 1, u8(kind), 0, 0, 54, 4, 10, 0, 2, 2, 1, 4, 255, 255, 255, 0, 3, 4, 10, 0, 2, 2])
+    inside.extend([51, 4, u8(lasts &gt;&gt; 24), u8(lasts &gt;&gt; 16 &amp; 0xFF), u8(lasts &gt;&gt; 8 &amp; 0xFF), u8(lasts &amp; 0xFF), 255])
+    var udp = net.Udp(source=67, target=68, length=u16(net.Udp.size + len(inside)), checksum=0).bytes()
+    udp.extend(inside)
+    return net.packet([0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF], server_mac, [10, 0, 2, 2], [255, 255, 255, 255], net.udp_protocol, udp)
+}
+
+# The options of a message the board sent.
+function options(frame: list[u8]) -&gt; list[u8] {
+    return frame.slice(net.Ethernet.size + net.Ip.size + net.Udp.size + dhcp.Bootp.size)
+}
+
+# The options of what the board sent, if it sent something.
+function sent(frame: list[u8] or none) -&gt; list[u8] {
+    if frame is none {
+        return []
+    }
+    return options(frame)
+}
+
+test "from nothing to an address, and again at half its time" {
+    let first = dhcp.tick(my_mac, 0 ms)
+    assert first is not none
+    assert len(first) == 14 + 20 + 8 + 240 + 8
+    assert options(first) == [53, 1, 1, 55, 2, 1, 3, 255]
+    assert first.slice(0, 6) == [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+    assert net.checksum(first, 14, 20) == 0
+    let id = dhcp.lease.id
+    # nothing comes: again after 2 s, 4 s, then every 8 s, the same question
+    assert dhcp.tick(my_mac, 1900 ms) is none
+    assert dhcp.tick(my_mac, 2000 ms) is not none
+    assert dhcp.tick(my_mac, 5900 ms) is none
+    assert dhcp.tick(my_mac, 6000 ms) is not none
+    assert dhcp.tick(my_mac, 13900 ms) is none
+    assert dhcp.tick(my_mac, 14000 ms) is not none
+    assert dhcp.tick(my_mac, 21900 ms) is none
+    assert dhcp.tick(my_mac, 22000 ms) is not none
+    assert dhcp.lease.id == id
+    # an answer to somebody else's question
+    assert dhcp.arrive(reply(2, 7, [10, 0, 2, 99], 600), my_mac, 6100 ms) is none
+    assert dhcp.lease.state == dhcp.State.asking
+    # the offer: the board asks for what it was offered
+    let asked = dhcp.arrive(reply(2, dhcp.lease.id, [10, 0, 2, 15], 600), my_mac, 6200 ms)
+    assert asked is not none
+    assert options(asked) == [53, 1, 3, 50, 4, 10, 0, 2, 15, 54, 4, 10, 0, 2, 2, 55, 2, 1, 3, 255]
+    assert dhcp.lease.state == dhcp.State.offered
+    # the ACK: it has the address
+    assert dhcp.arrive(reply(5, dhcp.lease.id, [10, 0, 2, 15], 600), my_mac, 6300 ms) is none
+    assert dhcp.lease.state == dhcp.State.bound
+    assert dhcp.lease.ip == [10, 0, 2, 15] and dhcp.lease.router == [10, 0, 2, 2] and dhcp.lease.mask == [255, 255, 255, 0]
+    assert dhcp.lease.lasts == 600 s
+    # quiet until half the time has gone
+    assert dhcp.tick(my_mac, 6300 ms + 299 s) is none
+    let again = dhcp.tick(my_mac, 6300 ms + 300 s)
+    assert again is not none
+    assert options(again) == [53, 1, 3, 55, 2, 1, 3, 255]
+    assert again.slice(26, 30) == [10, 0, 2, 15]
+    assert dhcp.arrive(reply(5, dhcp.lease.id, [10, 0, 2, 15], 1200), my_mac, 6400 ms + 300 s) is none
+    assert dhcp.lease.state == dhcp.State.bound and dhcp.lease.lasts == 1200 s
+    # at half the new time nobody answers, until the time runs out
+    assert dhcp.tick(my_mac, 6400 ms + 900 s) is not none
+    assert dhcp.lease.state == dhcp.State.renewing
+    let over = dhcp.tick(my_mac, 6400 ms + 1500 s)
+    assert over is not none
+    assert options(over) == [53, 1, 1, 55, 2, 1, 3, 255]
+    assert dhcp.lease.ip == [0, 0, 0, 0] and dhcp.lease.state == dhcp.State.asking
+}
+
+test "a refusal starts again, and a cut message is left" {
+    dhcp.lease.state = dhcp.State.offered
+    let back = dhcp.arrive(reply(6, dhcp.lease.id, [0, 0, 0, 0], 0), my_mac, 10 ms)
+    assert back is not none
+    assert options(back) == [53, 1, 1, 55, 2, 1, 3, 255]
+    let whole = reply(2, dhcp.lease.id, [10, 0, 2, 15], 600)
+    assert dhcp.arrive(whole.slice(0, len(whole) - 4), my_mac, 20 ms) is none
+    assert dhcp.arrive(whole.slice(0, 200), my_mac, 20 ms) is none
+    assert dhcp.lease.state == dhcp.State.asking
+}
+
+test "a request four times unanswered asks from the start, with a new number" {
+    dhcp.lease.state = dhcp.State.asking
+    dhcp.lease.tries = 0
+    assert dhcp.tick(my_mac, 0 ms) is not none
+    let id = dhcp.lease.id
+    let asked = dhcp.arrive(reply(2, id, [10, 0, 2, 15], 600), my_mac, 100 ms)
+    assert asked is not none and dhcp.lease.state == dhcp.State.offered
+    # the REQUEST again after 2 s, 4 s and 8 s: four in all
+    assert sent(dhcp.tick(my_mac, 2100 ms)) == options(asked)
+    assert sent(dhcp.tick(my_mac, 6100 ms)) == options(asked)
+    assert sent(dhcp.tick(my_mac, 14100 ms)) == options(asked)
+    assert dhcp.tick(my_mac, 22000 ms) is none
+    let over = dhcp.tick(my_mac, 22100 ms)
+    assert over is not none
+    assert options(over) == [53, 1, 1, 55, 2, 1, 3, 255]
+    assert dhcp.lease.state == dhcp.State.asking and dhcp.lease.id != id
+    assert dhcp.lease.ip == [0, 0, 0, 0]
+    # the late answer to the old question is not taken
+    assert dhcp.arrive(reply(5, id, [10, 0, 2, 15], 600), my_mac, 22200 ms) is none
+    assert dhcp.lease.state == dhcp.State.asking
+}
+
+test "a message is read only as far as its UDP length says" {
+    dhcp.lease.state = dhcp.State.asking
+    var offer = reply(2, dhcp.lease.id, [10, 0, 2, 15], 600)
+    # the UDP length cut so that the options end before the kind is said
+    let udp_at = net.Ethernet.size + net.Ip.size
+    let cut = net.Udp.size + dhcp.Bootp.size + 2
+    offer[udp_at + 4] = u8(cut &gt;&gt; 8)
+    offer[udp_at + 5] = u8(cut &amp; 0xFF)
+    assert dhcp.arrive(offer, my_mac, 10 ms) is none
+    assert dhcp.lease.state == dhcp.State.asking
+    # a UDP length longer than the frame
+    offer[udp_at + 4] = 0x0F
+    assert dhcp.arrive(offer, my_mac, 10 ms) is none
+    assert dhcp.lease.state == dhcp.State.asking
+}</code></pre><div class="out-label">zeno run examples/dhcp/main.zeno</div><pre class="out"><code>register 0x400fe108 = 0x50000000
+register 0x40048014 = 0x00000002
+register 0x40048018 = 0x00000100
+register 0x4004800c = 0x00000017
+register 0x40048008 = 0x00000019
+ready
+register 0x40048010 = 0xffff0114
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x14010045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xda391140
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x43004400
+register 0x40048010 = 0x00000001
+register 0x40048010 = 0x00060101
+register 0x40048010 = 0x504e455a
+register 0x40048010 = 0x00800000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00000100
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x63538263
+register 0x40048010 = 0x37010135
+register 0x40048010 = 0xff030102
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0114
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x14010045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xda391140
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x43004400
+register 0x40048010 = 0x00000001
+register 0x40048010 = 0x00060101
+register 0x40048010 = 0x504e455a
+register 0x40048010 = 0x00800000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00000100
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x63538263
+register 0x40048010 = 0x37010135
+register 0x40048010 = 0xff030102
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0114
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x14010045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xda391140
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x43004400
+register 0x40048010 = 0x00000001
+register 0x40048010 = 0x00060101
+register 0x40048010 = 0x504e455a
+register 0x40048010 = 0x00800000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00000100
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x63538263
+register 0x40048010 = 0x37010135
+register 0x40048010 = 0xff030102
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0114
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x14010045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xda391140
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x43004400
+register 0x40048010 = 0x00000001
+register 0x40048010 = 0x00060101
+register 0x40048010 = 0x504e455a
+register 0x40048010 = 0x00800000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00000100
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x63538263
+register 0x40048010 = 0x37010135
+register 0x40048010 = 0xff030102
+register 0x40048038 = 0x00000001
+register 0x40048010 = 0xffff0114
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00080100
+register 0x40048010 = 0x14010045
+register 0x40048010 = 0x00400000
+register 0x40048010 = 0xda391140
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0xffffffff
+register 0x40048010 = 0x43004400
+register 0x40048010 = 0x00000001
+register 0x40048010 = 0x00060101
+register 0x40048010 = 0x504e455a
+register 0x40048010 = 0x00800000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000002
+register 0x40048010 = 0x00000100
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x00000000
+register 0x40048010 = 0x63538263
+register 0x40048010 = 0x37010135
+register 0x40048010 = 0xff030102
+register 0x40048038 = 0x00000001</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">dhcp/zeno.package</span></figcaption><pre><code># A board that asks the network for its address (a DHCP client), on the
+# board of examples/net.
+package dhcp
+
+needs net in "../net"</code></pre></figure></div>
+  <p class="note-small">This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.33.</p>
+  <p class="source">See it on GitHub: <a href="https://github.com/zeno-src/zeno-lang/tree/main/examples/dhcp">examples/dhcp/</a>.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/examples/console/"><span>Previous</span>console.zeno</a><a class="next" href="/examples/dimmer/"><span>Next</span>dimmer.zeno</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>

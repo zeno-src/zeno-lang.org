@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>modbus_tcp/ · Zeno</title>
+<meta name="description" content="A meter on a network: Modbus over TCP on port 502 at 10.0.2.15, with. A Zeno example, with its output.">
+<meta property="og:site_name" content="Zeno">
+<meta property="og:title" content="modbus_tcp/ · Zeno">
+<meta property="og:description" content="A meter on a network: Modbus over TCP on port 502 at 10.0.2.15, with. A Zeno example, with its output.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeno-lang.org/examples/modbus_tcp/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:secure_url" content="https://zeno-lang.org/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="modbus_tcp/ · Zeno">
+<meta name="twitter:description" content="A meter on a network: Modbus over TCP on port 502 at 10.0.2.15, with. A Zeno example, with its output.">
+<meta name="twitter:image" content="https://zeno-lang.org/og/home.png">
+<meta name="twitter:image:alt" content="Zeno, a programming language: code that reads like what it means.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://zeno-lang.org/examples/modbus_tcp/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Zeno, home"><svg class="mark" viewBox="-8 -8 291 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="3"><polyline points="0,7.5 50,7.5 0,58.5 50,58.5"/><path d="M69.5 33 H120.5 A25.5 25.5 0 1 0 115.09 48.7"/><path d="M148.5 66 V0 M148.5 66 V27.5 A20 20 0 0 1 188.5 27.5 V66"/><path d="M242 7.5 A25.5 25.5 0 1 1 219.48 21.03"/></g><circle class="dot" cx="229.25" cy="10.92" r="7.5"/></svg></a>
+  <nav aria-label="Main"><a href="/learn/">Learn</a><a href="/examples/" aria-current="page">Examples</a><a href="/playground/">Playground</a><a href="/packages/">Packages</a><a href="/docs/">Docs</a><div class="nav-more" id="nav-more"><button type="button" aria-expanded="false" aria-controls="nav-more-list">More<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg></button><div class="nav-more-list" id="nav-more-list"><a href="/book/">Book</a><a href="/benchmarks/">Benchmarks</a><a href="/decisions/">Decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a><a href="/about/">About</a></div></div></nav>
+  <div class="nav-end">
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="button small ghost nav-gh" href="https://github.com/zeno-src/zeno-lang"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a class="button small" href="/download/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>Download</a>
+  </div>
+</header>
+<main id="content">
+<div class="narrow">
+  <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><a href="/examples/">Examples</a></p>
+  <h1 class="example-title">A meter on a network: Modbus over TCP on port 502 at 10.0.2.15, with</h1>
+  <p class="lede small">The 5 files of <code>examples/modbus_tcp/</code>, and what <code>zeno run examples/modbus_tcp/main.zeno</code> prints.</p>
+  <div class="example-files"><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">modbus_tcp/main.zeno</span></figcaption><pre><code class="zeno"># A meter on a network: Modbus over TCP on port 502 at 10.0.2.15, with
+# ARP and ping, on the board of examples/net.
+#
+#     zeno build --board boards/lm3s6965evb examples/modbus_tcp/main.zeno
+#     python3 tools/board.py --only examples/modbus_tcp     (on QEMU, called by TCP)
+#     zeno test examples/modbus_tcp                         (segments by hand)
+import net.mac
+import net
+import tcp
+import modbus
+import time
+
+let my_mac: list[u8, 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x01]
+let my_ip: list[u8, 4] = [10, 0, 2, 15]
+
+net.mac.open(my_mac)
+print("ready")
+var ticked = time.now()
+var looked = time.now()
+while true {
+    let frame = net.mac.receive()
+    if frame is not none {
+        var back = net.answer(frame, my_mac, my_ip)
+        if back is none {
+            back = tcp.arrive(frame, my_mac, my_ip, 502)
+        }
+        if back is not none {
+            net.mac.send(back)
+        }
+    }
+    if time.now() - looked &gt;= 200 ms {
+        looked = looked + 200 ms
+        for again in tcp.tick(my_mac, my_ip, 502) {
+            net.mac.send(again)
+        }
+    }
+    if time.now() - ticked &gt;= 1000 ms {
+        ticked = ticked + 1000 ms
+        modbus.registers[0] = u16((int(modbus.registers[0]) + 1) &amp; 0xFFFF)
+    }
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">modbus_tcp/modbus.zeno</span></figcaption><pre><code class="zeno"># Modbus over TCP, the part a meter needs: its holding registers read
+# (function 3) and one written (function 6). A request is seven bytes
+# of header (MBAP) and then what Modbus sends on a serial line, without
+# the address and the check.
+
+packed class Mbap high first {
+    transaction: u16
+    protocol: u16
+    length: u16
+    unit: u8
+}
+
+let registers: list[u16] = [0] * 16
+
+# How many bytes the request at the front of `bytes` has, or none when
+# it is not all there yet.
+function whole(bytes: list[u8]) -&gt; int or none {
+    let head = Mbap.from_bytes(bytes, at=0)
+    if head is none {
+        return none
+    }
+    if wrong(bytes) {
+        return none
+    }
+    let size = 6 + int(head.length)
+    if len(bytes) &lt; size {
+        return none
+    }
+    return size
+}
+
+# Whether the request at the front of `bytes` says a length no request
+# has: the unit and the function at least, and at most the 253 bytes of
+# a Modbus message and the unit. Nothing after it can be read.
+function wrong(bytes: list[u8]) -&gt; bool {
+    let head = Mbap.from_bytes(bytes, at=0)
+    if head is none {
+        return false
+    }
+    return int(head.length) &lt; 2 or int(head.length) &gt; 254
+}
+
+function refusal(head: Mbap, function_code: int, why: int) -&gt; list[u8] {
+    var out = Mbap(transaction=head.transaction, protocol=0, length=3, unit=head.unit).bytes()
+    out.extend([u8(function_code | 0x80), u8(why)])
+    return out
+}
+
+# The answer to one whole request.
+function answer(request: list[u8]) -&gt; list[u8] {
+    let head = Mbap.from_bytes(request, at=0)
+    if head is none {
+        return []
+    }
+    if len(request) &lt; 12 {
+        return refusal(head, int(request[7]), 3)
+    }
+    let function_code = int(request[7])
+    let first = int(request[8]) &lt;&lt; 8 | int(request[9])
+    let second = int(request[10]) &lt;&lt; 8 | int(request[11])
+    if function_code == 3 {
+        if second &lt; 1 or second &gt; 125 {
+            return refusal(head, function_code, 3)
+        }
+        if first + second &gt; len(registers) {
+            return refusal(head, function_code, 2)
+        }
+        var out = Mbap(transaction=head.transaction, protocol=0, length=u16(3 + 2 * second), unit=head.unit).bytes()
+        out.extend([3, u8(2 * second)])
+        for at in range(first, first + second) {
+            out.append(u8(int(registers[at]) &gt;&gt; 8))
+            out.append(u8(int(registers[at]) &amp; 0xFF))
+        }
+        return out
+    }
+    if function_code == 6 {
+        if first &gt;= len(registers) {
+            return refusal(head, function_code, 2)
+        }
+        registers[first] = u16(second)
+        return request.slice(0, 12)
+    }
+    return refusal(head, function_code, 1)
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">modbus_tcp/tcp.zeno</span></figcaption><pre><code class="zeno"># A TCP that waits to be called: the least a board needs to serve a
+# few callers on one port. It answers a caller's opening, takes what
+# comes in order, sends the answers with its acknowledgement, and
+# closes when the caller does. An answer is kept until the caller says
+# it has it, and sent again when the caller repeats itself or says
+# nothing for a second.
+import net
+import modbus
+
+enum State {
+    free
+    opening
+    open
+}
+
+class Caller {
+    state: State
+    mac: list[u8, 6]
+    ip: list[u8, 4]
+    port: u16
+    sent: int           # the number of the next byte this side sends
+    wanted: int         # the number of the next byte it wants
+    waiting: list[u8]   # what came and is not a whole request yet
+    last: list[u8]      # the answer sent and not yet acknowledged
+    quiet: int          # ticks since it was sent
+    tries: int
+}
+
+let callers = [Caller(state=State.free, mac=[0] * 6, ip=[0] * 4, port=0, sent=0, wanted=0, waiting=[], last=[], quiet=0, tries=0),
+    Caller(state=State.free, mac=[0] * 6, ip=[0] * 4, port=0, sent=0, wanted=0, waiting=[], last=[], quiet=0, tries=0)]
+var opened = 0
+
+function wrapped(number: int) -&gt; int {
+    return number &amp; 0xFFFF_FFFF
+}
+
+# A segment from this side in a frame.
+function segment(my_mac: list[u8, 6], my_ip: list[u8, 4], my_port: u16, to_mac: list[u8, 6], to_ip: list[u8, 4], to_port: u16,
+    sequence: int, acknowledged: int, syn: bool, fin: bool, reset: bool, data: list[u8]) -&gt; list[u8] {
+        var inside = net.Tcp(source=my_port, target=to_port, sequence=u32(sequence), acknowledged=u32(acknowledged), header_words=5, spare=0,
+            less=false, echo=false, urgent_set=false, ack=true, push=len(data) &gt; 0, reset=reset, syn=syn, fin=fin,
+            window=1024, checksum=0, urgent=0).bytes()
+        inside.extend(data)
+        let sum = net.tcp_check(my_ip, to_ip, inside, 0, len(inside))
+        inside[16] = u8(int(sum) &gt;&gt; 8)
+        inside[17] = u8(int(sum) &amp; 0xFF)
+        return net.packet(to_mac, my_mac, my_ip, to_ip, net.tcp_protocol, inside)
+    }
+
+# Which caller this is, or none.
+function known(ip: list[u8, 4], port: u16) -&gt; int or none {
+    for at in range(0, len(callers)) {
+        if callers[at].state != State.free and callers[at].port == port and callers[at].ip == ip {
+            return at
+        }
+    }
+    return none
+}
+
+function spare_place() -&gt; int or none {
+    for at in range(0, len(callers)) {
+        if callers[at].state == State.free {
+            return at
+        }
+    }
+    return none
+}
+
+# The frame to send back for a frame that came, or none: for a TCP
+# segment to `my_port`.
+function arrive(frame: list[u8], my_mac: list[u8, 6], my_ip: list[u8, 4], my_port: u16) -&gt; list[u8] or none {
+    let ethernet = net.Ethernet.from_bytes(frame, at=0)
+    let ip = net.Ip.from_bytes(frame, at=net.Ethernet.size)
+    if ethernet is none or ip is none {
+        return none
+    }
+    let start = net.Ethernet.size + net.Ip.size
+    let end = net.Ethernet.size + int(ip.length)
+    if ethernet.kind != net.ip_kind or ip.version != 4 or ip.header_words != 5 or int(ip.protocol) != net.tcp_protocol or ip.target != my_ip or end &gt; len(frame) {
+        return none
+    }
+    let tcp = net.Tcp.from_bytes(frame, at=start)
+    if tcp is none {
+        return none
+    }
+    let data_at = start + 4 * int(tcp.header_words)
+    if tcp.target != my_port or data_at &gt; end or net.tcp_check(ip.source, ip.target, frame, start, end - start) != 0 {
+        return none
+    }
+    let count = end - data_at
+    let theirs = int(tcp.sequence)
+    let who = known(ip.source, tcp.source)
+    if who is none {
+        if tcp.reset {
+            return none
+        }
+        let place = spare_place()
+        if not tcp.syn or tcp.ack or place is none {
+            # Nobody this side knows, or no room: told so.
+            var said = int(tcp.acknowledged)
+            if not tcp.ack {
+                said = 0
+            }
+            var taken = count
+            if tcp.syn or tcp.fin {
+                taken += 1
+            }
+            return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, said, wrapped(theirs + taken), false, false, true, [])
+        }
+        opened += 1
+        callers[place].state = State.opening
+        # With no collector a function may not give a field of a top-of-file
+        # object a new list, so the bytes are put over the old ones.
+        callers[place].mac.put(0, ethernet.source)
+        callers[place].ip.put(0, ip.source)
+        callers[place].port = tcp.source
+        callers[place].sent = wrapped(64000 * opened + 1)
+        callers[place].wanted = wrapped(theirs + 1)
+        callers[place].waiting.clear()
+        callers[place].last.clear()
+        return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, wrapped(callers[place].sent - 1), callers[place].wanted, true, false, false, [])
+    }
+    if tcp.reset {
+        callers[who].state = State.free
+        return none
+    }
+    if tcp.syn {
+        # The opening again: the answer to it was lost.
+        return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, wrapped(callers[who].sent - 1), callers[who].wanted, true, false, false, [])
+    }
+    if tcp.ack and callers[who].state == State.opening {
+        callers[who].state = State.open
+    }
+    if tcp.ack and int(tcp.acknowledged) == callers[who].sent {
+        callers[who].last.clear()
+    }
+    if theirs != callers[who].wanted {
+        # Not the next byte. The caller repeats itself, so the answer to
+        # it was lost: sent again. Else said again which byte is wanted.
+        if count == 0 and not tcp.fin {
+            return none
+        }
+        return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, wrapped(callers[who].sent - len(callers[who].last)), callers[who].wanted, false, false, false, callers[who].last)
+    }
+    var back: list[u8] = []
+    if count &gt; 0 {
+        callers[who].wanted = wrapped(callers[who].wanted + count)
+        callers[who].waiting.extend(frame.slice(data_at, end))
+        var size = modbus.whole(callers[who].waiting)
+        while size is not none {
+            back.extend(modbus.answer(callers[who].waiting.cut(0, size)))
+            size = modbus.whole(callers[who].waiting)
+        }
+        if modbus.wrong(callers[who].waiting) {
+            # A length no request has: what waits cannot be read, and the
+            # caller is told so and forgotten.
+            callers[who].waiting.clear()
+            callers[who].last.clear()
+            callers[who].state = State.free
+            return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, callers[who].sent, callers[who].wanted, false, false, true, [])
+        }
+    }
+    if tcp.fin {
+        callers[who].wanted = wrapped(callers[who].wanted + 1)
+        callers[who].state = State.free
+        return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, callers[who].sent, callers[who].wanted, false, true, false, back)
+    }
+    if count == 0 {
+        return none
+    }
+    let first = callers[who].sent
+    callers[who].sent = wrapped(first + len(back))
+    callers[who].last.clear()
+    callers[who].last.extend(back)
+    callers[who].quiet = 0
+    callers[who].tries = 0
+    return segment(my_mac, my_ip, my_port, ethernet.source, ip.source, tcp.source, first, callers[who].wanted, false, false, false, back)
+}
+
+# Called five times a second: the answers nobody has acknowledged for a
+# second, to send again. After eight tries the caller is given up.
+function tick(my_mac: list[u8, 6], my_ip: list[u8, 4], my_port: u16) -&gt; list[list[u8]] {
+    var again: list[list[u8]] = []
+    for at in range(0, len(callers)) {
+        if callers[at].state == State.open and len(callers[at].last) &gt; 0 {
+            callers[at].quiet += 1
+            if callers[at].quiet &gt;= 5 {
+                callers[at].quiet = 0
+                callers[at].tries += 1
+                if callers[at].tries &gt; 8 {
+                    callers[at].state = State.free
+                    again.append(segment(my_mac, my_ip, my_port, callers[at].mac, callers[at].ip, callers[at].port, callers[at].sent, callers[at].wanted, false, false, true, []))
+                } else {
+                    again.append(segment(my_mac, my_ip, my_port, callers[at].mac, callers[at].ip, callers[at].port, wrapped(callers[at].sent - len(callers[at].last)), callers[at].wanted, false, false, false, callers[at].last))
+                }
+            }
+        }
+    }
+    return again
+}</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">modbus_tcp/tests.zeno</span></figcaption><pre><code class="zeno">import tcp
+import net
+import modbus
+
+let my_mac: list[u8, 6] = [0x02, 0x00, 0x00, 0x00, 0x00, 0x01]
+let my_ip: list[u8, 4] = [10, 0, 2, 15]
+
+function hex(bytes: list[u8] or none) -&gt; str {
+    if bytes is none {
+        return "none"
+    }
+    var text = ""
+    for byte in bytes {
+        text += f"{byte:02x}"
+    }
+    return text
+}
+
+function frame(text: str) -&gt; list[u8] raises ValueError {
+    var bytes: list[u8] = []
+    for at in range(0, len(text) // 2) {
+        bytes.append(u8(int(text.slice(2 * at, 2 * at + 2), base=16)))
+    }
+    return bytes
+}
+
+function came(text: str) -&gt; str raises ValueError {
+    return hex(tcp.arrive(frame(text), my_mac, my_ip, 502))
+}
+
+# What a tick has to send again, each frame after the other.
+function again() -&gt; str {
+    var text = ""
+    for frame in tcp.tick(my_mac, my_ip, 502) {
+        text += hex(frame)
+    }
+    return text
+}
+
+test "one caller, from its opening to its close" {
+    # a caller opens
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4001f6000003e8000000005002faf0fac20000") == "52540012aa0102000000000108004500002800004000400622c00a00020f0a00020201f69c400000fa00000003e950120400f7a10000"
+    # the opening again, its answer was lost
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4001f6000003e8000000005002faf0fac20000") == "52540012aa0102000000000108004500002800004000400622c00a00020f0a00020201f69c400000fa00000003e950120400f7a10000"
+    # its acknowledgement needs no answer
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4001f6000003e90000fa015010faf000b20000") == "none"
+    # a register is written
+    assert came("02000000000152540012aa0108004500003412344000400610800a0002020a00020f9c4001f6000003e90000fa015018faf0ed540000000800000006010600011234") == "52540012aa0102000000000108004500003400004000400622b40a00020f0a00020201f69c400000fa01000003f550180400e4390000000800000006010600011234"
+    # the same segment again: the answer was lost, and is sent again
+    assert came("02000000000152540012aa0108004500003412344000400610800a0002020a00020f9c4001f6000003e90000fa015018faf0ed540000000800000006010600011234") == "52540012aa0102000000000108004500003400004000400622b40a00020f0a00020201f69c400000fa01000003f550180400e4390000000800000006010600011234"
+    # half a request waits
+    assert came("02000000000152540012aa0108004500002d12344000400610870a0002020a00020f9c4001f6000003f50000fa0d5018faf0008600000007000000") == "52540012aa0102000000000108004500002800004000400622c00a00020f0a00020201f69c400000fa0d000003fa50100400f7850000"
+    # the other half is answered
+    assert came("02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c4001f6000003fa0000fa0d5018faf0f584000006010300000002") == "52540012aa0102000000000108004500003500004000400622b30a00020f0a00020201f69c400000fa0d0000040150180400be46000000070000000701030400001234"
+    # nobody acknowledges it for a second: again
+    assert again() == ""
+    assert again() == ""
+    assert again() == ""
+    assert again() == ""
+    assert again() == "52540012aa0102000000000108004500003500004000400622b30a00020f0a00020201f69c400000fa0d0000040150180400be46000000070000000701030400001234"
+    # acknowledged
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4001f6000004010000fa1a5010faf000810000") == "none"
+    # and then nothing more to send
+    assert again() == ""
+    assert again() == ""
+    assert again() == ""
+    assert again() == ""
+    assert again() == ""
+    assert again() == ""
+    # the caller closes
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4001f6000004010000fa1a5011faf000800000") == "52540012aa0102000000000108004500002800004000400622c00a00020f0a00020201f69c400000fa1a0000040250110400f76f0000"
+    # a segment from nobody is reset
+    assert came("02000000000152540012aa01080045000029123440004006108b0a0002020a00020f9c4101f600001388000003095018faf07001000078") == "52540012aa0102000000000108004500002800004000400622c00a00020f0a00020201f69c41000003090000138950140400def60000"
+    # damaged, no answer
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4001f6000003e8000000005002faf0fac20001") == "none"
+    assert modbus.registers[1] == 0x1234
+}
+
+# Whether the answer to `request`, from a caller that has just opened
+# with `opening`, is a reset.
+function reset_by(opening: str, request: str) -&gt; bool raises ValueError {
+    let opened = tcp.arrive(frame(opening), my_mac, my_ip, 502)
+    let answer = tcp.arrive(frame(request), my_mac, my_ip, 502)
+    if opened is none or answer is none {
+        return false
+    }
+    let head = net.Tcp.from_bytes(answer, at=34)
+    return head is not none and head.reset
+}
+
+test "a length no request has resets the caller" {
+    # 0, 1, 255 and 65535 bytes after the length: nothing can be read
+    assert reset_by("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4a01f6000003e8000000005002faf0fab80000", "02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c4a01f6000003e9000000005008faf0f9a1000000090000000001")
+    assert reset_by("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4b01f6000003e8000000005002faf0fab70000", "02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c4b01f6000003e9000000005008faf0f99f000000090000000101")
+    assert reset_by("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4c01f6000003e8000000005002faf0fab60000", "02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c4c01f6000003e9000000005008faf0f8a000000009000000ff01")
+    assert reset_by("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c4d01f6000003e8000000005002faf0fab50000", "02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c4d01f6000003e9000000005008faf0f99e000000090000ffff01")
+    # each is forgotten
+    assert tcp.known([10, 0, 2, 2], u16(40010)) is none
+    assert tcp.known([10, 0, 2, 2], u16(40013)) is none
+    # 2 and 254 are lengths a request may have: the rest waits
+    assert not reset_by("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c5401f6000003e8000000005002faf0faae0000", "02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c5401f6000003e9000000005008faf0f995000000090000000201")
+    assert not reset_by("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c5501f6000003e8000000005002faf0faad0000", "02000000000152540012aa0108004500002f12344000400610850a0002020a00020f9c5501f6000003e9000000005008faf0f89800000009000000fe01")
+    assert tcp.known([10, 0, 2, 2], u16(40021)) is not none
+    # the two callers close
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c5401f6000003f0000000005004faf0faa40000") == "none"
+    assert came("02000000000152540012aa01080045000028123440004006108c0a0002020a00020f9c5501f6000003f0000000005004faf0faa30000") == "none"
+    assert tcp.known([10, 0, 2, 2], u16(40020)) is none
+}</code></pre><div class="out-label">zeno run examples/modbus_tcp/main.zeno</div><pre class="out"><code>register 0x400fe108 = 0x50000000
+register 0x40048014 = 0x00000002
+register 0x40048018 = 0x00000100
+register 0x4004800c = 0x00000017
+register 0x40048008 = 0x00000019
+ready</code></pre></figure><figure class="window"><figcaption><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span class="file">modbus_tcp/zeno.package</span></figcaption><pre><code># Modbus over TCP on the board of examples/net, whose frames and
+# Ethernet it takes as a package.
+package modbus_tcp
+
+needs net in "../net"</code></pre></figure></div>
+  <p class="note-small">This program uses what is on main and not in a release yet: build Zeno from source to run it, or wait for 0.33.</p>
+  <p class="source">See it on GitHub: <a href="https://github.com/zeno-src/zeno-lang/tree/main/examples/modbus_tcp">examples/modbus_tcp/</a>.</p>
+  <nav class="pager" aria-label="Previous and next"><a class="prev" href="/examples/modbus_slave/"><span>Previous</span>modbus_slave.zeno</a><a class="next" href="/examples/net/"><span>Next</span>net/</a></nav>
+</div>
+</main>
+<footer class="foot">
+<div class="foot-inner">
+  <div class="chase" aria-hidden="true">
+    <i class="tick" style="left:50%"></i><i class="tick" style="left:75%"></i><i class="tick" style="left:87.5%"></i>
+    <span class="runner" id="runner"></span><svg class="tortoise" viewBox="0 44 128 80" aria-hidden="true"><g transform="translate(0 6)"><clipPath id="tortoise-shell"><path d="M10 82 A44 44 0 0 1 98 82 Z"/></clipPath><g fill="var(--signal)" clip-path="url(#tortoise-shell)"><rect x="10" y="30" width="41.5" height="60"/><rect x="56.5" y="30" width="17" height="60"/><rect x="78.5" y="30" width="19.5" height="60"/></g><path fill="currentColor" fill-rule="evenodd" d="M4 91 L12 87 H98 C98 76 104 69 111 69 C118 69 123 74 123 81 C123 90 115 96 106 96 H12 Z M22 96 H40 V106 a4 4 0 0 1 -4 4 H26 a4 4 0 0 1 -4 -4 Z M70 96 H88 V106 a4 4 0 0 1 -4 4 H74 a4 4 0 0 1 -4 -4 Z M113.5 77.2 a2.7 2.7 0 1 0 0.01 0 Z"/></g></svg>
+  </div>
+  <div class="chase-text"><p>Every journey is halfway done. Forever.</p><span id="chase-count">The runner has closed 0 of 1 halves</span></div>
+  <p class="foot-about">Zeno of Elea said Achilles can never catch the tortoise: first he must cover half the distance, then half of what is left, without end. It suits a compiler that will always be almost finished. The bar at the top of each page works the same way.</p>
+  <div class="foot-links">
+    <div><h4>Learn</h4><a href="/learn/">The guide</a><a href="/download/">Download</a><a href="/examples/">Examples</a><a href="/packages/">Packages</a><a href="/book/">The Zeno Book</a><a href="/book/zeno-book.pdf">The book as a PDF</a></div>
+    <div><h4>Understand</h4><a href="/docs/">How the compiler works</a><a href="/decisions/">Design decisions</a><a href="/history/">History</a><a href="/roadmap/">Roadmap</a></div>
+    <div><h4>Project</h4><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="https://github.com/zeno-src/zeno-lang">Source on GitHub</a><a href="mailto:contact@zeno-lang.org">contact@zeno-lang.org</a></div>
+  </div>
+  <div class="foot-row"><span>Made by Partha</span><span>Plain HTML, no framework, no build step</span></div>
+</div>
+</footer>
+<script src="/assets/main.js"></script>
+</body>
+</html>
